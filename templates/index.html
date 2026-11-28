@@ -697,45 +697,115 @@
 <!-- Commission Model & Live Calculator -->
 <section id="commission-section" class="py-20 bg-slate-900 text-white relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/20 px-3 py-1 rounded-full border border-emerald-400/30">
                     Transparent Commission Structure
                 </span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4 leading-tight">
-                    Commission Model: <br><span class="text-emerald-400">1% or 2% Fee Structure</span>
+                    Fair & Equal Commission Policy<br><span class="text-emerald-400">For Both Sellers & Buyers</span>
                 </h2>
                 <p class="text-sm text-slate-300 mt-4 leading-relaxed">
-                    Applies for Apartments, Luxury Villas, and Plots based on property value tier. No upfront listing fee for property owners.
+                    HPM operates on a transparent, standardized commission model. Both property owners (sellers) and buyers pay the same rate based on the final property deal value.
                 </p>
 
+                <!-- Dual Commission Cards: Seller Card & Buyer Card -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
-                    <div class="bg-slate-800/90 p-5 rounded-2xl border border-slate-700">
-                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Below ₹1 Crore</div>
-                        <div class="text-3xl font-extrabold text-emerald-400 my-1">2%</div>
-                        <p class="text-xs text-slate-400">e.g. ₹75 Lakhs Flat = ₹1.5 Lakhs commission upon agreed terms.</p>
+                    <!-- Seller Commission Card -->
+                    <div class="bg-slate-800/90 p-5 rounded-2xl border border-slate-700 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20">
+                                    <i class="fa-solid fa-house-chimney text-[11px]"></i> Property Owners
+                                </span>
+                                <span class="text-[10px] text-slate-400 font-bold uppercase">Sellers</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white mb-2">Seller Commission</h3>
+                            <div class="space-y-2 py-2 border-y border-slate-700/80 mb-3 text-xs">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-400">Below ₹1 Crore:</span>
+                                    <span class="text-lg font-extrabold text-emerald-400">2%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-400">₹1 Crore & Above:</span>
+                                    <span class="text-lg font-extrabold text-emerald-400">1%</span>
+                                </div>
+                            </div>
+                            <ul class="space-y-1.5 text-[11px] text-slate-300">
+                                <li class="flex items-start gap-1.5">
+                                    <i class="fa-solid fa-check text-emerald-400 text-xs mt-0.5"></i>
+                                    <span>Free property listing (no upfront fee)</span>
+                                </li>
+                                <li class="flex items-start gap-1.5">
+                                    <i class="fa-solid fa-check text-emerald-400 text-xs mt-0.5"></i>
+                                    <span>Direct connection with verified buyers</span>
+                                </li>
+                                <li class="flex items-start gap-1.5">
+                                    <i class="fa-solid fa-check text-emerald-400 text-xs mt-0.5"></i>
+                                    <span>Payable as per agreed terms</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="{{ url_for('seller_upload') }}" class="mt-4 block text-center py-2 px-3 rounded-xl bg-slate-700/80 hover:bg-slate-700 text-white font-bold text-xs transition border border-slate-600">
+                            List Your Property <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
+                        </a>
                     </div>
 
-                    <div class="bg-slate-800/90 p-5 rounded-2xl border border-slate-700">
-                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">₹1 Crore and Above</div>
-                        <div class="text-3xl font-extrabold text-emerald-400 my-1">1%</div>
-                        <p class="text-xs text-slate-400">e.g. ₹2.5 Crore Villa = ₹2.5 Lakhs commission upon agreed terms.</p>
+                    <!-- Buyer Commission Card -->
+                    <div class="bg-slate-800/90 p-5 rounded-2xl border border-slate-700 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-lg border border-teal-500/20">
+                                    <i class="fa-solid fa-user-check text-[11px]"></i> Home Seekers
+                                </span>
+                                <span class="text-[10px] text-slate-400 font-bold uppercase">Buyers</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white mb-2">Buyer Commission</h3>
+                            <div class="space-y-2 py-2 border-y border-slate-700/80 mb-3 text-xs">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-400">Below ₹1 Crore:</span>
+                                    <span class="text-lg font-extrabold text-teal-400">2%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-400">₹1 Crore & Above:</span>
+                                    <span class="text-lg font-extrabold text-teal-400">1%</span>
+                                </div>
+                            </div>
+                            <ul class="space-y-1.5 text-[11px] text-slate-300">
+                                <li class="flex items-start gap-1.5">
+                                    <i class="fa-solid fa-check text-teal-400 text-xs mt-0.5"></i>
+                                    <span>Dedicated property sourcing & matching</span>
+                                </li>
+                                <li class="flex items-start gap-1.5">
+                                    <i class="fa-solid fa-check text-teal-400 text-xs mt-0.5"></i>
+                                    <span>Escorted walkthroughs & document review</span>
+                                </li>
+                                <li class="flex items-start gap-1.5">
+                                    <i class="fa-solid fa-check text-teal-400 text-xs mt-0.5"></i>
+                                    <span>Payable as per agreed terms</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="{{ url_for('buyer_requirement') }}" class="mt-4 block text-center py-2 px-3 rounded-xl bg-slate-700/80 hover:bg-slate-700 text-white font-bold text-xs transition border border-slate-600">
+                            Submit Requirement <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
+                        </a>
                     </div>
                 </div>
 
-                <div class="mt-6 flex items-center gap-3 text-xs text-slate-300 bg-slate-800/60 p-3 rounded-xl border border-slate-700/60">
-                    <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
-                    <span>Free listing for property owners. Direct connections between owners and buyers.</span>
+                <div class="mt-6 flex items-center gap-3 text-xs text-slate-300 bg-slate-800/60 p-3.5 rounded-xl border border-slate-700/60">
+                    <i class="fa-solid fa-circle-check text-emerald-400 text-base flex-shrink-0"></i>
+                    <span><strong>Equal & Transparent:</strong> Same 1% or 2% rate applies to both buyers and sellers as per agreed transaction terms.</span>
                 </div>
             </div>
 
+            <!-- Live Commission Calculator -->
             <div class="bg-white text-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-100">
                 <div class="flex items-center justify-between mb-5">
                     <div>
                         <h3 class="text-lg font-bold text-slate-900">Live Commission Calculator</h3>
-                        <p class="text-xs text-slate-500">Calculate estimated fee in Hyderabad</p>
+                        <p class="text-xs text-slate-500">Calculate estimated fee for Buyer or Seller</p>
                     </div>
-                    <span class="text-xs font-bold bg-brand-50 text-brand-700 px-3 py-1 rounded-full border border-brand-200/60">For Sellers</span>
+                    <span class="text-xs font-bold bg-brand-50 text-brand-700 px-3 py-1 rounded-full border border-brand-200/60">Applies to Both Sides</span>
                 </div>
 
                 <div class="space-y-5">
@@ -769,7 +839,7 @@
                             <span id="calc-tier" class="font-bold text-slate-900">1% (₹1 Crore & Above)</span>
                         </div>
                         <div class="flex justify-between items-baseline text-sm">
-                            <span class="text-slate-600 font-medium">Estimated Commission:</span>
+                            <span class="text-slate-600 font-medium">Estimated Fee (Per Side):</span>
                             <span id="calc-commission" class="font-extrabold text-2xl text-emerald-700">₹ 1,20,000</span>
                         </div>
 
@@ -779,9 +849,12 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-3">
-                        <a href="{{ url_for('seller_upload') }}" class="w-full text-center py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition shadow-md shadow-brand-700/20 hover:-translate-y-0.5 transform">
-                            List Your Property Now (Free)
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="{{ url_for('seller_upload') }}" class="text-center py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm transition shadow-md shadow-brand-700/20 hover:-translate-y-0.5 transform">
+                            List Property (Free)
+                        </a>
+                        <a href="{{ url_for('buyer_requirement') }}" class="text-center py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition hover:-translate-y-0.5 transform border border-slate-200">
+                            Find Property
                         </a>
                     </div>
                 </div>

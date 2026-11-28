@@ -98,31 +98,74 @@
     <!-- Commission Model Deep Dive -->
     <div id="commission" class="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 border border-slate-800">
         <div class="text-center max-w-xl mx-auto mb-10">
-            <h2 class="text-2xl font-extrabold">Transparent Commission Terms</h2>
-            <p class="text-xs text-slate-400 mt-1">Simple, predictable, and transparent pricing</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/20 px-3 py-1 rounded-full border border-emerald-400/30">
+                Transparent & Fair Pricing
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-3">Commission Policy for Sellers & Buyers</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2">Both property owners (sellers) and buyers pay the same transparent commission structure based on transaction value.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700">
-                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Tier 1: Property Value &lt; ₹1 Crore</div>
-                <div class="text-4xl font-extrabold text-emerald-400 my-2">2% Commission</div>
-                <ul class="space-y-2 text-xs text-slate-300 mt-4">
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Example: ₹75 Lakhs property = ₹1.5 Lakhs commission</li>
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Example: ₹55 Lakhs property = ₹1.1 Lakhs commission</li>
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Payable as per agreed terms</li>
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Free listing with zero upfront charge</li>
-                </ul>
+            <!-- Seller Policy Card -->
+            <div class="bg-slate-800/80 p-6 sm:p-7 rounded-2xl border border-slate-700 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20">
+                            <i class="fa-solid fa-house-chimney text-[11px]"></i> Property Owners
+                        </span>
+                        <span class="text-[10px] text-slate-400 font-bold uppercase">Sellers</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Seller Commission Structure</h3>
+                    <div class="space-y-2 py-2 border-y border-slate-700/80 mb-4 text-xs">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Deal Value Below ₹1 Crore:</span>
+                            <span class="text-xl font-extrabold text-emerald-400">2%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Deal Value ₹1 Crore & Above:</span>
+                            <span class="text-xl font-extrabold text-emerald-400">1%</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Free listing with zero upfront charge</li>
+                        <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Direct connection with verified buyers</li>
+                        <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Payable as per agreed terms</li>
+                    </ul>
+                </div>
+                <a href="{{ url_for('seller_upload') }}" class="mt-6 block text-center py-2.5 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs transition shadow-sm">
+                    List Your Property (Free)
+                </a>
             </div>
 
-            <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700">
-                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Tier 2: Property Value ≥ ₹1 Crore</div>
-                <div class="text-4xl font-extrabold text-emerald-400 my-2">1% Commission</div>
-                <ul class="space-y-2 text-xs text-slate-300 mt-4">
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Example: ₹1.2 Crore property = ₹1.2 Lakhs commission</li>
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Example: ₹2.5 Crore property = ₹2.5 Lakhs commission</li>
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Payable as per agreed terms</li>
-                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Escorted property visits and negotiation support</li>
-                </ul>
+            <!-- Buyer Policy Card -->
+            <div class="bg-slate-800/80 p-6 sm:p-7 rounded-2xl border border-slate-700 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-lg border border-teal-500/20">
+                            <i class="fa-solid fa-user-check text-[11px]"></i> Home Seekers
+                        </span>
+                        <span class="text-[10px] text-slate-400 font-bold uppercase">Buyers</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Buyer Commission Structure</h3>
+                    <div class="space-y-2 py-2 border-y border-slate-700/80 mb-4 text-xs">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Deal Value Below ₹1 Crore:</span>
+                            <span class="text-xl font-extrabold text-teal-400">2%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Deal Value ₹1 Crore & Above:</span>
+                            <span class="text-xl font-extrabold text-teal-400">1%</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li><i class="fa-solid fa-check text-teal-400 mr-2"></i> Dedicated requirement sourcing & advisory</li>
+                        <li><i class="fa-solid fa-check text-teal-400 mr-2"></i> Escorted walkthroughs & document review</li>
+                        <li><i class="fa-solid fa-check text-teal-400 mr-2"></i> Payable as per agreed terms</li>
+                    </ul>
+                </div>
+                <a href="{{ url_for('buyer_requirement') }}" class="mt-6 block text-center py-2.5 px-4 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition border border-slate-600">
+                    Submit Buyer Requirement
+                </a>
             </div>
         </div>
     </div>
