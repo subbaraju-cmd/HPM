@@ -125,10 +125,13 @@
                     <!-- Budget Range -->
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                            <i class="fa-solid fa-indian-rupee-sign text-brand-600 mr-1"></i> Max Budget
+                            <i class="fa-solid fa-indian-rupee-sign text-brand-600 mr-1"></i> Budget
                         </label>
                         <select name="max_price" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
                             <option value="">Any Budget</option>
+                            <option value="below_50l">Below ₹50 Lakhs</option>
+                            <option value="above_50l">Above ₹50 Lakhs</option>
+                            <option value="above_80l">₹80 Lakhs and Above</option>
                             <option value="8000000">Up to ₹80 Lakhs</option>
                             <option value="12000000">Up to ₹1.2 Crores</option>
                             <option value="20000000">Up to ₹2 Crores</option>

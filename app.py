@@ -111,8 +111,31 @@ def properties():
     bhk = request.args.get('bhk', '').strip()
     location = request.args.get('location', '').strip()
     facing = request.args.get('facing', '').strip()
-    min_price = request.args.get('min_price', type=float)
-    max_price = request.args.get('max_price', type=float)
+    raw_min_price = request.args.get('min_price', '').strip()
+    raw_max_price = request.args.get('max_price', '').strip()
+    raw_budget = request.args.get('budget', '').strip()
+
+    min_price = None
+    max_price = None
+
+    selected_budget = raw_budget or raw_max_price
+    if selected_budget in ['below_50l', 'below_5000000', 'under_50l']:
+        max_price = 5000000.0
+    elif selected_budget in ['above_50l', 'above_5000000']:
+        min_price = 5000000.0
+    elif selected_budget in ['above_80l', 'above_8000000', '80l_above', '8000000_above']:
+        min_price = 8000000.0
+    else:
+        if raw_max_price:
+            try:
+                max_price = float(raw_max_price)
+            except ValueError:
+                pass
+        if raw_min_price:
+            try:
+                min_price = float(raw_min_price)
+            except ValueError:
+                pass
     min_size = request.args.get('min_size', type=int)
     max_size = request.args.get('max_size', type=int)
     sort_by = request.args.get('sort_by', 'newest')
