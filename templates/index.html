@@ -718,190 +718,115 @@
     </div>
 </section>
 
-<!-- Commission Model & Live Calculator Section -->
+<!-- Commission Model Section -->
 <section id="commission-section" class="py-20 bg-slate-900 text-white relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/20 px-3 py-1 rounded-full border border-emerald-400/30">
-                    Transparent Commission Structure
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4 leading-tight">
-                    Both Buyers & Sellers Pay Commission<br><span class="text-emerald-400">2% (&lt; ₹1 Cr) • 1% (≥ ₹1 Cr) Per Side</span>
-                </h2>
-                <p class="text-sm text-slate-300 mt-4 leading-relaxed">
-                    HPM operates on a transparent, standardized commission policy paid equally by both property owners (sellers) and buyers. While property listing is completely free for owners with zero upfront charges, <strong>free listing does not mean a free property transaction</strong>. Commission is payable per side upon deal closing.
-                </p>
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/20 px-3.5 py-1 rounded-full border border-emerald-400/30">
+                Transparent Commission Structure
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4 leading-tight">
+                Both Buyers & Sellers Pay Commission<br><span class="text-emerald-400">2% (&lt; ₹1 Cr) • 1% (≥ ₹1 Cr) Per Side</span>
+            </h2>
+            <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+                HPM operates on a transparent, standardized commission policy paid equally by both property owners (sellers) and buyers. While property listing is completely free for owners with zero upfront charges, <strong>free listing does not mean a free property transaction</strong>. Commission is payable per side upon deal closing.
+            </p>
+        </div>
 
-                <!-- Dual Commission Cards: Seller Card & Buyer Card -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
-                    <!-- Seller Commission Card -->
-                    <div class="bg-slate-800/90 p-5 rounded-2xl border border-slate-700 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-3">
-                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20">
-                                    <i class="fa-solid fa-house-chimney text-[11px]"></i> Property Owners
-                                </span>
-                                <span class="text-[10px] text-slate-400 font-bold uppercase">Sellers</span>
-                            </div>
-                            <h3 class="text-base font-bold text-white mb-2">Seller Commission</h3>
-                            <div class="space-y-2 py-2 border-y border-slate-700/80 mb-3 text-xs">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-slate-400">Below ₹1 Crore:</span>
-                                    <span class="text-lg font-extrabold text-emerald-400">2% per side</span>
-                                </div>
-                                <div class="flex justify-between items-center">
-                                    <span class="text-slate-400">₹1 Crore & Above:</span>
-                                    <span class="text-lg font-extrabold text-emerald-400">1% per side</span>
-                                </div>
-                            </div>
-                            <ul class="space-y-1.5 text-[11px] text-slate-300">
-                                <li class="flex items-start gap-1.5">
-                                    <i class="fa-solid fa-check text-emerald-400 text-xs mt-0.5"></i>
-                                    <span>Free property listing with zero upfront fee</span>
-                                </li>
-                                <li class="flex items-start gap-1.5">
-                                    <i class="fa-solid fa-circle-exclamation text-amber-400 text-xs mt-0.5"></i>
-                                    <span>Free listing does not mean a free transaction</span>
-                                </li>
-                                <li class="flex items-start gap-1.5">
-                                    <i class="fa-solid fa-check text-emerald-400 text-xs mt-0.5"></i>
-                                    <span>2% or 1% commission payable upon closing</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <a href="{{ url_for('seller_upload') }}" class="mt-4 block text-center py-2 px-3 rounded-xl bg-slate-700/80 hover:bg-slate-700 text-white font-bold text-xs transition border border-slate-600">
-                            List Your Property <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
-                        </a>
+        <!-- Dual Commission Cards: Seller Card & Buyer Card -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <!-- Seller Commission Card -->
+            <div class="bg-slate-800/90 p-6 sm:p-8 rounded-3xl border border-slate-700 flex flex-col justify-between shadow-xl">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/20">
+                            <i class="fa-solid fa-house-chimney text-[11px]"></i> Property Owners
+                        </span>
+                        <span class="text-xs text-slate-400 font-bold uppercase">Sellers</span>
                     </div>
-
-                    <!-- Buyer Commission Card -->
-                    <div class="bg-slate-800/90 p-5 rounded-2xl border border-slate-700 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-3">
-                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-lg border border-teal-500/20">
-                                    <i class="fa-solid fa-user-check text-[11px]"></i> Home Seekers
-                                </span>
-                                <span class="text-[10px] text-slate-400 font-bold uppercase">Buyers</span>
-                            </div>
-                            <h3 class="text-base font-bold text-white mb-2">Buyer Commission</h3>
-                            <div class="space-y-2 py-2 border-y border-slate-700/80 mb-3 text-xs">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-slate-400">Below ₹1 Crore:</span>
-                                    <span class="text-lg font-extrabold text-teal-400">2% per side</span>
-                                </div>
-                                <div class="flex justify-between items-center">
-                                    <span class="text-slate-400">₹1 Crore & Above:</span>
-                                    <span class="text-lg font-extrabold text-teal-400">1% per side</span>
-                                </div>
-                            </div>
-                            <ul class="space-y-1.5 text-[11px] text-slate-300">
-                                <li class="flex items-start gap-1.5">
-                                    <i class="fa-solid fa-check text-teal-400 text-xs mt-0.5"></i>
-                                    <span>Dedicated property sourcing & matching</span>
-                                </li>
-                                <li class="flex items-start gap-1.5">
-                                    <i class="fa-solid fa-check text-teal-400 text-xs mt-0.5"></i>
-                                    <span>Escorted walkthroughs & document review</span>
-                                </li>
-                                <li class="flex items-start gap-1.5">
-                                    <i class="fa-solid fa-check text-teal-400 text-xs mt-0.5"></i>
-                                    <span>2% or 1% commission payable upon closing</span>
-                                </li>
-                            </ul>
+                    <h3 class="text-lg font-bold text-white mb-2">Seller Commission</h3>
+                    <div class="space-y-2.5 py-3 border-y border-slate-700/80 mb-4 text-xs">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Below ₹1 Crore:</span>
+                            <span class="text-xl font-extrabold text-emerald-400">2% per side</span>
                         </div>
-                        <a href="{{ url_for('buyer_requirement') }}" class="mt-4 block text-center py-2 px-3 rounded-xl bg-slate-700/80 hover:bg-slate-700 text-white font-bold text-xs transition border border-slate-600">
-                            Submit Requirement <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
-                        </a>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">₹1 Crore & Above:</span>
+                            <span class="text-xl font-extrabold text-emerald-400">1% per side</span>
+                        </div>
                     </div>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 text-xs mt-0.5"></i>
+                            <span>Free property listing with zero upfront fee</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-exclamation text-amber-400 text-xs mt-0.5"></i>
+                            <span>Free listing does not mean a free transaction</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 text-xs mt-0.5"></i>
+                            <span>Direct connection with verified buyers</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 text-xs mt-0.5"></i>
+                            <span>2% or 1% commission payable upon closing</span>
+                        </li>
+                    </ul>
                 </div>
-
-                <div class="mt-6 flex items-center gap-3 text-xs text-slate-300 bg-slate-800/60 p-3.5 rounded-xl border border-slate-700/60">
-                    <i class="fa-solid fa-circle-check text-emerald-400 text-base flex-shrink-0"></i>
-                    <span><strong>Equal Commission Policy:</strong> Both buyers and sellers pay the same 2% (&lt; ₹1 Cr) or 1% (≥ ₹1 Cr) commission per side. Free listing does not mean a free transaction.</span>
-                </div>
+                <a href="{{ url_for('seller_upload') }}" class="mt-6 block text-center py-3 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm transition shadow-lg shadow-brand-700/20">
+                    List Your Property (Free Listing) <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
+                </a>
             </div>
 
-            <!-- Live Commission Calculator -->
-            <div class="bg-white text-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-100">
-                <div class="flex items-center justify-between mb-5">
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-900">Live Commission Calculator</h3>
-                        <p class="text-xs text-slate-500">Calculates separately for Buyer & Seller</p>
+            <!-- Buyer Commission Card -->
+            <div class="bg-slate-800/90 p-6 sm:p-8 rounded-3xl border border-slate-700 flex flex-col justify-between shadow-xl">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-400 bg-teal-500/10 px-3 py-1.5 rounded-xl border border-teal-500/20">
+                            <i class="fa-solid fa-user-check text-[11px]"></i> Home Seekers
+                        </span>
+                        <span class="text-xs text-slate-400 font-bold uppercase">Buyers</span>
                     </div>
-                    <span class="text-xs font-bold bg-brand-50 text-brand-700 px-3 py-1 rounded-full border border-brand-200/60">2% or 1% Per Side</span>
+                    <h3 class="text-lg font-bold text-white mb-2">Buyer Commission</h3>
+                    <div class="space-y-2.5 py-3 border-y border-slate-700/80 mb-4 text-xs">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Below ₹1 Crore:</span>
+                            <span class="text-xl font-extrabold text-teal-400">2% per side</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">₹1 Crore & Above:</span>
+                            <span class="text-xl font-extrabold text-teal-400">1% per side</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-teal-400 text-xs mt-0.5"></i>
+                            <span>Dedicated property sourcing & matching</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-teal-400 text-xs mt-0.5"></i>
+                            <span>Escorted walkthroughs & document review</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-teal-400 text-xs mt-0.5"></i>
+                            <span>Buyers pay standard commission per side</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-teal-400 text-xs mt-0.5"></i>
+                            <span>2% or 1% commission payable upon closing</span>
+                        </li>
+                    </ul>
                 </div>
-
-                <div class="space-y-5">
-                    <!-- Quick Presets -->
-                    <div>
-                        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Quick Select Property Value:</span>
-                        <div class="grid grid-cols-4 gap-1.5">
-                            <button type="button" class="calc-preset-btn text-xs font-bold py-1.5 px-2 rounded-lg border border-slate-200 bg-slate-100 text-slate-700 hover:border-brand-600 transition" data-val="6000000" onclick="setCalcPreset(6000000)">₹60L</button>
-                            <button type="button" class="calc-preset-btn text-xs font-bold py-1.5 px-2 rounded-lg border border-slate-200 bg-slate-100 text-slate-700 hover:border-brand-600 transition" data-val="12000000" onclick="setCalcPreset(12000000)">₹1.2Cr</button>
-                            <button type="button" class="calc-preset-btn text-xs font-bold py-1.5 px-2 rounded-lg border border-slate-200 bg-slate-100 text-slate-700 hover:border-brand-600 transition" data-val="25000000" onclick="setCalcPreset(25000000)">₹2.5Cr</button>
-                            <button type="button" class="calc-preset-btn text-xs font-bold py-1.5 px-2 rounded-lg border border-slate-200 bg-slate-100 text-slate-700 hover:border-brand-600 transition" data-val="50000000" onclick="setCalcPreset(50000000)">₹5Cr</button>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-slate-700 mb-2">
-                            <span>Selected Property Value:</span>
-                            <span id="calc-display-price" class="text-base sm:text-lg text-brand-900 font-extrabold">₹ 1.20 Crores (₹ 1,20,00,000)</span>
-                        </div>
-                        <input id="calc-range" type="range" min="3000000" max="50000000" step="500000" value="12000000" class="custom-range cursor-pointer">
-                        <div class="flex justify-between text-[11px] text-slate-400 mt-1.5">
-                            <span>₹30 Lakhs</span>
-                            <span>₹1 Crore (1% Tier)</span>
-                            <span>₹5 Crores</span>
-                        </div>
-                    </div>
-
-                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3">
-                        <div class="flex justify-between text-xs sm:text-sm">
-                            <span class="text-slate-600">Applicable Tier:</span>
-                            <span id="calc-tier" class="font-bold text-slate-900">1% Per Side (₹1 Crore & Above)</span>
-                        </div>
-
-                        <!-- Separate Breakdown for Seller and Buyer -->
-                        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-200/80 text-xs">
-                            <div class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm">
-                                <span class="text-[11px] text-slate-500 block mb-0.5 font-bold uppercase tracking-wider">Seller Commission:</span>
-                                <span id="calc-seller-comm" class="font-extrabold text-base text-emerald-700">₹ 1,20,000</span>
-                                <span class="text-[10px] text-slate-400 block mt-0.5 font-medium">Paid by property owner</span>
-                            </div>
-                            <div class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm">
-                                <span class="text-[11px] text-slate-500 block mb-0.5 font-bold uppercase tracking-wider">Buyer Commission:</span>
-                                <span id="calc-buyer-comm" class="font-extrabold text-base text-teal-700">₹ 1,20,000</span>
-                                <span class="text-[10px] text-slate-400 block mt-0.5 font-medium">Paid by property buyer</span>
-                            </div>
-                        </div>
-
-                        <!-- Total Commission Combined -->
-                        <div class="flex justify-between items-baseline text-xs sm:text-sm pt-2 border-t border-slate-200/80">
-                            <span class="text-slate-700 font-bold">Total Deal Commission (Both Sides):</span>
-                            <span id="calc-total-comm" class="font-extrabold text-lg text-slate-900">₹ 2,40,000</span>
-                        </div>
-
-                        <!-- Backward compatibility span -->
-                        <span id="calc-commission" class="hidden">₹ 1,20,000</span>
-
-                        <div class="text-[11px] text-slate-500 pt-2 border-t border-slate-200/80 flex items-start gap-1.5">
-                            <i class="fa-solid fa-circle-info text-emerald-600 text-[11px] mt-0.5 flex-shrink-0"></i>
-                            <span>Both buyers and sellers pay the applicable commission per side upon transaction closing. Free listing does not mean a free transaction.</span>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <a href="{{ url_for('seller_upload') }}" class="text-center py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm transition shadow-md shadow-brand-700/20 hover:-translate-y-0.5 transform">
-                            List Property (Free Listing)
-                        </a>
-                        <a href="{{ url_for('buyer_requirement') }}" class="text-center py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition hover:-translate-y-0.5 transform border border-slate-200">
-                            Find Property
-                        </a>
-                    </div>
-                </div>
+                <a href="{{ url_for('buyer_requirement') }}" class="mt-6 block text-center py-3 px-4 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs sm:text-sm transition border border-slate-600">
+                    Submit Requirement <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
+                </a>
             </div>
+        </div>
+
+        <div class="mt-8 max-w-4xl mx-auto flex items-center gap-3 text-xs text-slate-300 bg-slate-800/60 p-4 rounded-2xl border border-slate-700/60">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-base flex-shrink-0"></i>
+            <span><strong>Equal Commission Policy:</strong> Both buyers and sellers pay the same 2% (&lt; ₹1 Cr) or 1% (≥ ₹1 Cr) commission per side. Free listing does not mean a free transaction.</span>
         </div>
     </div>
 </section>
