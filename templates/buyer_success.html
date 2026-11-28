@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Requirement Received! - HPM Hyderabad{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+    <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl shadow-md">
+        <i class="fa-solid fa-circle-check"></i>
+    </div>
+
+    <h1 class="text-3xl font-extrabold text-slate-900 mb-2">Requirement Submitted Successfully!</h1>
+    <p class="text-sm text-slate-600 max-w-lg mx-auto mb-8">
+        Thank you, <strong class="text-slate-900">{{ name }}</strong>. We have logged your plot criteria for <strong class="text-emerald-700">{{ locations }}</strong>. Our Hyderabad field lead will call you at <strong class="text-slate-900">{{ phone }}</strong> to coordinate an escorted weekend visit.
+    </p>
+
+    <!-- Immediate Matches Banner -->
+    <div class="bg-brand-50 border border-brand-200 rounded-2xl p-6 text-left mb-12">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-sparkles text-amber-500"></i>
+                <h3 class="font-bold text-slate-900 text-sm">Instant Database Matches ({{ matched_count }} Plots Found)</h3>
+            </div>
+            <span class="text-xs font-bold text-brand-700 bg-brand-100 px-2 py-0.5 rounded">90%+ Criteria Match</span>
+        </div>
+
+        {% if matched_props %}
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {% for mp in matched_props %}
+            <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    {% if mp.image_url %}
+                    <img src="{{ mp.image_url }}" alt="{{ mp.title }}" class="w-full h-28 object-cover rounded-lg mb-2">
+                    {% else %}
+                    <div class="w-full h-24 bg-slate-900 rounded-lg flex flex-col items-center justify-center text-emerald-400 text-xl mb-2">
+                        {% if mp.property_category == 'Apartment' %}
+                        <i class="fa-solid fa-building"></i>
+                        {% elif mp.property_category == 'Villa' %}
+                        <i class="fa-solid fa-house-chimney-window"></i>
+                        {% else %}
+                        <i class="fa-solid fa-vector-square"></i>
+                        {% endif %}
+                        <span class="text-[9px] font-bold text-slate-300 mt-1 uppercase">{{ mp.property_category or 'Available Unit' }}</span>
+                    </div>
+                    {% endif %}
+                    <span class="text-[11px] font-bold text-emerald-700 block">{{ mp.location }}</span>
+                    <h4 class="text-xs font-bold text-slate-900 line-clamp-1 mb-1">{{ mp.title }}</h4>
+                    <div class="text-xs text-slate-500">{{ mp.plot_size }} Sq. Yds</div>
+                </div>
+                <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-brand-900">{{ mp.price | currency_inr }}</span>
+                    <a href="{{ url_for('property_detail', prop_id=mp.id) }}" class="text-[11px] font-bold text-emerald-600 hover:underline">View Plot</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-xs text-slate-600">
+            Our team will reach out within 24 hours with custom off-market landowner listings matching your preferences.
+        </p>
+        {% endif %}
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-4">
+        <a href="{{ url_for('properties') }}" class="px-6 py-3 bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs rounded-xl shadow transition">
+            Explore All Plots
+        </a>
+        <a href="{{ url_for('index') }}" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+            Return to Homepage
+        </a>
+    </div>
+</div>
+{% endblock %}

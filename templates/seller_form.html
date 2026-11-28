@@ -1,0 +1,346 @@
+{% extends 'base.html' %}
+
+{% block title %}List Your Apartment, Villa or Plot Free | HPM Hyderabad{% endblock %}
+
+{% block content %}
+<div class="bg-gradient-to-b from-brand-950 to-brand-900 py-12 text-white border-b border-brand-800">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3 border border-emerald-500/30">
+            <i class="fa-solid fa-bolt"></i> No Upfront Fee • List 100% Free
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">List Your Apartment, Villa or Plot in Hyderabad</h1>
+        <p class="text-sm sm:text-base text-slate-300 mt-2 max-w-xl mx-auto">
+            Connect with pre-screened genuine buyers across Hyderabad. We qualify buyers, arrange escorted weekend visits, and manage inquiries.
+        </p>
+    </div>
+</div>
+
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-20 relative z-10">
+    <div class="bg-white rounded-3xl shadow-xl border border-slate-200/90 p-6 sm:p-10">
+        <!-- Commission Policy Banner -->
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-handshake"></i>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-slate-900">Success-Based Commission Model</h4>
+                    <p class="text-xs text-slate-600">Below ₹1 Crore: <strong>2%</strong> | ₹1 Crore & Above: <strong>1%</strong></p>
+                </div>
+            </div>
+            <span class="text-xs font-bold text-emerald-800 bg-white px-3 py-1.5 rounded-lg border border-emerald-200 shadow-sm">
+                Pay Only After SRO Registration
+            </span>
+        </div>
+
+        <form action="{{ url_for('seller_upload') }}" method="POST" enctype="multipart/form-data" class="space-y-8">
+            
+            <!-- 1. Owner Contact Details -->
+            <div>
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-brand-900 text-white flex items-center justify-center text-xs">1</span>
+                    Owner / Representative Details
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Owner / Contact Name *</label>
+                        <input type="text" name="seller_name" required placeholder="e.g. Rajesh Khanna" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Phone Number *</label>
+                        <input type="tel" name="seller_phone" required placeholder="+91 98851 22334" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Email Address</label>
+                        <input type="email" name="seller_email" placeholder="rajesh@gmail.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Property Type & Specifications -->
+            <div>
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-brand-900 text-white flex items-center justify-center text-xs">2</span>
+                    Property Category & Details
+                </h3>
+
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Property Category *</label>
+                            <select id="seller-category" name="property_category" required onchange="handleCategoryChange()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-brand-900 focus:ring-2 focus:ring-brand-500">
+                                <option value="Apartment" selected>Apartment / High-Rise Flat</option>
+                                <option value="Villa">Luxury / Gated Villa</option>
+                                <option value="Plot">Open Plot / Land Parcel</option>
+                            </select>
+                        </div>
+
+                        <div id="bhk-group">
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">BHK Configuration</label>
+                            <select name="bhk" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="2 BHK">2 BHK</option>
+                                <option value="3 BHK" selected>3 BHK</option>
+                                <option value="4 BHK">4 BHK</option>
+                                <option value="5 BHK">5 BHK / Penthouse</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Facing Direction</label>
+                            <select name="facing" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="East">East Facing</option>
+                                <option value="North">North Facing</option>
+                                <option value="West">West Facing</option>
+                                <option value="South">South Facing</option>
+                                <option value="North-East">North-East / Corner</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Property Listing Title *</label>
+                        <input type="text" name="title" required placeholder="e.g. 3 BHK Luxury Flat in Kokapet with 2 Car Parkings" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Hyderabad Locality *</label>
+                            <select name="location" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-brand-500">
+                                <option value="Kokapet">Kokapet (Neopolis SEZ)</option>
+                                <option value="Gachibowli">Gachibowli Financial Dist</option>
+                                <option value="Tellapur">Tellapur / Kollur</option>
+                                <option value="Kondapur">Kondapur / Hitec City</option>
+                                <option value="Kompally">Kompally & Medchal</option>
+                                <option value="Miyapur">Miyapur & Bachupally</option>
+                                <option value="Manikonda">Manikonda / Puppalguda</option>
+                                <option value="Patancheru">Patancheru (ORR Exit 3)</option>
+                                <option value="Mokila">Mokila / Shankarpally</option>
+                                <option value="Shamshabad">Shamshabad (Airport Zone)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Landmark / Gated Society Name</label>
+                            <input type="text" name="landmark" placeholder="e.g. Near My Home Bhooja / ORR" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Layout / Project Approval</label>
+                            <select name="approval" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="HMDA & RERA Approved">HMDA & RERA Approved</option>
+                                <option value="GHMC & RERA Approved">GHMC & RERA Approved</option>
+                                <option value="HMDA Approved">HMDA Approved</option>
+                                <option value="DTCP Approved">DTCP Approved</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dimension Inputs -->
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                        <div id="builtup-group">
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Built-up Area (Sq. Feet) *</label>
+                            <input type="number" name="builtup_area" value="1850" min="400" max="25000" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                        </div>
+                        <div id="plot-group">
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Plot Size (Sq. Yards)</label>
+                            <input type="number" name="plot_size" value="0" min="0" max="50000" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                        </div>
+                        <div id="bathrooms-group">
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Bathrooms</label>
+                            <select name="bathrooms" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="2">2 Bathrooms</option>
+                                <option value="3" selected>3 Bathrooms</option>
+                                <option value="4">4 Bathrooms</option>
+                                <option value="5">5+ Bathrooms</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Possession Status</label>
+                            <select name="possession_status" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="Ready to Move" selected>Ready to Move</option>
+                                <option value="Under Construction">Under Construction</option>
+                                <option value="Immediate Registration">Immediate Registration</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Furnishing</label>
+                            <select name="furnishing" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="Semi-Furnished" selected>Semi-Furnished (Modular Kitchen, Wardrobes)</option>
+                                <option value="Fully Furnished">Fully Furnished</option>
+                                <option value="Unfurnished">Unfurnished</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Floor / Elevation Info</label>
+                            <input type="text" name="floor_info" placeholder="e.g. 12th Floor of 30 Floors or G+2 Triplex" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Price & Financials -->
+            <div>
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-brand-900 text-white flex items-center justify-center text-xs">3</span>
+                    Expected Pricing & Terms
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Expected Total Price (INR) *</label>
+                        <input id="seller-price-input" type="number" name="price" required value="18500000" step="100000" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-brand-900">
+                        <span id="price-in-words" class="text-xs text-brand-700 font-semibold mt-1 block">Approx. ₹ 1.85 Crores (Commission: 1% upon registration)</span>
+                    </div>
+
+                    <div class="flex items-center">
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer w-full">
+                            <input type="checkbox" name="price_negotiable" checked class="rounded text-brand-600 focus:ring-brand-500 w-4 h-4">
+                            <div>
+                                <span class="text-xs font-bold text-slate-800 block">Price is Negotiable</span>
+                                <span class="text-[11px] text-slate-500">Allows room for serious buyer discussions</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Photos & Description (Custom Real Upload & Live Preview) -->
+            <div>
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-brand-900 text-white flex items-center justify-center text-xs">4</span>
+                    Property Photos & Description
+                </h3>
+
+                <div class="space-y-4">
+                    <!-- Prominent Image Uploader with Instant Preview -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                            Upload Real Property Photo (Optional)
+                        </label>
+                        <p class="text-[11px] text-slate-500 mb-2">
+                            Only actual photos uploaded by you will be shown on the listing. If you skip, a clean architectural preview card will be displayed instead.
+                        </p>
+
+                        <div class="border-2 border-dashed border-slate-300 hover:border-brand-600 rounded-2xl p-6 text-center bg-slate-50/80 cursor-pointer transition" onclick="document.getElementById('image-file-input').click()">
+                            <div id="preview-placeholder">
+                                <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center mx-auto mb-2 text-xl">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                </div>
+                                <span class="block text-xs font-bold text-slate-800">Click to browse or upload a photo from your computer / phone</span>
+                                <span class="text-[11px] text-slate-400 block mt-0.5">Supports JPG, PNG, WEBP</span>
+                            </div>
+
+                            <!-- Live Selected Image Preview -->
+                            <div id="preview-container" class="hidden">
+                                <img id="image-preview" src="#" alt="Selected Photo Preview" class="max-h-64 mx-auto rounded-xl object-cover shadow-md border border-slate-200 mb-3">
+                                <div class="flex items-center justify-center gap-2 text-xs">
+                                    <span id="preview-filename" class="font-bold text-slate-700"></span>
+                                    <button type="button" onclick="clearSelectedImage(event)" class="text-rose-600 hover:underline font-semibold ml-2">
+                                        <i class="fa-solid fa-trash mr-1"></i> Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <input id="image-file-input" type="file" name="image_file" accept="image/*" class="hidden" onchange="previewSelectedImage(this)">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Property Description & Society Highlights</label>
+                        <textarea name="description" rows="3" placeholder="Provide details like clubhouse amenities, car parking slots, power backup, school distances..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs focus:ring-2 focus:ring-brand-500"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Highlights / Features (Comma Separated)</label>
+                        <input type="text" name="features" value="Gated Community, 100% Power Backup, Swimming Pool, 2 Covered Parkings, 24/7 Security" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-xs text-slate-500">
+                    <i class="fa-solid fa-bolt text-emerald-600 mr-1"></i>
+                    Your listing is published immediately for buyers to explore and schedule weekend visits.
+                </div>
+
+                <button type="submit" class="w-full sm:w-auto px-8 py-4 bg-brand-700 hover:bg-brand-800 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-brand-700/20 transition transform hover:-translate-y-0.5">
+                    Submit Property Listing <i class="fa-solid fa-cloud-arrow-up ml-1"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function previewSelectedImage(input) {
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('image-preview').src = e.target.result;
+                document.getElementById('preview-filename').textContent = file.name;
+                document.getElementById('preview-placeholder').classList.add('hidden');
+                document.getElementById('preview-container').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function clearSelectedImage(e) {
+        e.stopPropagation();
+        const input = document.getElementById('image-file-input');
+        input.value = "";
+        document.getElementById('preview-placeholder').classList.remove('hidden');
+        document.getElementById('preview-container').classList.add('hidden');
+    }
+
+    function handleCategoryChange() {
+        const cat = document.getElementById('seller-category').value;
+        const bhkGroup = document.getElementById('bhk-group');
+        const builtupGroup = document.getElementById('builtup-group');
+        const plotGroup = document.getElementById('plot-group');
+        const bathsGroup = document.getElementById('bathrooms-group');
+
+        if (cat === 'Plot') {
+            bhkGroup.style.display = 'none';
+            builtupGroup.style.display = 'none';
+            bathsGroup.style.display = 'none';
+            plotGroup.style.display = 'block';
+        } else if (cat === 'Apartment') {
+            bhkGroup.style.display = 'block';
+            builtupGroup.style.display = 'block';
+            bathsGroup.style.display = 'block';
+            plotGroup.style.display = 'none';
+        } else {
+            bhkGroup.style.display = 'block';
+            builtupGroup.style.display = 'block';
+            bathsGroup.style.display = 'block';
+            plotGroup.style.display = 'block';
+        }
+    }
+
+    const priceInput = document.getElementById('seller-price-input');
+    const priceWords = document.getElementById('price-in-words');
+
+    priceInput.addEventListener('input', () => {
+        const val = parseFloat(priceInput.value);
+        if (isNaN(val)) {
+            priceWords.innerText = '';
+            return;
+        }
+        if (val >= 10000000) {
+            priceWords.innerText = `Approx. ₹ ${(val / 10000000).toFixed(2)} Crores (Commission: 1% upon registration)`;
+        } else if (val >= 100000) {
+            priceWords.innerText = `Approx. ₹ ${(val / 100000).toFixed(2)} Lakhs (Commission: 2% upon registration)`;
+        } else {
+            priceWords.innerText = `₹ ${val.toLocaleString('en-IN')}`;
+        }
+    });
+
+    handleCategoryChange();
+</script>
+{% endblock %}

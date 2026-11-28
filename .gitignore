@@ -1,0 +1,19 @@
+# Python byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Large binaries & tools
+cloudflared.exe
+*.exe
+
+# Environment & local logs
+.env
+*.log
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Property Submitted! - HPM Hyderabad{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+    <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl shadow-md">
+        <i class="fa-solid fa-circle-check"></i>
+    </div>
+
+    <h1 class="text-3xl font-extrabold text-slate-900 mb-2">Property Listed Successfully!</h1>
+    <p class="text-sm text-slate-600 max-w-lg mx-auto mb-8">
+        Your {{ category }} <strong class="text-slate-900">{{ title }}</strong> in <strong class="text-emerald-700">{{ location }}</strong> is now live on HPM for buyers to browse and book weekend visits! Listing ID: <strong class="text-slate-900">#HPM-{{ prop_id }}</strong>.
+    </p>
+
+    <!-- Commission Breakdown Card (Slide 14) -->
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 text-left mb-8 max-w-md mx-auto">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 pb-2 border-b border-slate-100">
+            Transparent Commission Summary
+        </h3>
+
+        <div class="space-y-3 text-xs">
+            <div class="flex justify-between">
+                <span class="text-slate-500">Expected Listing Price:</span>
+                <span class="font-extrabold text-slate-800">{{ price | currency_inr }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-slate-500">Applicable Commission Rate:</span>
+                <span class="font-bold text-emerald-600">{{ commission_rate }}%</span>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-slate-100">
+                <span class="text-slate-700 font-semibold">Estimated Commission Amount:</span>
+                <span class="font-extrabold text-emerald-700 text-sm">{{ commission_amount | currency_inr }}</span>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-xl text-emerald-800 text-[11px] font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>You pay zero upfront. Commission is payable ONLY after deed registration at SRO.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-4">
+        <a href="{{ url_for('properties') }}" class="px-6 py-3 bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs rounded-xl shadow transition">
+            Browse Live Plots
+        </a>
+        <a href="{{ url_for('index') }}" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+            Back to Homepage
+        </a>
+    </div>
+</div>
+{% endblock %}

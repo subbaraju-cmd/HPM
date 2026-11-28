@@ -1,0 +1,1020 @@
+{% extends 'base.html' %}
+
+{% block title %}Operations Admin Console | HPM Hyderabad{% endblock %}
+
+{% block head_extra %}
+<style>
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .sidebar-link.active {
+        background-color: #166534;
+        color: #ffffff;
+        font-weight: 700;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="bg-slate-900 text-white border-b border-slate-800 py-4 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+        <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <div>
+                <span class="text-sm font-extrabold tracking-tight">HPM Operations Admin Console</span>
+                <span class="text-xs text-slate-400 block">Logged in as: <strong class="text-emerald-400">{{ session.get('admin_name', 'Administrator') }}</strong> ({{ session.get('admin_username') }})</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <button onclick="openModal('addPropertyModal')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-plus"></i> Add Unit
+            </button>
+            <button onclick="openModal('scheduleVisitModal')" class="bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-calendar-plus"></i> Book Visit
+            </button>
+            <button onclick="openModal('addDealModal')" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-file-invoice-dollar"></i> New Deal
+            </button>
+            <a href="{{ url_for('logout') }}" class="bg-slate-800 hover:bg-rose-900/60 text-slate-300 hover:text-rose-200 text-xs font-bold px-3 py-2 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-power-off"></i> Logout
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        
+        <!-- Left Sidebar Navigation -->
+        <div class="lg:col-span-1">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-1.5 sticky top-28">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1">Operations Menu</div>
+                
+                <button onclick="switchTab('dashboard-tab')" id="nav-dashboard-tab" class="sidebar-link active w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center gap-2.5">
+                    <i class="fa-solid fa-chart-pie w-4"></i> Dashboard Overview
+                </button>
+
+                <button onclick="switchTab('properties-tab')" id="nav-properties-tab" class="sidebar-link w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between">
+                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-building-circle-check w-4"></i> Inventory</span>
+                    <span class="bg-slate-100 text-slate-700 text-[10px] font-bold px-1.5 py-0.5 rounded">{{ total_properties }}</span>
+                </button>
+
+                <button onclick="switchTab('buyers-tab')" id="nav-buyers-tab" class="sidebar-link w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between">
+                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-users w-4"></i> Buyer Inquiries</span>
+                    <span class="bg-slate-100 text-slate-700 text-[10px] font-bold px-1.5 py-0.5 rounded">{{ buyer_requirements_count }}</span>
+                </button>
+
+                <button onclick="switchTab('matches-tab')" id="nav-matches-tab" class="sidebar-link w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between">
+                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-wand-magic-sparkles w-4 text-amber-500"></i> Matchmaking</span>
+                    <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-1.5 py-0.5 rounded">{{ matches | length }}</span>
+                </button>
+
+                <button onclick="switchTab('visits-tab')" id="nav-visits-tab" class="sidebar-link w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between">
+                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-calendar-check w-4 text-emerald-600"></i> Weekend Visits</span>
+                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-1.5 py-0.5 rounded">{{ visits_scheduled_count }}</span>
+                </button>
+
+                <button onclick="switchTab('deals-tab')" id="nav-deals-tab" class="sidebar-link w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between">
+                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-handshake w-4 text-brand-600"></i> Deal Pipeline</span>
+                    <span class="bg-brand-100 text-brand-800 text-[10px] font-bold px-1.5 py-0.5 rounded">{{ deals_in_progress_count }}</span>
+                </button>
+
+                <div class="pt-4 border-t border-slate-100">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1">Commission Model</div>
+                    <div class="px-3 py-2 bg-slate-50 rounded-xl text-[11px] text-slate-600 space-y-1">
+                        <div>< 1 Cr: <strong class="text-emerald-700">2%</strong></div>
+                        <div>≥ 1 Cr: <strong class="text-emerald-700">1%</strong></div>
+                        <div class="text-[10px] text-slate-400">Flats, Villas & Plots</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Panes -->
+        <div class="lg:col-span-4 space-y-8">
+            
+            <!-- TAB 1: DASHBOARD OVERVIEW -->
+            <div id="dashboard-tab" class="tab-content active space-y-8">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+                            <span>Total Inventory</span>
+                            <i class="fa-solid fa-building-circle-check text-brand-600"></i>
+                        </div>
+                        <div class="text-3xl font-extrabold text-slate-900">{{ total_properties }}</div>
+                        <div class="text-[11px] text-emerald-600 font-semibold mt-1">
+                            {{ active_properties }} Active • {{ sold_properties }} Sold
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+                            <span>Buyer Inquiries</span>
+                            <i class="fa-solid fa-users text-blue-600"></i>
+                        </div>
+                        <div class="text-3xl font-extrabold text-slate-900">{{ buyer_requirements_count }}</div>
+                        <div class="text-[11px] text-blue-600 font-semibold mt-1">
+                            Flats, Villas & Land buyers
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+                            <span>Visits Scheduled</span>
+                            <i class="fa-solid fa-calendar-check text-purple-600"></i>
+                        </div>
+                        <div class="text-3xl font-extrabold text-slate-900">{{ visits_scheduled_count }}</div>
+                        <div class="text-[11px] text-purple-600 font-semibold mt-1">
+                            Saturday & Sunday slots
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+                            <span>Deals in Progress</span>
+                            <i class="fa-solid fa-handshake text-amber-600"></i>
+                        </div>
+                        <div class="text-3xl font-extrabold text-slate-900">{{ deals_in_progress_count }}</div>
+                        <div class="text-[11px] text-amber-600 font-semibold mt-1">
+                            Est. Comm: {{ total_comm_val | currency_inr }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Submissions Table with Toggle -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <div>
+                            <h3 class="font-extrabold text-slate-900 text-sm">Recent Submissions</h3>
+                            <p class="text-xs text-slate-500">Manage new property listings and buyer leads</p>
+                        </div>
+                        <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-bold">
+                            <button onclick="toggleSubmissionTable('props')" id="btn-sub-props" class="px-4 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs">
+                                Properties ({{ recent_properties | length }})
+                            </button>
+                            <button onclick="toggleSubmissionTable('buyers')" id="btn-sub-buyers" class="px-4 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">
+                                Buyers ({{ recent_buyers | length }})
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Properties Table -->
+                    <div id="table-recent-props" class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100">
+                                <tr>
+                                    <th class="py-3 px-4">Category</th>
+                                    <th class="py-3 px-4">Title & Locality</th>
+                                    <th class="py-3 px-4">Owner / Contact</th>
+                                    <th class="py-3 px-4">Size / BHK</th>
+                                    <th class="py-3 px-4">Price</th>
+                                    <th class="py-3 px-4">Status</th>
+                                    <th class="py-3 px-4 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                {% if recent_properties | length == 0 %}
+                                <tr>
+                                    <td colspan="7" class="py-10 text-center text-slate-400">
+                                        <i class="fa-solid fa-folder-open text-3xl mb-2 text-slate-300 block"></i>
+                                        <p class="font-bold text-slate-600 text-xs">No properties in inventory yet.</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">Click <button type="button" onclick="openModal('addPropertyModal')" class="text-emerald-700 font-bold underline">"Add Unit"</button> to list your first land, apartment, or villa.</p>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                {% for prop in recent_properties %}
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4">
+                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold {% if prop.property_category == 'Apartment' %}bg-blue-100 text-blue-800{% elif prop.property_category == 'Villa' %}bg-amber-100 text-amber-800{% else %}bg-emerald-100 text-emerald-800{% endif %}">
+                                            {{ prop.property_category }}
+                                        </span>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-semibold text-slate-900">
+                                        <div>{{ prop.title }}</div>
+                                        <div class="text-[11px] text-emerald-700 font-bold">{{ prop.location }}</div>
+                                    </td>
+                                    <td class="py-3.5 px-4">
+                                        <div>{{ prop.seller_name }}</div>
+                                        <div class="text-[11px] text-slate-400 font-mono">{{ prop.seller_phone }}</div>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-medium">
+                                        {% if prop.builtup_area > 0 %}
+                                        <div>{{ prop.builtup_area }} Sft</div>
+                                        {% endif %}
+                                        {% if prop.bhk and prop.bhk != 'Plot' and prop.bhk != 'N/A' %}
+                                        <div class="text-[10px] text-slate-400 font-bold">{{ prop.bhk }}</div>
+                                        {% elif prop.plot_size > 0 %}
+                                        <div class="text-[10px] text-slate-400">{{ prop.plot_size }} Sq.Yds</div>
+                                        {% endif %}
+                                    </td>
+                                    <td class="py-3.5 px-4 font-bold text-brand-900">{{ prop.price | currency_inr }}</td>
+                                    <td class="py-3.5 px-4">
+                                        {% if prop.status == 'verified' or prop.status == 'active' %}
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Active</span>
+                                        {% elif prop.status == 'sold' %}
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200">Sold</span>
+                                        {% else %}
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-800">{{ prop.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="py-3.5 px-4 text-right space-x-1">
+                                        <a href="{{ url_for('property_detail', prop_id=prop.id) }}" target="_blank" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded text-[10px] transition">
+                                            View
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Buyers Table -->
+                    <div id="table-recent-buyers" class="overflow-x-auto hidden">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100">
+                                <tr>
+                                    <th class="py-3 px-4">Buyer Name & Contact</th>
+                                    <th class="py-3 px-4">Category / BHK</th>
+                                    <th class="py-3 px-4">Preferred Areas</th>
+                                    <th class="py-3 px-4">Budget Range</th>
+                                    <th class="py-3 px-4">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                {% if recent_buyers | length == 0 %}
+                                <tr>
+                                    <td colspan="5" class="py-10 text-center text-slate-400">
+                                        <i class="fa-solid fa-users text-3xl mb-2 text-slate-300 block"></i>
+                                        <p class="font-bold text-slate-600 text-xs">No buyer inquiries recorded yet.</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">Website buyer submissions will appear here automatically.</p>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                {% for b in recent_buyers %}
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-semibold text-slate-900">
+                                        <div>{{ b.buyer_name }}</div>
+                                        <div class="text-[11px] text-slate-400 font-mono">{{ b.buyer_phone }}</div>
+                                    </td>
+                                    <td class="py-3.5 px-4">
+                                        <span class="font-bold text-slate-800 block">{{ b.property_category }}</span>
+                                        <span class="text-[11px] text-slate-500">{{ b.bhk_preference }}</span>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-bold text-emerald-800">{{ b.preferred_locations }}</td>
+                                    <td class="py-3.5 px-4 font-semibold text-brand-900">
+                                        {{ b.min_budget | currency_inr }} - {{ b.max_budget | currency_inr }}
+                                    </td>
+                                    <td class="py-3.5 px-4">
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Active</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: INVENTORY MANAGEMENT -->
+            <div id="properties-tab" class="tab-content space-y-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900">Inventory Management</h2>
+                        <p class="text-xs text-slate-500">Apartments, Luxury Villas & Plots</p>
+                    </div>
+                    <button onclick="openModal('addPropertyModal')" class="bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow">
+                        <i class="fa-solid fa-plus mr-1"></i> Add Unit
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100">
+                                <tr>
+                                    <th class="py-3.5 px-4">ID</th>
+                                    <th class="py-3.5 px-4">Category</th>
+                                    <th class="py-3.5 px-4">Title & Location</th>
+                                    <th class="py-3.5 px-4">Owner / Contact</th>
+                                    <th class="py-3.5 px-4">Specs</th>
+                                    <th class="py-3.5 px-4">Price</th>
+                                    <th class="py-3.5 px-4">Status</th>
+                                    <th class="py-3.5 px-4 text-right">Change Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                {% if recent_properties | length == 0 %}
+                                <tr>
+                                    <td colspan="8" class="py-12 text-center text-slate-400">
+                                        <i class="fa-solid fa-building-circle-check text-4xl mb-3 text-slate-300 block"></i>
+                                        <p class="font-bold text-slate-700 text-sm">Inventory is Empty</p>
+                                        <p class="text-xs text-slate-400 mt-1 mb-4">Add newly acquired land parcels, apartments, or villas to start tracking.</p>
+                                        <button type="button" onclick="openModal('addPropertyModal')" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold shadow">
+                                            <i class="fa-solid fa-plus mr-1"></i> Add Unit
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                {% for prop in recent_properties %}
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-mono font-bold text-slate-500">#{{ prop.id }}</td>
+                                    <td class="py-3.5 px-4">
+                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold {% if prop.property_category == 'Apartment' %}bg-blue-100 text-blue-800{% elif prop.property_category == 'Villa' %}bg-amber-100 text-amber-800{% else %}bg-emerald-100 text-emerald-800{% endif %}">
+                                            {{ prop.property_category }}
+                                        </span>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-semibold text-slate-900">
+                                        <a href="{{ url_for('property_detail', prop_id=prop.id) }}" target="_blank" class="hover:text-brand-700 transition">
+                                            {{ prop.title }}
+                                        </a>
+                                        <div class="text-[11px] text-emerald-700 font-bold">{{ prop.location }}</div>
+                                    </td>
+                                    <td class="py-3.5 px-4">
+                                        <div>{{ prop.seller_name }}</div>
+                                        <div class="text-[11px] text-slate-400 font-mono">{{ prop.seller_phone }}</div>
+                                    </td>
+                                    <td class="py-3.5 px-4">
+                                        {% if prop.builtup_area > 0 %}<div>{{ prop.builtup_area }} Sft</div>{% endif %}
+                                        {% if prop.bhk and prop.bhk != 'Plot' and prop.bhk != 'N/A' %}<div class="text-[10px] text-slate-400 font-bold">{{ prop.bhk }}</div>{% endif %}
+                                        {% if prop.plot_size > 0 %}<div class="text-[10px] text-slate-400">{{ prop.plot_size }} Sq.Yds</div>{% endif %}
+                                    </td>
+                                    <td class="py-3.5 px-4 font-bold text-brand-900">{{ prop.price | currency_inr }}</td>
+                                    <td class="py-3.5 px-4">
+                                        {% if prop.status == 'verified' or prop.status == 'active' %}
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Active</span>
+                                        {% elif prop.status == 'sold' %}
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800">Sold</span>
+                                        {% else %}
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">{{ prop.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="py-3.5 px-4 text-right">
+                                        <form action="{{ url_for('update_property_status') }}" method="POST" class="inline-flex gap-1">
+                                            <input type="hidden" name="property_id" value="{{ prop.id }}">
+                                            <select name="status" onchange="this.form.submit()" class="bg-slate-50 border border-slate-200 rounded px-2 py-1 text-[11px] font-bold text-slate-700">
+                                                <option value="active" {% if prop.status == 'active' or prop.status == 'verified' %}selected{% endif %}>Active</option>
+                                                <option value="sold" {% if prop.status == 'sold' %}selected{% endif %}>Sold</option>
+                                                <option value="archived" {% if prop.status == 'archived' %}selected{% endif %}>Archived</option>
+                                            </select>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: BUYER INQUIRIES -->
+            <div id="buyers-tab" class="tab-content space-y-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900">Buyer Requirements & Matching Pool</h2>
+                        <p class="text-xs text-slate-500">Pre-screened property seekers across Hyderabad</p>
+                    </div>
+                    <a href="{{ url_for('buyer_requirement') }}" target="_blank" class="bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow">
+                        <i class="fa-solid fa-plus mr-1"></i> Add Buyer Requirement
+                    </a>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100">
+                                <tr>
+                                    <th class="py-3.5 px-4">ID</th>
+                                    <th class="py-3.5 px-4">Buyer Name & Phone</th>
+                                    <th class="py-3.5 px-4">Looking For / BHK</th>
+                                    <th class="py-3.5 px-4">Corridors</th>
+                                    <th class="py-3.5 px-4">Budget Range</th>
+                                    <th class="py-3.5 px-4 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                {% if recent_buyers | length == 0 %}
+                                <tr>
+                                    <td colspan="6" class="py-12 text-center text-slate-400">
+                                        <i class="fa-solid fa-users text-4xl mb-3 text-slate-300 block"></i>
+                                        <p class="font-bold text-slate-700 text-sm">No Buyer Requirements Registered Yet</p>
+                                        <p class="text-xs text-slate-400 mt-1 mb-4">Inquiries from the website buyer form will automatically populate here.</p>
+                                        <a href="{{ url_for('buyer_requirement') }}" target="_blank" class="inline-block px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white rounded-xl text-xs font-bold shadow">
+                                            <i class="fa-solid fa-plus mr-1"></i> Add Buyer Requirement
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                {% for b in recent_buyers %}
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-mono font-bold text-slate-500">#{{ b.id }}</td>
+                                    <td class="py-3.5 px-4 font-semibold text-slate-900">
+                                        <div>{{ b.buyer_name }}</div>
+                                        <div class="text-[11px] text-slate-400 font-mono">{{ b.buyer_phone }}</div>
+                                    </td>
+                                    <td class="py-3.5 px-4">
+                                        <span class="font-bold text-slate-800 block">{{ b.property_category }}</span>
+                                        <span class="text-[10px] text-slate-500 font-semibold">{{ b.bhk_preference }}</span>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-bold text-emerald-800">{{ b.preferred_locations }}</td>
+                                    <td class="py-3.5 px-4 font-bold text-brand-900">
+                                        {{ b.min_budget | currency_inr }} - {{ b.max_budget | currency_inr }}
+                                    </td>
+                                    <td class="py-3.5 px-4 text-right">
+                                        <button onclick="scheduleForBuyer({{ b.id }}, '{{ b.buyer_name }}')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded text-[10px] transition">
+                                            Schedule Visit
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: MATCHMAKING DASHBOARD -->
+            <div id="matches-tab" class="tab-content space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Smart Matchmaking Engine
+                        </h2>
+                        <p class="text-xs text-slate-500">Matches buyers with active flats, villas, and plots</p>
+                    </div>
+                    <form action="{{ url_for('admin_generate_matches') }}" method="POST">
+                        <button type="submit" class="bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-rotate"></i> Run Matchmaking Algorithm
+                        </button>
+                    </form>
+                </div>
+
+                <div class="space-y-4">
+                    {% if matches | length == 0 %}
+                    <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-400">
+                        <i class="fa-solid fa-wand-magic-sparkles text-4xl text-amber-400 mb-3 block"></i>
+                        <h3 class="text-sm font-bold text-slate-700 mb-1">No Matches Generated Yet</h3>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto">Once properties and buyer inquiries are added, run the matchmaking algorithm to instantly generate high-confidence matches.</p>
+                    </div>
+                    {% else %}
+                    {% for m in matches %}
+                    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 flex flex-col lg:flex-row items-center justify-between gap-6">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex-1 w-full">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Buyer: {{ m.buyer_name }}</span>
+                                <span class="text-xs font-bold text-brand-700">{{ m.buyer_cat }} ({{ m.bhk_preference }})</span>
+                            </div>
+                            <div class="text-xs space-y-1">
+                                <div><strong class="text-slate-600">Corridors:</strong> <span class="text-emerald-700 font-bold">{{ m.preferred_locations }}</span></div>
+                                <div><strong class="text-slate-600">Budget:</strong> {{ m.min_budget | currency_inr }} - {{ m.max_budget | currency_inr }}</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-center justify-center flex-shrink-0 px-4">
+                            <div class="w-14 h-14 rounded-full bg-emerald-50 border-2 border-emerald-500 flex flex-col items-center justify-center text-emerald-700 font-extrabold text-sm shadow-sm">
+                                <span>{{ m.match_score }}%</span>
+                                <span class="text-[9px] uppercase font-bold text-emerald-600">Match</span>
+                            </div>
+                            <span class="text-[10px] text-slate-400 mt-1 uppercase font-bold">{{ m.status }}</span>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex-1 w-full flex items-center gap-4">
+                            {% if m.image_url %}
+                            <img src="{{ m.image_url }}" alt="{{ m.prop_title }}" class="w-20 h-20 rounded-xl object-cover flex-shrink-0">
+                            {% else %}
+                            <div class="w-20 h-20 rounded-xl bg-slate-900 text-emerald-400 flex flex-col items-center justify-center flex-shrink-0 text-xl shadow-inner">
+                                {% if m.prop_cat == 'Apartment' %}
+                                <i class="fa-solid fa-building"></i>
+                                {% elif m.prop_cat == 'Villa' %}
+                                <i class="fa-solid fa-house-chimney-window"></i>
+                                {% else %}
+                                <i class="fa-solid fa-vector-square"></i>
+                                {% endif %}
+                                <span class="text-[9px] font-bold text-slate-300 mt-1 uppercase">{{ m.prop_cat }}</span>
+                            </div>
+                            {% endif %}
+                            <div class="text-xs flex-grow">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[10px] font-bold bg-slate-200 px-1.5 py-0.5 rounded">{{ m.prop_cat }}</span>
+                                    {% if m.prop_bhk and m.prop_bhk != 'Plot' and m.prop_bhk != 'N/A' %}
+                                    <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">{{ m.prop_bhk }}</span>
+                                    {% endif %}
+                                </div>
+                                <h4 class="font-bold text-slate-900 line-clamp-1 mt-1">{{ m.prop_title }}</h4>
+                                <div class="text-slate-500">{{ m.prop_location }} • {{ m.prop_price | currency_inr }}</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2 flex-shrink-0 w-full sm:w-auto">
+                            <form action="{{ url_for('admin_update_match_status') }}" method="POST">
+                                <input type="hidden" name="match_id" value="{{ m.id }}">
+                                <input type="hidden" name="status" value="proposed">
+                                <button type="submit" class="w-full text-center px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs rounded-xl shadow-xs transition">
+                                    Propose Match
+                                </button>
+                            </form>
+                            <button onclick="scheduleVisitFromMatch({{ m.property_id }}, {{ m.buyer_id }})" class="w-full text-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition">
+                                Schedule Visit
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- TAB 5: VISIT MANAGEMENT -->
+            <div id="visits-tab" class="tab-content space-y-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-check text-emerald-600"></i> Weekend Property Visits
+                        </h2>
+                        <p class="text-xs text-slate-500">Saturday & Sunday escorted property tours</p>
+                    </div>
+                    <button onclick="openModal('scheduleVisitModal')" class="bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow">
+                        <i class="fa-solid fa-plus mr-1"></i> Book New Visit
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100">
+                                <tr>
+                                    <th class="py-3.5 px-4">Visit Date & Time</th>
+                                    <th class="py-3.5 px-4">Category</th>
+                                    <th class="py-3.5 px-4">Property & Locality</th>
+                                    <th class="py-3.5 px-4">Buyer Details</th>
+                                    <th class="py-3.5 px-4">Field Lead</th>
+                                    <th class="py-3.5 px-4">Status</th>
+                                    <th class="py-3.5 px-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                {% if visits | length == 0 %}
+                                <tr>
+                                    <td colspan="7" class="py-12 text-center text-slate-400">
+                                        <i class="fa-solid fa-calendar-check text-4xl mb-3 text-emerald-400 block"></i>
+                                        <p class="font-bold text-slate-700 text-sm">No Site Visits Scheduled</p>
+                                        <p class="text-xs text-slate-400 mt-1 mb-4">Book weekend property tours once properties and buyers are registered.</p>
+                                        <button type="button" onclick="openModal('scheduleVisitModal')" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold shadow">
+                                            <i class="fa-solid fa-plus mr-1"></i> Book New Visit
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                {% for v in visits %}
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-bold text-slate-900">
+                                        <div class="text-brand-800 font-extrabold">{{ v.visit_date }}</div>
+                                        <div class="text-[11px] text-slate-500">{{ v.visit_time }}</div>
+                                    </td>
+                                    <td class="py-3.5 px-4">
+                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-800">{{ v.property_category }}</span>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-semibold">
+                                        <div class="text-slate-900">{{ v.prop_title }}</div>
+                                        <div class="text-emerald-700 font-bold text-[11px]">{{ v.prop_location }}</div>
+                                    </td>
+                                    <td class="py-3.5 px-4">
+                                        <div class="font-bold text-slate-800">{{ v.buyer_name }}</div>
+                                        <div class="text-[11px] text-slate-400 font-mono">{{ v.buyer_phone }}</div>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-medium text-slate-600">{{ v.executive_name }}</td>
+                                    <td class="py-3.5 px-4">
+                                        {% if v.status == 'completed' %}
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Completed</span>
+                                        {% elif v.status == 'confirmed' %}
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">Confirmed</span>
+                                        {% else %}
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">{{ v.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="py-3.5 px-4 text-right">
+                                        {% if v.status != 'completed' %}
+                                        <form action="{{ url_for('admin_update_visit_status') }}" method="POST" class="inline">
+                                            <input type="hidden" name="visit_id" value="{{ v.id }}">
+                                            <input type="hidden" name="status" value="completed">
+                                            <button type="submit" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded text-[10px] transition">
+                                                Mark Done
+                                            </button>
+                                        </form>
+                                        {% else %}
+                                        <span class="text-emerald-600 text-xs"><i class="fa-solid fa-check"></i></span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 6: DEAL TRACKING & COMMISSION -->
+            <div id="deals-tab" class="tab-content space-y-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-file-invoice-dollar text-emerald-600"></i> Deal Pipeline & Commission
+                        </h2>
+                        <p class="text-xs text-slate-500">2% (< 1 Cr) & 1% (≥ 1 Cr) commission tracking for Flats, Villas & Land</p>
+                    </div>
+                    <button onclick="openModal('addDealModal')" class="bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow">
+                        <i class="fa-solid fa-plus mr-1"></i> Record New Deal
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                        <div class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Active Pipeline Volume</div>
+                        <div class="text-2xl font-extrabold text-slate-900">{{ total_deal_val | currency_inr }}</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                        <div class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Total Pipeline Commission</div>
+                        <div class="text-2xl font-extrabold text-emerald-600">{{ total_comm_val | currency_inr }}</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                        <div class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Commission Policy</div>
+                        <div class="text-xs font-semibold text-slate-700 mt-1">2% below ₹1 Cr | 1% at or above ₹1 Cr</div>
+                        <div class="text-[10px] text-emerald-600 font-bold">100% Paid by Seller Post-Registration</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100">
+                                <tr>
+                                    <th class="py-3.5 px-4">Deal ID</th>
+                                    <th class="py-3.5 px-4">Unit Title</th>
+                                    <th class="py-3.5 px-4">Buyer</th>
+                                    <th class="py-3.5 px-4">Deal Amount</th>
+                                    <th class="py-3.5 px-4">Status / Stage</th>
+                                    <th class="py-3.5 px-4">Commission</th>
+                                    <th class="py-3.5 px-4 text-right">Advance Stage</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                {% if deals | length == 0 %}
+                                <tr>
+                                    <td colspan="7" class="py-12 text-center text-slate-400">
+                                        <i class="fa-solid fa-handshake text-4xl mb-3 text-amber-400 block"></i>
+                                        <p class="font-bold text-slate-700 text-sm">No Active Deals in Pipeline</p>
+                                        <p class="text-xs text-slate-400 mt-1 mb-4">Record deals as negotiations advance to track commission (2% < ₹1 Cr, 1% ≥ ₹1 Cr).</p>
+                                        <button type="button" onclick="openModal('addDealModal')" class="px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white rounded-xl text-xs font-bold shadow">
+                                            <i class="fa-solid fa-plus mr-1"></i> Record New Deal
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                {% for d in deals %}
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-mono font-bold text-slate-500">#DEAL-{{ d.id }}</td>
+                                    <td class="py-3.5 px-4 font-semibold text-slate-900">
+                                        <div>{{ d.prop_title }}</div>
+                                        <div class="text-emerald-700 font-bold text-[11px]">{{ d.prop_location }}</div>
+                                    </td>
+                                    <td class="py-3.5 px-4">
+                                        <div class="font-bold text-slate-800">{{ d.buyer_name }}</div>
+                                        <div class="text-[11px] text-slate-400 font-mono">{{ d.buyer_phone }}</div>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-extrabold text-brand-900">
+                                        {{ d.deal_amount | currency_inr }}
+                                    </td>
+                                    <td class="py-3.5 px-4">
+                                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold capitalize {% if d.status == 'registration' or d.status == 'closed' %}bg-emerald-100 text-emerald-800{% elif d.status == 'agreement' %}bg-blue-100 text-blue-800{% elif d.status == 'negotiation' %}bg-amber-100 text-amber-800{% else %}bg-slate-100 text-slate-700{% endif %}">
+                                            {{ d.status.replace('_', ' ') }}
+                                        </span>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-extrabold text-emerald-700">
+                                        {{ d.commission_amount | currency_inr }}
+                                        <span class="text-[10px] font-normal text-slate-400 block">({{ d.commission_rate }}%)</span>
+                                    </td>
+                                    <td class="py-3.5 px-4 text-right">
+                                        <form action="{{ url_for('admin_update_deal_status') }}" method="POST" class="inline-flex gap-1">
+                                            <input type="hidden" name="deal_id" value="{{ d.id }}">
+                                            <select name="status" onchange="this.form.submit()" class="bg-slate-50 border border-slate-200 rounded px-2 py-1 text-[11px] font-bold text-slate-700">
+                                                <option value="proposal" {% if d.status == 'proposal' %}selected{% endif %}>Proposal</option>
+                                                <option value="site_visit_done" {% if d.status == 'site_visit_done' %}selected{% endif %}>Site Visit Done</option>
+                                                <option value="negotiation" {% if d.status == 'negotiation' %}selected{% endif %}>Negotiation</option>
+                                                <option value="agreement" {% if d.status == 'agreement' %}selected{% endif %}>Agreement</option>
+                                                <option value="registration" {% if d.status == 'registration' %}selected{% endif %}>Registration</option>
+                                                <option value="closed" {% if d.status == 'closed' %}selected{% endif %}>Closed / Received</option>
+                                            </select>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ================= MODALS ================= -->
+
+<!-- 1. Add Unit Modal -->
+<div id="addPropertyModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-6">
+            <h3 class="font-extrabold text-slate-900 text-lg">Add Apartment, Villa or Plot to Inventory</h3>
+            <button onclick="closeModal('addPropertyModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+
+        <form action="{{ url_for('admin_add_property') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Property Category *</label>
+                    <select name="property_category" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-brand-900">
+                        <option value="Apartment">Apartment / Flat</option>
+                        <option value="Villa">Luxury Villa</option>
+                        <option value="Plot">Open Plot / Land</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">BHK Configuration</label>
+                    <select name="bhk" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="2 BHK">2 BHK</option>
+                        <option value="3 BHK" selected>3 BHK</option>
+                        <option value="4 BHK">4 BHK</option>
+                        <option value="5 BHK">5 BHK / Penthouse</option>
+                        <option value="Plot">Plot (N/A)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Title *</label>
+                <input type="text" name="title" required placeholder="e.g. 250 Sq. Yds Residential Plot in Patancheru / 3 BHK Flat" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Seller / Owner Name *</label>
+                    <input type="text" name="seller_name" required placeholder="Owner name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Seller Phone *</label>
+                    <input type="text" name="seller_phone" required placeholder="+91 98765 43210" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Location *</label>
+                    <select name="location" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="Patancheru">Patancheru</option>
+                        <option value="Kompally">Kompally</option>
+                        <option value="Tellapur">Tellapur</option>
+                        <option value="Shamshabad">Shamshabad</option>
+                        <option value="Gachibowli">Gachibowli</option>
+                        <option value="Kokapet">Kokapet</option>
+                        <option value="Kondapur">Kondapur</option>
+                        <option value="Miyapur">Miyapur</option>
+                        <option value="Manikonda">Manikonda</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Built-up Sft / Extent</label>
+                    <input type="number" name="builtup_area" placeholder="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Price (₹) *</label>
+                    <input type="number" name="price" placeholder="e.g. 8500000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-brand-900">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Upload Real Property Photo (Optional)</label>
+                <input type="file" name="image_file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200">
+                <span class="text-[10px] text-slate-400 mt-1 block">Leave empty if no photo is available yet.</span>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                <button type="button" onclick="closeModal('addPropertyModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Cancel</button>
+                <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-brand-700 hover:bg-brand-800 shadow">Save Unit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 2. Schedule Visit Modal -->
+<div id="scheduleVisitModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+        <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-6">
+            <h3 class="font-extrabold text-slate-900 text-lg">Schedule Weekend Property Visit</h3>
+            <button onclick="closeModal('scheduleVisitModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+
+        <form action="{{ url_for('admin_schedule_visit') }}" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Select Unit *</label>
+                <select id="modal_property_id" name="property_id" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                    {% if recent_properties | length == 0 %}
+                    <option value="" disabled selected>No properties in inventory — add a unit first</option>
+                    {% else %}
+                    {% for p in recent_properties %}
+                    <option value="{{ p.id }}">{{ p.property_category }} - {{ p.title }} (₹{{ p.price | currency_inr }})</option>
+                    {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Select Buyer *</label>
+                <select id="modal_buyer_id" name="buyer_id" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                    {% if recent_buyers | length == 0 %}
+                    <option value="" disabled selected>No buyer inquiries — add a buyer requirement first</option>
+                    {% else %}
+                    {% for b in recent_buyers %}
+                    <option value="{{ b.id }}">{{ b.buyer_name }} ({{ b.buyer_phone }}) - {{ b.property_category }}</option>
+                    {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Visit Date (Sat/Sun) *</label>
+                    <input type="date" name="visit_date" required value="2026-11-28" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Time Slot *</label>
+                    <select name="visit_time" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="10:00 AM">10:00 AM (Morning)</option>
+                        <option value="11:30 AM">11:30 AM</option>
+                        <option value="03:00 PM">03:00 PM (Afternoon)</option>
+                        <option value="04:30 PM">04:30 PM (Evening)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Assigned Field Lead</label>
+                <input type="text" name="executive_name" placeholder="e.g. Field Executive / Manager" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Upload Real Property Photo (Optional)</label>
+                <input type="file" name="image_file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200">
+                <span class="text-[10px] text-slate-400 mt-1 block">Leave empty if no photo is available yet.</span>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                <button type="button" onclick="closeModal('scheduleVisitModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Cancel</button>
+                <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow">Confirm Visit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 3. Add Deal Modal -->
+<div id="addDealModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+        <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-6">
+            <h3 class="font-extrabold text-slate-900 text-lg">Record New Transaction Deal</h3>
+            <button onclick="closeModal('addDealModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+
+        <form action="{{ url_for('admin_add_deal') }}" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Select Property *</label>
+                <select name="property_id" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                    {% if recent_properties | length == 0 %}
+                    <option value="" disabled selected>No properties in inventory — add a unit first</option>
+                    {% else %}
+                    {% for p in recent_properties %}
+                    <option value="{{ p.id }}">{{ p.property_category }} - {{ p.title }} (₹{{ p.price | currency_inr }})</option>
+                    {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Select Buyer *</label>
+                <select name="buyer_id" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                    {% if recent_buyers | length == 0 %}
+                    <option value="" disabled selected>No buyer inquiries — add a buyer requirement first</option>
+                    {% else %}
+                    {% for b in recent_buyers %}
+                    <option value="{{ b.id }}">{{ b.buyer_name }} ({{ b.buyer_phone }})</option>
+                    {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Agreed Deal Value (₹) *</label>
+                    <input type="number" name="deal_amount" placeholder="e.g. 10000000" step="50000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-brand-900">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Initial Stage</label>
+                    <select name="status" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="proposal">Proposal</option>
+                        <option value="site_visit_done">Site Visit Done</option>
+                        <option value="negotiation" selected>Negotiation</option>
+                        <option value="agreement">Agreement</option>
+                        <option value="registration">Registration</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="bg-emerald-50 p-3 rounded-xl text-emerald-800 text-[11px] font-semibold">
+                <i class="fa-solid fa-calculator mr-1"></i> Commission rate will automatically calculate: <strong>2% below ₹1 Cr</strong> or <strong>1% at or above ₹1 Cr</strong>.
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Upload Real Property Photo (Optional)</label>
+                <input type="file" name="image_file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200">
+                <span class="text-[10px] text-slate-400 mt-1 block">Leave empty if no photo is available yet.</span>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                <button type="button" onclick="closeModal('addDealModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Cancel</button>
+                <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-brand-700 hover:bg-brand-800 shadow">Save Deal</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.classList.remove('active');
+        });
+
+        const targetTab = document.getElementById(tabId);
+        if (targetTab) {
+            targetTab.classList.add('active');
+        }
+
+        const targetBtn = document.getElementById('nav-' + tabId);
+        if (targetBtn) {
+            targetBtn.classList.add('active');
+        }
+
+        window.location.hash = tabId;
+    }
+
+    function toggleSubmissionTable(type) {
+        const propTable = document.getElementById('table-recent-props');
+        const buyerTable = document.getElementById('table-recent-buyers');
+        const btnProps = document.getElementById('btn-sub-props');
+        const btnBuyers = document.getElementById('btn-sub-buyers');
+
+        if (type === 'props') {
+            propTable.classList.remove('hidden');
+            buyerTable.classList.add('hidden');
+            btnProps.className = "px-4 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs";
+            btnBuyers.className = "px-4 py-1.5 rounded-lg text-slate-600 hover:text-slate-900";
+        } else {
+            propTable.classList.add('hidden');
+            buyerTable.classList.remove('hidden');
+            btnBuyers.className = "px-4 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs";
+            btnProps.className = "px-4 py-1.5 rounded-lg text-slate-600 hover:text-slate-900";
+        }
+    }
+
+    function openModal(modalId) {
+        document.getElementById(modalId).classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function scheduleVisitFromMatch(propId, buyerId) {
+        document.getElementById('modal_property_id').value = propId;
+        document.getElementById('modal_buyer_id').value = buyerId;
+        openModal('scheduleVisitModal');
+    }
+
+    function scheduleForBuyer(buyerId, buyerName) {
+        document.getElementById('modal_buyer_id').value = buyerId;
+        openModal('scheduleVisitModal');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const hash = window.location.hash.replace('#', '');
+        if (hash && document.getElementById(hash)) {
+            switchTab(hash);
+        }
+    });
+</script>
+{% endblock %}

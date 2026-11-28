@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ property.title }} - HPM Hyderabad{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb Header -->
+<div class="bg-slate-900 py-6 border-b border-slate-800 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex text-xs text-slate-400 mb-2">
+            <a href="{{ url_for('index') }}" class="hover:text-emerald-400">Home</a>
+            <span class="mx-2">/</span>
+            <a href="{{ url_for('properties', category=property.property_category) }}" class="hover:text-emerald-400">{{ property.property_category }}s</a>
+            <span class="mx-2">/</span>
+            <span class="text-emerald-400 font-semibold">{{ property.location }}</span>
+        </nav>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold">{{ property.title }}</h1>
+                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300 mt-1">
+                    <span class="flex items-center gap-1 text-emerald-400 font-bold">
+                        <i class="fa-solid fa-location-dot"></i> {{ property.location }}
+                    </span>
+                    {% if property.landmark %}
+                    <span>• Landmark: {{ property.landmark }}</span>
+                    {% endif %}
+                    <span>• Category: <strong class="text-white">{{ property.property_category }}</strong></span>
+                    {% if property.bhk and property.bhk != 'Plot' and property.bhk != 'N/A' %}
+                    <span>• {{ property.bhk }}</span>
+                    {% endif %}
+                    <span>• ID: #HPM-{{ property.id }}</span>
+                </div>
+            </div>
+            <div class="text-left md:text-right">
+                <span class="text-xs text-slate-400 block">Total Expected Price</span>
+                <span class="text-3xl font-extrabold text-emerald-400">{{ property.price | currency_inr }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Main Details (Left 2 Cols) -->
+        <div class="lg:col-span-2 space-y-8">
+            
+            <!-- Property Hero Visual: Only show image if uploaded; otherwise elegant architectural showcase -->
+            <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm relative">
+                {% if property.image_url %}
+                    <img src="{{ property.image_url }}" alt="{{ property.title }}" class="w-full h-96 object-cover">
+                {% else %}
+                    <div class="w-full h-80 sm:h-96 bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
+                        <div class="w-20 h-20 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-emerald-400 text-3xl mb-4 shadow-xl">
+                            {% if property.property_category == 'Apartment' %}
+                                <i class="fa-solid fa-building"></i>
+                            {% elif property.property_category == 'Villa' %}
+                                <i class="fa-solid fa-house-chimney-window"></i>
+                            {% else %}
+                                <i class="fa-solid fa-vector-square"></i>
+                            {% endif %}
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-1">{{ property.title }}</h2>
+                        <p class="text-xs text-emerald-400 font-semibold mb-3">{{ property.location }} • {{ property.property_type }}</p>
+                        <div class="inline-flex items-center gap-2 bg-slate-800/80 border border-slate-700/80 px-4 py-1.5 rounded-full text-xs text-slate-300">
+                            <i class="fa-solid fa-camera text-slate-400"></i> Direct Listing • Walkthrough & Photos Arranged on Weekend Site Visit
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div class="absolute top-4 left-4 flex gap-2 z-10">
+                    <span class="bg-brand-900/90 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md backdrop-blur-md">
+                        {{ property.property_category }}
+                    </span>
+                    {% if property.bhk and property.bhk != 'Plot' and property.bhk != 'N/A' %}
+                    <span class="bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md">
+                        {{ property.bhk }}
+                    </span>
+                    {% endif %}
+                    <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md">
+                        <i class="fa-solid fa-shield-halved mr-1"></i> {{ property.approval }}
+                    </span>
+                </div>
+                <div class="absolute bottom-4 right-4 bg-slate-900/90 backdrop-blur-md text-white px-3 py-1.5 rounded-xl text-xs font-bold z-10">
+                    {{ property.possession_status }}
+                </div>
+            </div>
+
+            <!-- Key Specifications Grid -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="text-base font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-brand-600"></i> Property Specifications
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    {% if property.builtup_area > 0 %}
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <span class="text-xs text-slate-400 block">Built-up Area</span>
+                        <span class="text-lg font-extrabold text-slate-800">{{ property.builtup_area }} Sft</span>
+                    </div>
+                    {% endif %}
+
+                    {% if property.plot_size > 0 %}
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <span class="text-xs text-slate-400 block">Plot Extent</span>
+                        <span class="text-lg font-extrabold text-slate-800">{{ property.plot_size }} Sq. Yards</span>
+                    </div>
+                    {% endif %}
+
+                    {% if property.bathrooms > 0 %}
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <span class="text-xs text-slate-400 block">Bathrooms</span>
+                        <span class="text-lg font-extrabold text-slate-800">{{ property.bathrooms }} Baths</span>
+                    </div>
+                    {% endif %}
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <span class="text-xs text-slate-400 block">Facing Direction</span>
+                        <span class="text-lg font-extrabold text-slate-800">{{ property.facing }}</span>
+                    </div>
+
+                    {% if property.furnishing and property.furnishing != 'N/A' %}
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <span class="text-xs text-slate-400 block">Furnishing</span>
+                        <span class="text-sm font-extrabold text-slate-800">{{ property.furnishing }}</span>
+                    </div>
+                    {% endif %}
+
+                    {% if property.floor_info %}
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <span class="text-xs text-slate-400 block">Floor / Elevation</span>
+                        <span class="text-sm font-extrabold text-slate-800">{{ property.floor_info }}</span>
+                    </div>
+                    {% endif %}
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <span class="text-xs text-slate-400 block">Approval Certification</span>
+                        <span class="text-sm font-extrabold text-emerald-700">{{ property.approval }}</span>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <span class="text-xs text-slate-400 block">Possession Status</span>
+                        <span class="text-sm font-extrabold text-brand-900">{{ property.possession_status }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="text-base font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">Description & Highlights</h3>
+                <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line mb-6">
+                    {{ property.description }}
+                </p>
+
+                {% if property.features %}
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Amenities & Society Infrastructure</h4>
+                <div class="flex flex-wrap gap-2">
+                    {% for feat in property.features.split(',') %}
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 font-semibold text-xs border border-emerald-100">
+                        <i class="fa-solid fa-check text-emerald-600"></i> {{ feat.strip() }}
+                    </span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Transparency & Buyer Protection Guarantee -->
+            <div class="bg-brand-900 text-white p-6 rounded-2xl shadow-md border border-brand-800 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl flex-shrink-0">
+                    <i class="fa-solid fa-hand-holding-hand"></i>
+                </div>
+                <div>
+                    <h4 class="text-base font-bold text-white mb-1">HPM Zero-Brokerage Guarantee for Home Buyers</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                        Buyers never pay any brokerage or viewing fee. All title documents, occupancy certificates (OC), and RERA registrations are screened before our field coordinators escort you on weekend property tours.
+                    </p>
+                    <div class="flex flex-wrap gap-4 text-xs text-emerald-300 font-semibold">
+                        <span><i class="fa-solid fa-check"></i> 100% Free for Buyers</span>
+                        <span><i class="fa-solid fa-check"></i> Direct Owner Pricing</span>
+                        <span><i class="fa-solid fa-check"></i> Escorted Weekend Visits</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Actions & Weekend Visit Booking -->
+        <div class="lg:col-span-1 space-y-6">
+            <div id="schedule-visit" class="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-lg sticky top-28">
+                <div class="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900">Book Weekend Property Visit</h3>
+                        <p class="text-[11px] text-slate-500">Free escorted walkthrough with field lead</p>
+                    </div>
+                </div>
+
+                <form action="{{ url_for('buyer_requirement') }}" method="POST" class="space-y-4">
+                    <input type="hidden" name="notes" value="Inquired for Property #{{ property.id }}: {{ property.title }} in {{ property.location }} ({{ property.price | currency_inr }})">
+                    <input type="hidden" name="property_category" value="{{ property.property_category }}">
+                    <input type="hidden" name="bhk_preference" value="{{ property.bhk }}">
+                    <input type="hidden" name="preferred_locations_text" value="{{ property.location }}">
+                    <input type="hidden" name="min_budget" value="{{ property.price * 0.9 }}">
+                    <input type="hidden" name="max_budget" value="{{ property.price * 1.1 }}">
+                    <input type="hidden" name="min_size" value="{{ property.builtup_area or property.plot_size }}">
+                    <input type="hidden" name="max_size" value="{{ property.builtup_area or property.plot_size }}">
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Your Full Name *</label>
+                        <input type="text" name="buyer_name" required placeholder="e.g. Ramesh Naidu" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">WhatsApp / Phone Number *</label>
+                        <input type="tel" name="buyer_phone" required placeholder="+91 98765 43210" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Email (Optional)</label>
+                        <input type="email" name="buyer_email" placeholder="name@gmail.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Preferred Weekend Day</label>
+                        <select name="timeline" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                            <option value="Saturday Morning (10:00 AM)">This Saturday Morning (10:00 AM)</option>
+                            <option value="Saturday Afternoon (03:00 PM)">This Saturday Afternoon (03:00 PM)</option>
+                            <option value="Sunday Morning (10:00 AM)">This Sunday Morning (10:00 AM)</option>
+                            <option value="Sunday Afternoon (03:00 PM)">This Sunday Afternoon (03:00 PM)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-house-circle-check"></i> Confirm Weekend Property Visit
+                    </button>
+                    <p class="text-[10px] text-center text-slate-400">
+                        100% Free Service. Layout walkthrough & parking coordination included.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
