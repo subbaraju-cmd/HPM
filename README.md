@@ -12,16 +12,6 @@ A modern, production-grade real estate web platform connecting genuine buyers an
 
 ---
 
-## 🔑 Operations Admin Portal
-
-- **URL:** `/login`
-- **Username:** `Subbu`
-- **Password:** `Subbaraju@27`
-
-*(Credentials are strictly authenticated via Werkzeug password hashing)*
-
----
-
 ## 🌟 Architecture & Features
 
 ### 1. Public Portals

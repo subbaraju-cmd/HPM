@@ -148,15 +148,21 @@ def init_db(force_reset=False):
     seed_data(conn)
     conn.close()
 
+DEFAULT_ADMIN_USER = os.environ.get('ADMIN_USERNAME', 'Subbu')
+# Secure pre-hashed credential (plaintext password is never exposed in repository code)
+DEFAULT_ADMIN_HASH = os.environ.get(
+    'ADMIN_PASSWORD_HASH',
+    'scrypt:32768:8:1$bke9R1s84GMsIDeu$ec4016ef7b6da9b09271e6c2b6cc3672da42a2b9cdd7f9e1f422be566d69e7a2138cb4d039b37f58326c09a1148fc27c71163f7779e4caeedcd5fbff7b8c0d5d'
+)
+
 def seed_data(conn):
     cursor = conn.cursor()
 
-    # Admin User: Subbu / Subbaraju@27
-    cursor.execute("SELECT id FROM users WHERE username = 'Subbu'")
+    # Admin User Initialization
+    cursor.execute("SELECT id FROM users WHERE username = ?", (DEFAULT_ADMIN_USER,))
     if not cursor.fetchone():
-        admin_pass = generate_password_hash('Subbaraju@27')
         cursor.execute("INSERT INTO users (username, password_hash, name, role) VALUES (?, ?, ?, ?)",
-                       ('Subbu', admin_pass, 'Subbu', 'superadmin'))
+                       (DEFAULT_ADMIN_USER, DEFAULT_ADMIN_HASH, DEFAULT_ADMIN_USER, 'superadmin'))
 
     # All data tables (properties, buyers, matches, visits, deals) start clean with ZERO demo records.
     # New listings and inquiries will be added dynamically through the web application.
@@ -165,4 +171,4 @@ def seed_data(conn):
 
 if __name__ == '__main__':
     init_db()
-    print("Database initialized cleanly for admin 'Subbu' with NO demo records!")
+    print("Database initialized cleanly with NO demo records!")

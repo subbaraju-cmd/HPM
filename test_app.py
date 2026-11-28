@@ -4,16 +4,24 @@ Testing Clean Setup, Subbu Admin Authentication, Dynamic Land/Property Uploads, 
 """
 import unittest
 from app import app
-from database import init_db
+from database import init_db, get_db_connection
+from werkzeug.security import generate_password_hash
 
 class HPMTestCase(unittest.TestCase):
     def setUp(self):
-        init_db()
+        init_db(force_reset=True)
+        # Seed a test admin for automated testing
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute("INSERT OR REPLACE INTO users (username, password_hash, name, role) VALUES (?, ?, ?, ?)",
+                  ('test_admin', generate_password_hash('TestPass123!'), 'Test Admin', 'admin'))
+        conn.commit()
+        conn.close()
         self.app = app.test_client()
         self.app.testing = True
 
     def tearDown(self):
-        init_db()
+        init_db(force_reset=True)
 
     def test_homepage_clean_state(self):
         response = self.app.get('/')
@@ -104,11 +112,11 @@ class HPMTestCase(unittest.TestCase):
         self.assertIn(b'Invalid admin username or password', bad_res.data)
         self.assertNotIn(b'admin123', bad_res.data)
 
-        # 4. Successful login with user Subbu / Subbaraju@27
-        login_res = self.app.post('/login', data={'username': 'Subbu', 'password': 'Subbaraju@27'}, follow_redirects=True)
+        # 4. Successful login with test admin
+        login_res = self.app.post('/login', data={'username': 'test_admin', 'password': 'TestPass123!'}, follow_redirects=True)
         self.assertEqual(login_res.status_code, 200)
         self.assertIn(b'HPM Operations Admin Console', login_res.data)
-        self.assertIn(b'Subbu', login_res.data)
+        self.assertIn(b'Test Admin', login_res.data)
         self.assertIn(b'Inventory Management', login_res.data)
 
     def test_commission_calculator_api(self):
