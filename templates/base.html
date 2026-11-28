@@ -42,6 +42,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+        function handleImgError(img) {
+            img.onerror = null;
+            img.src = "{{ url_for('static', filename='images/property-placeholder.svg') }}";
+        }
+    </script>
     {% block head_extra %}{% endblock %}
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans flex flex-col min-h-screen selection:bg-brand-500 selection:text-white">
@@ -109,21 +115,59 @@
                     </a>
                 </nav>
 
-                <!-- Action CTAs -->
-                <div class="flex items-center gap-3">
+                <!-- Action CTAs & Mobile Hamburger -->
+                <div class="flex items-center gap-2 sm:gap-3">
                     <a href="{{ url_for('buyer_requirement') }}" class="hidden lg:inline-flex items-center gap-2 text-sm font-semibold text-brand-900 bg-brand-50 hover:bg-brand-100 border border-brand-200 px-4 py-2.5 rounded-lg transition">
                         <i class="fa-solid fa-magnifying-glass text-brand-600"></i> Find My Property
                     </a>
-                    <a href="{{ url_for('seller_upload') }}" class="inline-flex items-center gap-2 text-sm font-bold text-white bg-brand-700 hover:bg-brand-800 shadow-sm hover:shadow px-5 py-2.5 rounded-lg transition transform hover:-translate-y-0.5">
-                        <i class="fa-solid fa-plus-circle text-emerald-300"></i> Post Property <span class="bg-emerald-500/30 text-emerald-100 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Free</span>
+                    <a href="{{ url_for('seller_upload') }}" class="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold text-white bg-brand-700 hover:bg-brand-800 shadow-sm hover:shadow px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl transition transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-plus-circle text-emerald-300"></i> Post Property <span class="bg-emerald-500/30 text-emerald-100 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase hidden sm:inline">Free</span>
                     </a>
                     {% if session.get('admin_logged_in') %}
                     <a href="{{ url_for('admin_dashboard') }}" class="hidden sm:inline-flex items-center gap-2 text-xs font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-3 py-2 rounded-lg transition">
                         <i class="fa-solid fa-shield-halved text-amber-600"></i> Admin Panel
                     </a>
                     {% endif %}
+                    <!-- Mobile Hamburger Button -->
+                    <button type="button" id="mobile-menu-btn" class="md:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-700 hover:text-brand-700 hover:bg-slate-100 focus:outline-none transition" aria-label="Toggle Navigation">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
                 </div>
             </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white/98 px-4 pt-3 pb-5 shadow-lg animate-fade-in">
+            <nav class="space-y-1 text-sm font-semibold text-slate-700">
+                <a href="{{ url_for('index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl {% if request.endpoint == 'index' %}bg-brand-50 text-brand-800 font-bold{% else %}hover:bg-slate-50{% endif %}">
+                    <i class="fa-solid fa-house text-brand-600 w-5"></i> Home
+                </a>
+                <a href="{{ url_for('properties', category='Apartment') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50">
+                    <i class="fa-solid fa-building text-brand-600 w-5"></i> Apartments & Flats
+                </a>
+                <a href="{{ url_for('properties', category='Villa') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50">
+                    <i class="fa-solid fa-house-chimney-window text-brand-600 w-5"></i> Luxury Villas
+                </a>
+                <a href="{{ url_for('properties', category='Plot') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50">
+                    <i class="fa-solid fa-vector-square text-brand-600 w-5"></i> Open Plots & Land
+                </a>
+                <a href="{{ url_for('buyer_requirement') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl {% if request.endpoint == 'buyer_requirement' %}bg-brand-50 text-brand-800 font-bold{% else %}hover:bg-slate-50{% endif %}">
+                    <i class="fa-solid fa-magnifying-glass text-brand-600 w-5"></i> Buyer Requirement
+                </a>
+                <a href="{{ url_for('how_it_works') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl {% if request.endpoint == 'how_it_works' %}bg-brand-50 text-brand-800 font-bold{% else %}hover:bg-slate-50{% endif %}">
+                    <i class="fa-solid fa-circle-question text-brand-600 w-5"></i> How It Works
+                </a>
+                <div class="pt-3 mt-2 border-t border-slate-100 flex flex-col gap-2">
+                    <a href="tel:9849992427" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs hover:bg-slate-200 transition">
+                        <i class="fa-solid fa-phone text-emerald-600"></i> Call HPM: 9849992427
+                    </a>
+                    {% if session.get('admin_logged_in') %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="flex items-center justify-center gap-2 py-2 px-4 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 font-bold text-xs">
+                        <i class="fa-solid fa-shield-halved text-amber-600"></i> Admin Panel
+                    </a>
+                    {% endif %}
+                </div>
+            </nav>
         </div>
     </header>
 
@@ -159,6 +203,13 @@
         {% block content %}{% endblock %}
     </main>
 
+    <!-- Mobile Floating Quick Call Button -->
+    <aside aria-label="Direct Call Support" class="fixed bottom-5 right-5 z-40 md:hidden">
+        <a href="tel:9849992427" class="w-13 h-13 p-3.5 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-xl hover:bg-emerald-700 active:scale-95 transition transform border-2 border-white/90" aria-label="Call HPM directly at 9849992427">
+            <i class="fa-solid fa-phone text-lg"></i>
+        </a>
+    </aside>
+
     <!-- Footer -->
     <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 pt-16 pb-8 mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -180,6 +231,11 @@
                     <div class="flex items-center gap-3 text-xs text-emerald-400 font-semibold bg-slate-800/80 p-3 rounded-lg border border-slate-700/60">
                         <i class="fa-solid fa-shield-heart text-lg"></i>
                         <span>Zero Buyer Fees • Direct Owner Connect • Telangana RERA & HMDA Compliant</span>
+                    </div>
+                    <div class="mt-3 flex items-center gap-2">
+                        <a href="tel:9849992427" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition border border-emerald-500/30 font-bold text-xs">
+                            <i class="fa-solid fa-phone text-emerald-400"></i> Direct Call: 9849992427
+                        </a>
                     </div>
                 </div>
 

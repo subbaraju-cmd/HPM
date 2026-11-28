@@ -44,41 +44,31 @@
         <div class="lg:col-span-2 space-y-8">
             
             <!-- Property Hero Visual: Only show image if uploaded; otherwise elegant architectural showcase -->
-            <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm relative">
+            <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-premium-card relative">
                 {% if property.image_url %}
-                    <img src="{{ property.image_url }}" alt="{{ property.title }}" class="w-full h-96 object-cover">
+                    <img src="{{ property.image_url }}" alt="{{ property.title }}" loading="eager" onerror="handleImgError(this)" class="w-full h-80 sm:h-96 object-cover">
                 {% else %}
-                    <div class="w-full h-80 sm:h-96 bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
-                        <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
-                        <div class="w-20 h-20 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-emerald-400 text-3xl mb-4 shadow-xl">
-                            {% if property.property_category == 'Apartment' %}
-                                <i class="fa-solid fa-building"></i>
-                            {% elif property.property_category == 'Villa' %}
-                                <i class="fa-solid fa-house-chimney-window"></i>
-                            {% else %}
-                                <i class="fa-solid fa-vector-square"></i>
-                            {% endif %}
-                        </div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-1">{{ property.title }}</h2>
-                        <p class="text-xs text-emerald-400 font-semibold mb-3">{{ property.location }} • {{ property.property_type }}</p>
-                        <div class="inline-flex items-center gap-2 bg-slate-800/80 border border-slate-700/80 px-4 py-1.5 rounded-full text-xs text-slate-300">
-                            <i class="fa-solid fa-camera text-slate-400"></i> Direct Listing • Walkthrough & Photos Arranged on Weekend Site Visit
-                        </div>
-                    </div>
+                    <img src="{{ url_for('static', filename='images/property-placeholder.svg') }}" alt="{{ property.title }}" class="w-full h-80 sm:h-96 object-cover">
                 {% endif %}
 
-                <div class="absolute top-4 left-4 flex gap-2 z-10">
-                    <span class="bg-brand-900/90 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md backdrop-blur-md">
+                <div class="absolute top-4 left-4 flex flex-wrap gap-2 z-10">
+                    <span class="bg-brand-900/90 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-md backdrop-blur-md">
                         {{ property.property_category }}
                     </span>
                     {% if property.bhk and property.bhk != 'Plot' and property.bhk != 'N/A' %}
-                    <span class="bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md">
+                    <span class="bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-md">
                         {{ property.bhk }}
                     </span>
                     {% endif %}
-                    <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md">
-                        <i class="fa-solid fa-shield-halved mr-1"></i> {{ property.approval }}
+                    {% if property.approval and ('RERA' in property.approval or 'HMDA' in property.approval) %}
+                    <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-md flex items-center gap-1">
+                        <i class="fa-solid fa-shield-halved text-[11px]"></i> {{ property.approval }}
                     </span>
+                    {% elif property.approval %}
+                    <span class="bg-slate-800/90 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-md">
+                        {{ property.approval }}
+                    </span>
+                    {% endif %}
                 </div>
                 <div class="absolute bottom-4 right-4 bg-slate-900/90 backdrop-blur-md text-white px-3 py-1.5 rounded-xl text-xs font-bold z-10">
                     {{ property.possession_status }}
@@ -235,6 +225,12 @@
                     <p class="text-[10px] text-center text-slate-400">
                         100% Free Service. Layout walkthrough & parking coordination included.
                     </p>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="text-slate-500 font-medium">Prefer to speak directly?</span>
+                        <a href="tel:9849992427" class="font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1.5 py-1 px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition">
+                            <i class="fa-solid fa-phone text-emerald-600 text-[10px]"></i> 9849992427
+                        </a>
+                    </div>
                 </form>
             </div>
         </div>

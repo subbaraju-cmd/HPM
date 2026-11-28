@@ -222,29 +222,29 @@
     </div>
 </section>
 
-<!-- Trust Metric Highlights -->
-<section class="bg-white border-b border-slate-200 py-8">
+<!-- Trust Metric Highlights (Genuine Real-Time Database Counts) -->
+<section class="bg-white border-b border-slate-200/90 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div class="p-4">
-                <div class="text-3xl lg:text-4xl font-extrabold text-brand-900 mb-1">{{ active_count }}+</div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-slate-100">
+            <div class="p-3 sm:p-4">
+                <div class="text-3xl lg:text-4xl font-extrabold text-brand-900 mb-1 tracking-tight">{{ active_count }}{% if active_count >= 10 %}+{% endif %}</div>
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Units for Sale</div>
-                <div class="text-[11px] text-emerald-600 font-semibold mt-1">{{ apartment_count }} Flats • {{ villa_count }} Villas • {{ plot_count }} Plots</div>
+                <div class="text-[11px] text-emerald-700 font-semibold mt-1">{{ apartment_count }} Flats • {{ villa_count }} Villas • {{ plot_count }} Plots</div>
             </div>
-            <div class="p-4">
-                <div class="text-3xl lg:text-4xl font-extrabold text-brand-900 mb-1">{{ buyer_count }}+</div>
+            <div class="p-3 sm:p-4">
+                <div class="text-3xl lg:text-4xl font-extrabold text-brand-900 mb-1 tracking-tight">{{ buyer_count }}{% if buyer_count >= 10 %}+{% endif %}</div>
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Active Home Seekers</div>
-                <div class="text-[11px] text-slate-400 mt-1">Pre-qualified buyers</div>
+                <div class="text-[11px] text-slate-500 mt-1">Pre-qualified direct buyers</div>
             </div>
-            <div class="p-4">
-                <div class="text-3xl lg:text-4xl font-extrabold text-brand-900 mb-1">100% Free</div>
+            <div class="p-3 sm:p-4">
+                <div class="text-3xl lg:text-4xl font-extrabold text-brand-900 mb-1 tracking-tight">100% Free</div>
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-500">For Home & Land Buyers</div>
-                <div class="text-[11px] text-slate-400 mt-1">Zero brokerage fees</div>
+                <div class="text-[11px] text-emerald-700 font-semibold mt-1">Zero buyer brokerage</div>
             </div>
-            <div class="p-4">
-                <div class="text-3xl lg:text-4xl font-extrabold text-brand-900 mb-1">Sat & Sun</div>
-                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Escorted Property Visits</div>
-                <div class="text-[11px] text-slate-400 mt-1">Free field tour & maps</div>
+            <div class="p-3 sm:p-4">
+                <div class="text-3xl lg:text-4xl font-extrabold text-brand-900 mb-1 tracking-tight">Sat & Sun</div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Escorted Site Visits</div>
+                <div class="text-[11px] text-slate-500 mt-1">Free field tour & maps</div>
             </div>
         </div>
     </div>
@@ -384,29 +384,17 @@
         {% else %}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {% for prop in featured_properties %}
-            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-premium-card shadow-premium-hover flex flex-col group">
                 
-                <!-- Card Visual: ONLY display image if an actual photo has been uploaded! Otherwise show clean architectural card -->
-                <div class="relative h-48 overflow-hidden bg-slate-900">
+                <!-- Card Visual: ONLY display genuine image if available; otherwise elegant architectural SVG placeholder -->
+                <div class="relative card-image-container overflow-hidden bg-slate-900">
                     {% if prop.image_url %}
-                        <img src="{{ prop.image_url }}" alt="{{ prop.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img src="{{ prop.image_url }}" alt="{{ prop.title }}" loading="lazy" onerror="handleImgError(this)" class="w-full h-full object-cover">
                     {% else %}
-                        <div class="w-full h-full bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 flex flex-col items-center justify-center p-4 text-center relative overflow-hidden group-hover:from-slate-800 group-hover:to-brand-900 transition-all duration-300">
-                            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:12px_12px] pointer-events-none"></div>
-                            <div class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-emerald-400 text-xl mb-2 shadow-inner group-hover:scale-110 transition-transform">
-                                {% if prop.property_category == 'Apartment' %}
-                                    <i class="fa-solid fa-building"></i>
-                                厚 elif prop.property_category == 'Villa' %}
-                                    <i class="fa-solid fa-house-chimney-window"></i>
-                                {% else %}
-                                    <i class="fa-solid fa-vector-square"></i>
-                                {% endif %}
-                            </div>
-                            <span class="text-xs font-extrabold text-white tracking-wide">{{ prop.property_category }}</span>
-                            <span class="text-[11px] text-slate-300 font-medium">{{ prop.location }}</span>
-                        </div>
+                        <img src="{{ url_for('static', filename='images/property-placeholder.svg') }}" alt="{{ prop.title }}" loading="lazy" class="w-full h-full object-cover">
                     {% endif %}
 
+                    <!-- Top Badges -->
                     <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1 z-10">
                         <span class="bg-brand-900/90 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow backdrop-blur-md">
                             {{ prop.property_category }}
@@ -414,6 +402,12 @@
                         {% if prop.bhk and prop.bhk != 'Plot' and prop.bhk != 'N/A' %}
                         <span class="bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">
                             {{ prop.bhk }}
+                        </span>
+                        {% endif %}
+                        <!-- RERA / HMDA Verification Badge: ONLY displayed when genuinely verified in database -->
+                        {% if prop.approval and ('RERA' in prop.approval or 'HMDA' in prop.approval) %}
+                        <span class="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow flex items-center gap-1">
+                            <i class="fa-solid fa-shield-halved text-[9px]"></i> {{ 'RERA Verified' if 'RERA' in prop.approval else 'HMDA Approved' }}
                         </span>
                         {% endif %}
                     </div>
@@ -468,11 +462,11 @@
                         </div>
 
                         <div class="grid grid-cols-2 gap-2">
-                            <a href="{{ url_for('property_detail', prop_id=prop.id) }}" class="text-center py-2 px-2 rounded-lg border border-slate-200 hover:border-brand-600 text-slate-700 hover:text-brand-700 font-bold text-xs transition">
+                            <a href="{{ url_for('property_detail', prop_id=prop.id) }}" class="text-center py-2 px-2 rounded-xl border border-slate-200 hover:border-brand-600 text-slate-700 hover:text-brand-700 font-bold text-xs transition">
                                 Details
                             </a>
-                            <a href="{{ url_for('property_detail', prop_id=prop.id) }}#schedule-visit" class="text-center py-2 px-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs transition shadow-sm">
-                                Book Visit
+                            <a href="{{ url_for('property_detail', prop_id=prop.id) }}#schedule-visit" class="text-center py-2 px-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs transition shadow-sm hover:shadow flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-calendar-check text-[10px]"></i> Book Visit
                             </a>
                         </div>
                     </div>
@@ -622,43 +616,64 @@
                 </div>
             </div>
 
-            <div class="bg-white text-slate-800 p-8 rounded-3xl shadow-2xl border border-slate-100">
-                <div class="flex items-center justify-between mb-6">
-                    <h3 class="text-lg font-bold text-slate-900">Live Commission Calculator</h3>
-                    <span class="text-xs font-bold bg-brand-50 text-brand-700 px-2.5 py-1 rounded">For Sellers</span>
+            <div class="bg-white text-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-100">
+                <div class="flex items-center justify-between mb-5">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Live Commission Calculator</h3>
+                        <p class="text-xs text-slate-500">Calculate your exact fee in Hyderabad</p>
+                    </div>
+                    <span class="text-xs font-bold bg-brand-50 text-brand-700 px-3 py-1 rounded-full border border-brand-200/60">For Sellers</span>
                 </div>
 
-                <div class="space-y-6">
+                <div class="space-y-5">
+                    <!-- Quick Presets -->
                     <div>
-                        <div class="flex justify-between items-center text-sm font-bold text-slate-700 mb-2">
-                            <span>Expected Property Value:</span>
-                            <span id="calc-display-price" class="text-lg text-brand-800 font-extrabold">₹ 75,00,000 (75 Lakhs)</span>
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Quick Select Property Value:</span>
+                        <div class="grid grid-cols-4 gap-1.5">
+                            <button type="button" class="calc-preset-btn text-xs font-bold py-1.5 px-2 rounded-lg border border-slate-200 bg-slate-100 text-slate-700 hover:border-brand-600 transition" data-val="6000000" onclick="setCalcPreset(6000000)">₹60L</button>
+                            <button type="button" class="calc-preset-btn text-xs font-bold py-1.5 px-2 rounded-lg border border-slate-200 bg-slate-100 text-slate-700 hover:border-brand-600 transition" data-val="12000000" onclick="setCalcPreset(12000000)">₹1.2Cr</button>
+                            <button type="button" class="calc-preset-btn text-xs font-bold py-1.5 px-2 rounded-lg border border-slate-200 bg-slate-100 text-slate-700 hover:border-brand-600 transition" data-val="25000000" onclick="setCalcPreset(25000000)">₹2.5Cr</button>
+                            <button type="button" class="calc-preset-btn text-xs font-bold py-1.5 px-2 rounded-lg border border-slate-200 bg-slate-100 text-slate-700 hover:border-brand-600 transition" data-val="50000000" onclick="setCalcPreset(50000000)">₹5Cr</button>
                         </div>
-                        <input id="calc-range" type="range" min="3000000" max="50000000" step="500000" value="12000000" class="w-full accent-brand-600 h-2 bg-slate-200 rounded-lg cursor-pointer">
-                        <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-slate-700 mb-2">
+                            <span>Selected Value:</span>
+                            <span id="calc-display-price" class="text-base sm:text-lg text-brand-900 font-extrabold">₹ 1.20 Crores (₹ 1,20,00,000)</span>
+                        </div>
+                        <input id="calc-range" type="range" min="3000000" max="50000000" step="500000" value="12000000" class="custom-range cursor-pointer">
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-1.5">
                             <span>₹30 Lakhs</span>
-                            <span>₹1 Crore</span>
+                            <span>₹1 Crore (1% Tier)</span>
                             <span>₹5 Crores</span>
                         </div>
                     </div>
 
-                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                        <div class="flex justify-between text-sm">
-                            <span class="text-slate-600">Applicable Commission Tier:</span>
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3">
+                        <div class="flex justify-between text-xs sm:text-sm">
+                            <span class="text-slate-600">Applicable Tier:</span>
                             <span id="calc-tier" class="font-bold text-slate-900">1% (₹1 Crore & Above)</span>
                         </div>
-                        <div class="flex justify-between text-sm">
-                            <span class="text-slate-600">Commission Amount:</span>
-                            <span id="calc-commission" class="font-extrabold text-xl text-emerald-600">₹ 1,20,000</span>
+                        <div class="flex justify-between items-baseline text-sm">
+                            <span class="text-slate-600 font-medium">HPM Commission:</span>
+                            <span id="calc-commission" class="font-extrabold text-2xl text-emerald-700">₹ 1,20,000</span>
                         </div>
-                        <div class="flex justify-between text-xs pt-2 border-t border-slate-200">
-                            <span class="text-slate-500">When do you pay?</span>
-                            <span class="font-bold text-brand-800">Only After SRO Registration</span>
+                        
+                        <!-- Dynamic Savings Alert -->
+                        <div class="hidden bg-emerald-100/70 text-emerald-900 p-2.5 rounded-xl border border-emerald-300 text-xs font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-piggy-bank text-emerald-700 text-sm"></i>
+                            <span id="calc-savings"></span>
+                        </div>
+
+                        <div class="flex justify-between text-xs pt-2.5 border-t border-slate-200/80">
+                            <span class="text-slate-500">When is payment due?</span>
+                            <span class="font-bold text-brand-900 flex items-center gap-1"><i class="fa-solid fa-check-circle text-emerald-600 text-[10px]"></i> Only After SRO Registration</span>
                         </div>
                     </div>
 
                     <div class="flex items-center gap-3">
-                        <a href="{{ url_for('seller_upload') }}" class="w-full text-center py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition shadow-md shadow-brand-700/20">
+                        <a href="{{ url_for('seller_upload') }}" class="w-full text-center py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition shadow-md shadow-brand-700/20 hover:-translate-y-0.5 transform">
                             List Your Property Now (Free)
                         </a>
                     </div>

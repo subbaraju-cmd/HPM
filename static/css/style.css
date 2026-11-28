@@ -1,8 +1,10 @@
-/* HPM Custom Stylesheet */
+/* HPM Custom Stylesheet - Premium Enhancement */
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -11,17 +13,17 @@ body {
     background-color: #f8fafc;
 }
 
-/* Custom scrollbar */
+/* Custom refined scrollbar */
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
 }
 ::-webkit-scrollbar-track {
     background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
     background: #cbd5e1;
-    border-radius: 4px;
+    border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
@@ -29,9 +31,36 @@ body {
 
 /* Glassmorphism helpers */
 .glass-header {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-dark {
+    background: rgba(15, 23, 42, 0.85);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+}
+
+/* Premium Card Shadows */
+.shadow-premium-card {
+    box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+}
+
+.shadow-premium-hover {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.shadow-premium-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(22, 163, 74, 0.08);
+}
+
+/* Interactive lift effect */
+.hover-lift {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-lift:hover {
+    transform: translateY(-2px);
 }
 
 /* Badge styles */
@@ -45,6 +74,67 @@ body {
     color: #ffffff;
 }
 
+/* Range input styling for Commission Calculator */
+input[type="range"].custom-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 9999px;
+    background: #e2e8f0;
+    outline: none;
+    transition: background 0.2s;
+}
+
+input[type="range"].custom-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #16a34a;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.4);
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].custom-range::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    background: #15803d;
+}
+
+input[type="range"].custom-range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #16a34a;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.4);
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+/* Property card image fallback & aspect ratio */
+.card-image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: #0f172a;
+}
+
+.card-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shadow-premium-hover:hover .card-image-container img {
+    transform: scale(1.04);
+}
+
 /* Animation helpers */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(6px); }
@@ -53,9 +143,4 @@ body {
 
 .animate-fade-in {
     animation: fadeIn 0.3s ease-out forwards;
-}
-
-/* Card hover glow */
-.card-hover-glow:hover {
-    box-shadow: 0 10px 25px -5px rgba(22, 163, 74, 0.1), 0 8px 10px -6px rgba(22, 163, 74, 0.1);
 }

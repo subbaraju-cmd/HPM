@@ -272,27 +272,14 @@
             {% else %}
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {% for prop in properties %}
-                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-premium-card shadow-premium-hover flex flex-col group">
                     
-                    <!-- Card Visual: ONLY show uploaded image; if none, show sleek architectural box -->
-                    <div class="relative h-48 bg-slate-900 overflow-hidden">
+                    <!-- Card Visual: ONLY genuine uploaded image, or elegant architectural SVG placeholder -->
+                    <div class="relative card-image-container overflow-hidden bg-slate-900">
                         {% if prop.image_url %}
-                            <img src="{{ prop.image_url }}" alt="{{ prop.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <img src="{{ prop.image_url }}" alt="{{ prop.title }}" loading="lazy" onerror="handleImgError(this)" class="w-full h-full object-cover">
                         {% else %}
-                            <div class="w-full h-full bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 flex flex-col items-center justify-center p-4 text-center relative overflow-hidden group-hover:from-slate-800 group-hover:to-brand-900 transition-all duration-300">
-                                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:12px_12px] pointer-events-none"></div>
-                                <div class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-emerald-400 text-xl mb-2 shadow-inner group-hover:scale-110 transition-transform">
-                                    {% if prop.property_category == 'Apartment' %}
-                                        <i class="fa-solid fa-building"></i>
-                                    {% elif prop.property_category == 'Villa' %}
-                                        <i class="fa-solid fa-house-chimney-window"></i>
-                                    {% else %}
-                                        <i class="fa-solid fa-vector-square"></i>
-                                    {% endif %}
-                                </div>
-                                <span class="text-xs font-extrabold text-white tracking-wide">{{ prop.property_category }}</span>
-                                <span class="text-[11px] text-slate-300 font-medium">{{ prop.location }}</span>
-                            </div>
+                            <img src="{{ url_for('static', filename='images/property-placeholder.svg') }}" alt="{{ prop.title }}" loading="lazy" class="w-full h-full object-cover">
                         {% endif %}
 
                         <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1 z-10">
@@ -302,6 +289,12 @@
                             {% if prop.bhk and prop.bhk != 'Plot' and prop.bhk != 'N/A' %}
                             <span class="bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">
                                 {{ prop.bhk }}
+                            </span>
+                            {% endif %}
+                            <!-- RERA / HMDA Badge: ONLY shown when genuinely verified in database -->
+                            {% if prop.approval and ('RERA' in prop.approval or 'HMDA' in prop.approval) %}
+                            <span class="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow flex items-center gap-1">
+                                <i class="fa-solid fa-shield-halved text-[9px]"></i> {{ 'RERA Verified' if 'RERA' in prop.approval else 'HMDA Approved' }}
                             </span>
                             {% endif %}
                         </div>
@@ -354,10 +347,15 @@
                             </div>
 
                             <div class="grid grid-cols-2 gap-2">
-                                <a href="{{ url_for('property_detail', prop_id=prop.id) }}" class="text-center py-2 px-2.5 rounded-lg border border-slate-200 hover:border-brand-600 text-slate-700 font-bold text-xs transition">
+                                <a href="{{ url_for('property_detail', prop_id=prop.id) }}" class="text-center py-2 px-2.5 rounded-xl border border-slate-200 hover:border-brand-600 text-slate-700 hover:text-brand-700 font-bold text-xs transition">
                                     View Details
                                 </a>
-                                <a href="{{ url_for('property_detail', prop_id=prop.id) }}#schedule-visit" class="text-center py-2 px-2.5 rounded-lg bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs transition">
+                                <a href="{{ url_for('property_detail', prop_id=prop.id) }}#schedule-visit" class="text-center py-2 px-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs transition shadow-sm hover:shadow flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-calendar-check text-[10px]"></i> Book Visit
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                                     Book Visit
                                 </a>
                             </div>
