@@ -1,190 +1,288 @@
 {% extends 'base.html' %}
 
-{% block title %}Find a Property That Matches Your Requirements | HPM{% endblock %}
+{% block title %}Find a Property That Matches Your Needs | Hyderabad Property Match{% endblock %}
 
 {% block content %}
-<div class="bg-gradient-to-b from-brand-950 to-brand-900 py-12 text-white border-b border-brand-800">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3 border border-emerald-500/30">
-            <i class="fa-solid fa-compass text-[11px]"></i> Property Advisory & Requirement Matching
-        </span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Find a Property That Matches Your Requirements</h1>
-        <p class="text-sm sm:text-base text-slate-300 mt-2.5 max-w-2xl mx-auto leading-relaxed">
-            Tell us your preferred location, property type and budget. Share your requirements with Hyderabad Property Match so we can work towards identifying suitable property opportunities.
-        </p>
+<!-- Premium Hero Banner with Real Residential Property Photography -->
+<section class="relative min-h-[380px] sm:min-h-[420px] flex items-center justify-center text-white overflow-hidden py-14 sm:py-20 bg-slate-950">
+    <div class="absolute inset-0 z-0">
+        <img src="{{ url_for('static', filename='images/buyer-hero.jpg') }}" alt="Luxury Hyderabad Residential Property" class="w-full h-full object-cover object-center filter brightness-[0.35] contrast-[1.08] scale-105 transform animate-fade-in">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-brand-950/85"></div>
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
     </div>
-</div>
 
-<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-20 relative z-10">
-    <div class="bg-white rounded-3xl shadow-xl border border-slate-200/90 p-6 sm:p-10">
-        <form action="{{ url_for('buyer_requirement') }}" method="POST" class="space-y-8">
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold tracking-wider mb-4 backdrop-blur-md shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Find a Property That Matches Your Requirements
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
+            Find a Property That Matches <br class="hidden sm:inline"><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-200 to-emerald-400">Your Needs.</span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
+            Tell us your preferred corridor, configuration, and budget in Hyderabad. HPM works directly with verified property owners to match you with genuine apartments, luxury villas, and open plots, accompanied by escorted walkthroughs and transparent advisory.
+        </p>
+
+        <!-- Quick Value Highlights -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mt-6 text-xs sm:text-sm text-slate-200 font-semibold">
+            <span class="flex items-center gap-1.5 bg-slate-900/70 px-3.5 py-1.5 rounded-full border border-slate-700/80 backdrop-blur-md">
+                <i class="fa-solid fa-handshake text-emerald-400"></i> Direct Owner Introductions
+            </span>
+            <span class="flex items-center gap-1.5 bg-slate-900/70 px-3.5 py-1.5 rounded-full border border-slate-700/80 backdrop-blur-md">
+                <i class="fa-solid fa-person-walking-luggage text-teal-400"></i> Escorted Site Walkthroughs
+            </span>
+            <span class="flex items-center gap-1.5 bg-slate-900/70 px-3.5 py-1.5 rounded-full border border-slate-700/80 backdrop-blur-md">
+                <i class="fa-solid fa-shield-halved text-emerald-400"></i> Zero Spam Guarantee
+            </span>
+        </div>
+    </div>
+</section>
+
+<!-- Form Container -->
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 mb-20 relative z-20">
+    
+    <!-- Transparent Buyer Commission Notice Card -->
+    <div class="bg-gradient-to-r from-slate-900 via-brand-950 to-slate-900 rounded-2xl p-5 sm:p-6 mb-8 text-white border border-slate-800 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-teal-500/20 text-teal-400 border border-teal-500/30 flex items-center justify-center text-lg flex-shrink-0 mt-0.5">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <div>
+                <h4 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                    Transparent Buyer Brokerage Policy
+                    <span class="bg-teal-500/20 text-teal-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-teal-400/30 uppercase">Per Side</span>
+                </h4>
+                <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                    HPM charges a standardized commission: <strong>2% per side</strong> for properties below ₹1 Crore, and <strong>1% per side</strong> for properties ₹1 Crore & above. Commission is payable only upon successful deal closing. Zero upfront or registration fees for buyers.
+                </p>
+            </div>
+        </div>
+        <div class="flex-shrink-0 w-full md:w-auto text-center md:text-right">
+            <span class="inline-block text-xs font-extrabold text-teal-300 bg-slate-800/90 px-4 py-2 rounded-xl border border-slate-700">
+                1% or 2% Upon Closing
+            </span>
+        </div>
+    </div>
+
+    <!-- Main Requirement Form Card -->
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200/90 p-6 sm:p-10">
+        <form action="{{ url_for('buyer_requirement') }}" method="POST" class="space-y-9">
             
             <!-- 1. Contact Information -->
             <div>
-                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full bg-brand-900 text-white flex items-center justify-center text-xs">1</span>
-                    Your Contact Information
-                </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="flex items-center gap-3 mb-5 pb-3 border-b border-slate-100">
+                    <span class="w-7 h-7 rounded-full bg-brand-900 text-white flex items-center justify-center text-xs font-extrabold shadow-sm">1</span>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Full Name *</label>
-                        <input type="text" name="buyer_name" required placeholder="e.g. Siddharth Malhotra" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Your Contact Details</h3>
+                        <p class="text-xs text-slate-500">We will reach out confidentially with matched properties.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            Full Name <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-slate-400 text-xs"></i>
+                            <input type="text" name="buyer_name" required placeholder="e.g. Siddharth Malhotra" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3.5 py-2.5 text-sm font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+                        </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Phone / WhatsApp *</label>
-                        <input type="tel" name="buyer_phone" required placeholder="+91 98855 44332" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            Phone / WhatsApp <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <i class="fa-solid fa-phone absolute left-3.5 top-3.5 text-slate-400 text-xs"></i>
+                            <input type="tel" name="buyer_phone" required placeholder="e.g. 98499 92427" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3.5 py-2.5 text-sm font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+                        </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Email Address</label>
-                        <input type="email" name="buyer_email" placeholder="siddharth@gmail.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            Email Address <span class="text-slate-400 font-normal">(Optional)</span>
+                        </label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope absolute left-3.5 top-3.5 text-slate-400 text-xs"></i>
+                            <input type="email" name="buyer_email" placeholder="e.g. siddharth@gmail.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3.5 py-2.5 text-sm font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- 2. Property Category & BHK Preference -->
+            <!-- 2. Property Category & Configuration -->
             <div>
-                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full bg-brand-900 text-white flex items-center justify-center text-xs">2</span>
-                    Property Type & Configuration
-                </h3>
+                <div class="flex items-center gap-3 mb-5 pb-3 border-b border-slate-100">
+                    <span class="w-7 h-7 rounded-full bg-brand-900 text-white flex items-center justify-center text-xs font-extrabold shadow-sm">2</span>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Property Type & Configuration</h3>
+                        <p class="text-xs text-slate-500">Select what type of real estate you are seeking.</p>
+                    </div>
+                </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-2">Looking For (Property Category)</label>
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer bg-slate-50 has-[:checked]:bg-emerald-50 has-[:checked]:border-emerald-600 transition">
-                                <input type="radio" name="property_category" value="Apartment" checked class="text-brand-600">
-                                <span class="text-xs font-bold"><i class="fa-solid fa-building text-brand-600 mr-1"></i> Apartment</span>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2.5">
+                            Looking For (Category)
+                        </label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer bg-slate-50 has-[:checked]:bg-emerald-50 has-[:checked]:border-brand-600 has-[:checked]:ring-2 has-[:checked]:ring-brand-500/20 transition group">
+                                <input type="radio" name="property_category" value="Apartment" checked class="text-brand-600 focus:ring-brand-500">
+                                <span class="text-xs font-bold text-slate-800 group-hover:text-brand-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-building text-brand-600"></i> Apartment
+                                </span>
                             </label>
-                            <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer bg-slate-50 has-[:checked]:bg-emerald-50 has-[:checked]:border-emerald-600 transition">
-                                <input type="radio" name="property_category" value="Villa" class="text-brand-600">
-                                <span class="text-xs font-bold"><i class="fa-solid fa-house-chimney-window text-brand-600 mr-1"></i> Luxury Villa</span>
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer bg-slate-50 has-[:checked]:bg-emerald-50 has-[:checked]:border-brand-600 has-[:checked]:ring-2 has-[:checked]:ring-brand-500/20 transition group">
+                                <input type="radio" name="property_category" value="Villa" class="text-brand-600 focus:ring-brand-500">
+                                <span class="text-xs font-bold text-slate-800 group-hover:text-brand-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-house-chimney-window text-brand-600"></i> Luxury Villa
+                                </span>
                             </label>
-                            <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer bg-slate-50 has-[:checked]:bg-emerald-50 has-[:checked]:border-emerald-600 transition">
-                                <input type="radio" name="property_category" value="Plot" class="text-brand-600">
-                                <span class="text-xs font-bold"><i class="fa-solid fa-vector-square text-brand-600 mr-1"></i> Open Plot</span>
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer bg-slate-50 has-[:checked]:bg-emerald-50 has-[:checked]:border-brand-600 has-[:checked]:ring-2 has-[:checked]:ring-brand-500/20 transition group">
+                                <input type="radio" name="property_category" value="Plot" class="text-brand-600 focus:ring-brand-500">
+                                <span class="text-xs font-bold text-slate-800 group-hover:text-brand-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-vector-square text-brand-600"></i> Open Plot
+                                </span>
                             </label>
-                            <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer bg-slate-50 has-[:checked]:bg-emerald-50 has-[:checked]:border-emerald-600 transition">
-                                <input type="radio" name="property_category" value="All" class="text-brand-600">
-                                <span class="text-xs font-bold"><i class="fa-solid fa-border-all text-brand-600 mr-1"></i> Any Type</span>
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer bg-slate-50 has-[:checked]:bg-emerald-50 has-[:checked]:border-brand-600 has-[:checked]:ring-2 has-[:checked]:ring-brand-500/20 transition group">
+                                <input type="radio" name="property_category" value="All" class="text-brand-600 focus:ring-brand-500">
+                                <span class="text-xs font-bold text-slate-800 group-hover:text-brand-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-border-all text-brand-600"></i> Any Type
+                                </span>
                             </label>
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-2">BHK Preference (For Flats & Villas)</label>
-                        <select name="bhk_preference" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs font-semibold text-slate-800">
-                            <option value="Any">Any BHK / Not Applicable</option>
-                            <option value="2 BHK">2 BHK Flat / Villa</option>
-                            <option value="3 BHK" selected>3 BHK Flat / Villa</option>
-                            <option value="4+ BHK">4 BHK or Larger / Penthouse</option>
-                        </select>
-                        <span class="text-[11px] text-slate-400 mt-2 block">If you selected Plot, this is automatically set to plot matching.</span>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2.5">
+                            BHK Preference <span class="text-slate-400 font-normal">(For Flats & Villas)</span>
+                        </label>
+                        <div class="relative">
+                            <select name="bhk_preference" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+                                <option value="Any">Any BHK / Not Applicable</option>
+                                <option value="2 BHK">2 BHK Flat / Villa</option>
+                                <option value="3 BHK" selected>3 BHK Flat / Villa</option>
+                                <option value="4+ BHK">4 BHK or Larger / Penthouse</option>
+                            </select>
+                        </div>
+                        <span class="text-[11px] text-slate-500 mt-2 block">
+                            <i class="fa-solid fa-circle-info text-emerald-600 mr-1"></i> If you selected Open Plot, this automatically switches to plot parcel matching.
+                        </span>
                     </div>
                 </div>
             </div>
 
             <!-- 3. Preferred Localities -->
             <div>
-                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-2 pb-2 border-b border-slate-100 flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full bg-brand-900 text-white flex items-center justify-center text-xs">3</span>
-                    Preferred Corridors (Select Multiple)
-                </h3>
-                <p class="text-xs text-slate-500 mb-4">Click to select all areas you would consider:</p>
+                <div class="flex items-center gap-3 mb-3 pb-3 border-b border-slate-100">
+                    <span class="w-7 h-7 rounded-full bg-brand-900 text-white flex items-center justify-center text-xs font-extrabold shadow-sm">3</span>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Preferred Hyderabad Corridors</h3>
+                        <p class="text-xs text-slate-500">Select all areas where you are actively looking to buy:</p>
+                    </div>
+                </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                     {% for loc in ['Kokapet', 'Gachibowli', 'Tellapur', 'Kondapur', 'Miyapur', 'Kompally', 'Manikonda', 'Patancheru', 'Mokila', 'Shamshabad'] %}
-                    <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-brand-500 cursor-pointer bg-slate-50 has-[:checked]:bg-emerald-50 has-[:checked]:border-emerald-600 transition">
+                    <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:border-brand-500 cursor-pointer bg-slate-50 has-[:checked]:bg-emerald-50 has-[:checked]:border-brand-600 has-[:checked]:ring-1 has-[:checked]:ring-brand-500/30 transition group select-none">
                         <input type="checkbox" name="preferred_locations" value="{{ loc }}" class="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" {% if loc in ['Kokapet', 'Gachibowli'] %}checked{% endif %}>
-                        <span class="text-xs font-bold text-slate-800">{{ loc }}</span>
+                        <span class="text-xs font-bold text-slate-800 group-hover:text-brand-800">{{ loc }}</span>
                     </label>
                     {% endfor %}
                 </div>
             </div>
 
-            <!-- 4. Budget Range & Size -->
+            <!-- 4. Budget Range & Desired Size -->
             <div>
-                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full bg-brand-900 text-white flex items-center justify-center text-xs">4</span>
-                    Budget Range & Desired Size
-                </h3>
+                <div class="flex items-center gap-3 mb-5 pb-3 border-b border-slate-100">
+                    <span class="w-7 h-7 rounded-full bg-brand-900 text-white flex items-center justify-center text-xs font-extrabold shadow-sm">4</span>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Budget Range & Desired Size</h3>
+                        <p class="text-xs text-slate-500">Choose a quick preset or define your custom budget bounds.</p>
+                    </div>
+                </div>
 
                 <!-- Quick Pick Budget Presets (7 Ascending Options) -->
-                <div class="mb-4">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-                        Quick Select Budget Range (Low to High)
+                <div class="mb-5">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-indian-rupee-sign text-brand-600"></i> Quick Select Budget Range (Low to High)
                     </label>
                     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
-                        <button type="button" onclick="setBudgetRange(0, 5000000, this)" class="budget-preset-btn px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-brand-600 hover:text-brand-700 bg-slate-50 transition text-center">
+                        <button type="button" onclick="setBudgetRange(0, 5000000, this)" class="budget-preset-btn px-2 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-brand-600 hover:text-brand-700 bg-slate-50 transition text-center shadow-sm">
                             &lt; ₹50 Lakhs
                         </button>
-                        <button type="button" onclick="setBudgetRange(5000000, 8000000, this)" class="budget-preset-btn px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-brand-600 hover:text-brand-700 bg-slate-50 transition text-center">
+                        <button type="button" onclick="setBudgetRange(5000000, 8000000, this)" class="budget-preset-btn px-2 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-brand-600 hover:text-brand-700 bg-slate-50 transition text-center shadow-sm">
                             ₹50L – ₹80L
                         </button>
-                        <button type="button" onclick="setBudgetRange(8000000, 10000000, this)" class="budget-preset-btn px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-brand-600 hover:text-brand-700 bg-slate-50 transition text-center">
+                        <button type="button" onclick="setBudgetRange(8000000, 10000000, this)" class="budget-preset-btn px-2 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-brand-600 hover:text-brand-700 bg-slate-50 transition text-center shadow-sm">
                             ₹80L – ₹1 Cr
                         </button>
-                        <button type="button" onclick="setBudgetRange(10000000, 30000000, this)" class="budget-preset-btn px-2.5 py-2 rounded-xl border-brand-600 text-brand-900 bg-emerald-50 ring-2 ring-brand-500/20 text-xs font-bold transition text-center">
+                        <button type="button" onclick="setBudgetRange(10000000, 30000000, this)" class="budget-preset-btn px-2 py-2 rounded-xl border-brand-600 text-brand-900 bg-emerald-50 ring-2 ring-brand-500/25 text-xs font-bold transition text-center shadow-sm">
                             ₹1 Cr – ₹3 Cr
                         </button>
-                        <button type="button" onclick="setBudgetRange(30000000, 50000000, this)" class="budget-preset-btn px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-brand-600 hover:text-brand-700 bg-slate-50 transition text-center">
+                        <button type="button" onclick="setBudgetRange(30000000, 50000000, this)" class="budget-preset-btn px-2 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-brand-600 hover:text-brand-700 bg-slate-50 transition text-center shadow-sm">
                             ₹3 Cr – ₹5 Cr
                         </button>
-                        <button type="button" onclick="setBudgetRange(50000000, 100000000, this)" class="budget-preset-btn px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-brand-600 hover:text-brand-700 bg-slate-50 transition text-center">
+                        <button type="button" onclick="setBudgetRange(50000000, 100000000, this)" class="budget-preset-btn px-2 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-brand-600 hover:text-brand-700 bg-slate-50 transition text-center shadow-sm">
                             ₹5 Cr – ₹10 Cr
                         </button>
-                        <button type="button" onclick="setBudgetRange(100000000, 500000000, this)" class="budget-preset-btn px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-brand-600 hover:text-brand-700 bg-slate-50 transition text-center">
+                        <button type="button" onclick="setBudgetRange(100000000, 500000000, this)" class="budget-preset-btn px-2 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-brand-600 hover:text-brand-700 bg-slate-50 transition text-center shadow-sm">
                             Above ₹10 Cr
                         </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-                            Custom Budget Range (INR)
+                            Budget Range (INR)
                         </label>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <span class="text-[11px] text-slate-500 block mb-1">Min Budget (₹)</span>
-                                <input id="min_budget_input" type="number" name="min_budget" value="10000000" step="500000" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:ring-2 focus:ring-brand-500">
+                                <span class="text-[11px] font-bold text-slate-500 block mb-1">Min Budget (₹)</span>
+                                <input id="min_budget_input" type="number" name="min_budget" value="10000000" step="500000" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-brand-500">
                             </div>
                             <div>
-                                <span class="text-[11px] text-slate-500 block mb-1">Max Budget (₹)</span>
-                                <input id="max_budget_input" type="number" name="max_budget" value="30000000" step="500000" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:ring-2 focus:ring-brand-500">
+                                <span class="text-[11px] font-bold text-slate-500 block mb-1">Max Budget (₹)</span>
+                                <input id="max_budget_input" type="number" name="max_budget" value="30000000" step="500000" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-brand-500">
                             </div>
                         </div>
                     </div>
 
                     <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-                            Size Range (Sft for Flats/Villas, Sq.Yds for Plots)
+                            Size Range (Sft / Sq. Yards)
                         </label>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <span class="text-[11px] text-slate-500 block mb-1">Min Size</span>
-                                <input type="number" name="min_size" value="1400" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:ring-2 focus:ring-brand-500">
+                                <span class="text-[11px] font-bold text-slate-500 block mb-1">Min Extent</span>
+                                <input type="number" name="min_size" value="1400" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-brand-500">
                             </div>
                             <div>
-                                <span class="text-[11px] text-slate-500 block mb-1">Max Size</span>
-                                <input type="number" name="max_size" value="3000" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:ring-2 focus:ring-brand-500">
+                                <span class="text-[11px] font-bold text-slate-500 block mb-1">Max Extent</span>
+                                <input type="number" name="max_size" value="3000" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-brand-500">
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- 5. Purpose & Purchase Timeline -->
+            <!-- 5. Purchase Timeline & Preferences -->
             <div>
-                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full bg-brand-900 text-white flex items-center justify-center text-xs">5</span>
-                    Purchase Timeline & Specific Preferences
-                </h3>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="flex items-center gap-3 mb-5 pb-3 border-b border-slate-100">
+                    <span class="w-7 h-7 rounded-full bg-brand-900 text-white flex items-center justify-center text-xs font-extrabold shadow-sm">5</span>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-2">Purchase Timeline</label>
-                        <select name="timeline" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs font-semibold text-slate-800">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Purchase Timeline & Specific Preferences</h3>
+                        <p class="text-xs text-slate-500">Tell us when you intend to finalize and any special considerations.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                            Purchase Timeline
+                        </label>
+                        <select name="timeline" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-brand-500">
                             <option value="Immediate (Within 15 days)">Immediate (Within 15 days)</option>
                             <option value="1-3 Months">1 to 3 Months</option>
                             <option value="3-6 Months">3 to 6 Months</option>
@@ -193,21 +291,24 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-2">Specific Preferences (Vastu, Gated, Parking)</label>
-                        <input type="text" name="notes" placeholder="e.g. East facing, 2 car parking, gated community clubhouse, ready to move" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                            Special Preferences <span class="text-slate-400 font-normal">(Vastu, Amenities, Floor)</span>
+                        </label>
+                        <input type="text" name="notes" placeholder="e.g. East facing, 2 car parking, gated clubhouse, high floor" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 placeholder-slate-400">
                     </div>
                 </div>
             </div>
 
-            <!-- Submit Button & Trust Guarantee -->
-            <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-2 text-xs text-slate-500">
-                    <i class="fa-solid fa-lock text-emerald-600"></i>
-                    <span>Your contact details are strictly kept private and never shared with telemarketers.</span>
+            <!-- Submit Section & Trust Commitments -->
+            <div class="pt-6 border-t border-slate-200/90 flex flex-col sm:flex-row items-center justify-between gap-5">
+                <div class="flex items-start gap-2.5 text-xs text-slate-600 max-w-md">
+                    <i class="fa-solid fa-lock text-emerald-600 text-sm mt-0.5 flex-shrink-0"></i>
+                    <span><strong>100% Privacy Commitment:</strong> Your contact information is kept strictly confidential and is never shared with telemarketers or third-party lead brokers.</span>
                 </div>
 
-                <button type="submit" class="w-full sm:w-auto px-8 py-4 bg-brand-700 hover:bg-brand-800 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-brand-700/20 transition transform hover:-translate-y-0.5">
-                    Submit Property Requirement <i class="fa-solid fa-arrow-right ml-1"></i>
+                <button type="submit" class="w-full sm:w-auto px-8 py-4 bg-brand-700 hover:bg-brand-800 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-brand-700/25 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                    <span>Submit Requirement</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
                 </button>
             </div>
         </form>
@@ -222,13 +323,13 @@
         document.getElementById('max_budget_input').value = maxVal;
         
         document.querySelectorAll('.budget-preset-btn').forEach(b => {
-            b.classList.remove('border-brand-600', 'text-brand-900', 'bg-emerald-50', 'ring-2', 'ring-brand-500/20');
+            b.classList.remove('border-brand-600', 'text-brand-900', 'bg-emerald-50', 'ring-2', 'ring-brand-500/25');
             b.classList.add('border-slate-200', 'text-slate-700', 'bg-slate-50');
         });
         
         if (btn) {
             btn.classList.remove('border-slate-200', 'text-slate-700', 'bg-slate-50');
-            btn.classList.add('border-brand-600', 'text-brand-900', 'bg-emerald-50', 'ring-2', 'ring-brand-500/20');
+            btn.classList.add('border-brand-600', 'text-brand-900', 'bg-emerald-50', 'ring-2', 'ring-brand-500/25');
         }
     }
 </script>

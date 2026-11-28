@@ -33,7 +33,7 @@
                 <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Step 1: Registration</span>
                 <h3 class="text-xl font-bold text-slate-900 mt-0.5 mb-2">Property Owner Registration & Buyer Requirements</h3>
                 <p class="text-xs text-slate-600 leading-relaxed">
-                    Property owners register and submit details of their apartment, villa, or open plot with zero upfront listing fee. Home seekers submit specific property requirements including budget range, preferred corridor, and configuration.
+                    Property owners register and submit details of their apartment, villa, or open plot with free property listing (no upfront fee). Note: Free listing does not mean a free property transaction; standard commission applies upon deal closing. Home seekers submit specific property requirements.
                 </p>
             </div>
         </div>
@@ -89,7 +89,7 @@
                 <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Step 5: Negotiation & Closing</span>
                 <h3 class="text-xl font-bold text-slate-900 mt-0.5 mb-2">Negotiation & Registration Assistance</h3>
                 <p class="text-xs text-slate-600 leading-relaxed">
-                    We facilitate direct, transparent discussions between owners and interested buyers, assisting through paperwork and closing terms. Pre-agreed commission (1% or 2%) applies as per agreed terms.
+                    We facilitate direct, transparent discussions between owners and interested buyers, assisting through paperwork and closing terms. Both buyer and seller pay the standard HPM commission per side (2% below ₹1 Cr, 1% for ₹1 Cr & above).
                 </p>
             </div>
         </div>
@@ -97,12 +97,14 @@
 
     <!-- Commission Model Deep Dive -->
     <div id="commission" class="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 border border-slate-800">
-        <div class="text-center max-w-xl mx-auto mb-10">
+        <div class="text-center max-w-2xl mx-auto mb-10">
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/20 px-3 py-1 rounded-full border border-emerald-400/30">
                 Transparent & Fair Pricing
             </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold mt-3">Commission Policy for Sellers & Buyers</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-2">Both property owners (sellers) and buyers pay the same transparent commission structure based on transaction value.</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-3">Both Buyers & Sellers Pay HPM Commission</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2">
+                HPM operates on a standardized per-side commission policy. Both property owners (sellers) and buyers pay the applicable rate upon transaction closing. <strong>Free property listing for owners does not mean a free property transaction.</strong>
+            </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -119,21 +121,22 @@
                     <div class="space-y-2 py-2 border-y border-slate-700/80 mb-4 text-xs">
                         <div class="flex justify-between items-center">
                             <span class="text-slate-400">Deal Value Below ₹1 Crore:</span>
-                            <span class="text-xl font-extrabold text-emerald-400">2%</span>
+                            <span class="text-xl font-extrabold text-emerald-400">2% per side</span>
                         </div>
                         <div class="flex justify-between items-center">
                             <span class="text-slate-400">Deal Value ₹1 Crore & Above:</span>
-                            <span class="text-xl font-extrabold text-emerald-400">1%</span>
+                            <span class="text-xl font-extrabold text-emerald-400">1% per side</span>
                         </div>
                     </div>
                     <ul class="space-y-2 text-xs text-slate-300">
-                        <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Free listing with zero upfront charge</li>
+                        <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Free property listing with zero upfront charge</li>
+                        <li><i class="fa-solid fa-circle-exclamation text-amber-400 mr-2"></i> Free listing does not mean a free transaction</li>
                         <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Direct connection with verified buyers</li>
-                        <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Payable as per agreed terms</li>
+                        <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Commission payable per side upon deal closing</li>
                     </ul>
                 </div>
                 <a href="{{ url_for('seller_upload') }}" class="mt-6 block text-center py-2.5 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs transition shadow-sm">
-                    List Your Property (Free)
+                    List Your Property (Free Listing)
                 </a>
             </div>
 
@@ -150,17 +153,18 @@
                     <div class="space-y-2 py-2 border-y border-slate-700/80 mb-4 text-xs">
                         <div class="flex justify-between items-center">
                             <span class="text-slate-400">Deal Value Below ₹1 Crore:</span>
-                            <span class="text-xl font-extrabold text-teal-400">2%</span>
+                            <span class="text-xl font-extrabold text-teal-400">2% per side</span>
                         </div>
                         <div class="flex justify-between items-center">
                             <span class="text-slate-400">Deal Value ₹1 Crore & Above:</span>
-                            <span class="text-xl font-extrabold text-teal-400">1%</span>
+                            <span class="text-xl font-extrabold text-teal-400">1% per side</span>
                         </div>
                     </div>
                     <ul class="space-y-2 text-xs text-slate-300">
                         <li><i class="fa-solid fa-check text-teal-400 mr-2"></i> Dedicated requirement sourcing & advisory</li>
                         <li><i class="fa-solid fa-check text-teal-400 mr-2"></i> Escorted walkthroughs & document review</li>
-                        <li><i class="fa-solid fa-check text-teal-400 mr-2"></i> Payable as per agreed terms</li>
+                        <li><i class="fa-solid fa-check text-teal-400 mr-2"></i> Buyers pay standard commission per side</li>
+                        <li><i class="fa-solid fa-check text-teal-400 mr-2"></i> Commission payable per side upon deal closing</li>
                     </ul>
                 </div>
                 <a href="{{ url_for('buyer_requirement') }}" class="mt-6 block text-center py-2.5 px-4 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition border border-slate-600">

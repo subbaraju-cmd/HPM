@@ -51,15 +51,14 @@ function initCommissionCalculator() {
 
         if (val >= 10000000) {
             rate = 1.0;
-            tierText = "1% (₹1 Crore & Above)";
+            tierText = "1% Per Side (₹1 Crore & Above)";
         } else {
             rate = 2.0;
-            tierText = "2% (Below ₹1 Crore)";
+            tierText = "2% Per Side (Below ₹1 Crore)";
         }
 
         const commAmount = (val * rate) / 100.0;
-        const traditionalComm = (val * 2.0) / 100.0;
-        const savings = traditionalComm - commAmount;
+        const totalComm = commAmount * 2.0;
 
         // Display price in Indian Lakhs/Crores format
         let formattedPrice = "";
@@ -73,11 +72,18 @@ function initCommissionCalculator() {
         displayTier.textContent = tierText;
         displayComm.textContent = formatINR(commAmount);
 
+        // Separate Buyer, Seller and Total Commission elements
+        const displaySellerComm = document.getElementById('calc-seller-comm');
+        const displayBuyerComm = document.getElementById('calc-buyer-comm');
+        const displayTotalComm = document.getElementById('calc-total-comm');
+
+        if (displaySellerComm) displaySellerComm.textContent = formatINR(commAmount);
+        if (displayBuyerComm) displayBuyerComm.textContent = formatINR(commAmount);
+        if (displayTotalComm) displayTotalComm.textContent = formatINR(totalComm);
+
         if (displaySavings) {
-            if (savings > 0) {
-                displaySavings.textContent = `You save ${formatINR(savings)} compared to standard 2% brokers!`;
-                displaySavings.parentElement.classList.remove('hidden');
-            } else {
+            displaySavings.parentElement.classList.add('hidden');
+        }
                 displaySavings.parentElement.classList.add('hidden');
             }
         }

@@ -762,7 +762,13 @@ def api_commission_calculate():
         'price': price,
         'rate_percent': rate,
         'commission_amount': amount,
-        'formatted_commission': currency_inr(amount)
+        'formatted_commission': currency_inr(amount),
+        'seller_commission': amount,
+        'buyer_commission': amount,
+        'total_commission': amount * 2.0,
+        'formatted_seller_commission': currency_inr(amount),
+        'formatted_buyer_commission': currency_inr(amount),
+        'formatted_total_commission': currency_inr(amount * 2.0)
     })
 
 if __name__ == '__main__':

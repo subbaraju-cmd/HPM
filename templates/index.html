@@ -1,53 +1,57 @@
 {% extends 'base.html' %}
 
-{% block title %}HPM - Hyderabad Property Match | Apartments, Villas & Plots for Sale{% endblock %}
+{% block title %}Find Your Perfect Property in Hyderabad | Apartments, Villas & Plots | HPM{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="relative bg-gradient-to-b from-brand-950 via-brand-900 to-slate-900 text-white overflow-hidden py-16 lg:py-24">
-    <!-- Pure architectural subtle grid pattern (No stock photos) -->
-    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+<!-- Hero Section with Premium Hyderabad Real Estate Background -->
+<section class="relative min-h-[640px] flex items-center justify-center text-white overflow-hidden py-16 lg:py-24 bg-slate-950">
+    <!-- Real Estate Hero Background Photograph -->
+    <div class="absolute inset-0 z-0">
+        <img src="{{ url_for('static', filename='images/hero-hyderabad.jpg') }}" alt="Hyderabad Luxury Real Estate Skyline" class="w-full h-full object-cover object-center filter brightness-[0.38] contrast-[1.05] scale-105 transform animate-fade-in">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-brand-950/80"></div>
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
+    </div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-10">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> NOW LAUNCHING IN HYDERABAD • WELCOMING PROPERTY OWNERS & BUYERS
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="text-center max-w-4xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold tracking-wider mb-5 backdrop-blur-md shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> HYDERABAD PROPERTY MATCH • Your Property Journey Starts Here
             </div>
             
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-5">
-                Your Property Journey <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200">Starts Here</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15] mb-5">
+                Find Your Perfect Property <br class="hidden sm:inline"><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-200 to-emerald-400">in Hyderabad.</span>
             </h1>
             
-            <p class="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto mb-8">
-                Discover property opportunities across Hyderabad with Hyderabad Property Match. We are welcoming our first property owners and home seekers. Share your property requirements or submit your property details to get started.
+            <p class="text-base sm:text-lg text-slate-200 font-normal leading-relaxed max-w-2xl mx-auto mb-8">
+                Discover high-rise apartments, luxury gated community villas, and clear-title open plots across Hyderabad with Hyderabad Property Match. We connect genuine property owners with serious home buyers through a direct, transparent and escorted process.
             </p>
 
-            <!-- Prominent Launch CTAs -->
-            <div class="flex flex-wrap items-center justify-center gap-3.5 mb-10">
-                <a href="{{ url_for('buyer_requirement') }}" class="inline-flex items-center gap-2 bg-brand-700 hover:bg-brand-800 text-white font-bold px-7 py-3 rounded-xl transition shadow-lg shadow-brand-700/30 transform hover:-translate-y-0.5 text-sm">
-                    <i class="fa-solid fa-magnifying-glass text-emerald-300"></i> Find Your Property
+            <!-- Dual Action Hero Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+                <a href="{{ url_for('buyer_requirement') }}" class="inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-8 py-3.5 rounded-xl transition shadow-xl shadow-emerald-900/40 transform hover:-translate-y-0.5 text-sm sm:text-base border border-emerald-400/30">
+                    <i class="fa-solid fa-magnifying-glass text-emerald-200"></i> Find Property
                 </a>
-                <a href="{{ url_for('seller_upload') }}" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold px-7 py-3 rounded-xl border border-white/20 backdrop-blur-md transition transform hover:-translate-y-0.5 text-sm">
-                    <i class="fa-solid fa-plus-circle text-emerald-400"></i> List Your Property <span class="bg-emerald-500/30 text-emerald-200 text-[10px] font-extrabold px-1.5 py-0.5 rounded uppercase">Free</span>
+                <a href="{{ url_for('seller_upload') }}" class="inline-flex items-center gap-2.5 bg-slate-900/80 hover:bg-slate-800 text-white font-extrabold px-8 py-3.5 rounded-xl border border-slate-700/80 backdrop-blur-md transition transform hover:-translate-y-0.5 text-sm sm:text-base shadow-xl">
+                    <i class="fa-solid fa-plus-circle text-emerald-400"></i> List Your Property <span class="bg-emerald-500/30 text-emerald-200 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase ml-1">Free Listing</span>
                 </a>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-slate-300 font-semibold">
-                <div class="flex items-center gap-2 bg-slate-800/80 px-4 py-2 rounded-full border border-slate-700/80">
-                    <i class="fa-solid fa-building text-emerald-400"></i> Apartments & Flats
-                </div>
-                <div class="flex items-center gap-2 bg-slate-800/80 px-4 py-2 rounded-full border border-slate-700/80">
-                    <i class="fa-solid fa-house-chimney-window text-emerald-400"></i> Luxury Villas
-                </div>
-                <div class="flex items-center gap-2 bg-slate-800/80 px-4 py-2 rounded-full border border-slate-700/80">
-                    <i class="fa-solid fa-vector-square text-emerald-400"></i> Open Plots & Land
-                </div>
+            <!-- Quick Corridor & Category Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm text-slate-200 font-semibold">
+                <a href="{{ url_for('properties', category='Apartment') }}" class="flex items-center gap-2 bg-slate-900/70 hover:bg-slate-800 px-4 py-2 rounded-full border border-slate-700/80 backdrop-blur-md transition">
+                    <i class="fa-solid fa-building text-emerald-400"></i> Luxury Apartments
+                </a>
+                <a href="{{ url_for('properties', category='Villa') }}" class="flex items-center gap-2 bg-slate-900/70 hover:bg-slate-800 px-4 py-2 rounded-full border border-slate-700/80 backdrop-blur-md transition">
+                    <i class="fa-solid fa-house-chimney-window text-emerald-400"></i> Gated Villas
+                </a>
+                <a href="{{ url_for('properties', category='Plot') }}" class="flex items-center gap-2 bg-slate-900/70 hover:bg-slate-800 px-4 py-2 rounded-full border border-slate-700/80 backdrop-blur-md transition">
+                    <i class="fa-solid fa-vector-square text-emerald-400"></i> Clear Title Plots
+                </a>
             </div>
         </div>
 
-        <!-- Integrated Search Box with Category & BHK -->
-        <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl p-4 sm:p-7 text-slate-800 border border-slate-100">
+        <!-- Integrated Search Box with Category & 7 Budget Options -->
+        <div id="search-section" class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl p-5 sm:p-7 text-slate-800 border border-slate-100">
             <form action="{{ url_for('properties') }}" method="GET" class="space-y-4">
                 
                 <!-- Category Selector Tabs -->
@@ -55,7 +59,7 @@
                     <label class="cursor-pointer">
                         <input type="radio" name="category" value="All" checked class="peer sr-only">
                         <span class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 peer-checked:bg-brand-900 peer-checked:text-white transition inline-block">
-                            <i class="fa-solid fa-border-all mr-1"></i> All Properties
+                            <i class="fa-solid fa-border-all mr-1"></i> All Categories
                         </span>
                     </label>
                     <label class="cursor-pointer">
@@ -134,7 +138,7 @@
                 <div class="pt-2 border-t border-slate-100">
                     <div class="flex items-center justify-between mb-2.5">
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                            <i class="fa-solid fa-indian-rupee-sign text-brand-600"></i> Budget Selection
+                            <i class="fa-solid fa-indian-rupee-sign text-brand-600"></i> Budget Selection (Low to High)
                         </label>
                         <button type="button" id="clear-budget-btn" class="text-[11px] font-semibold text-slate-400 hover:text-brand-700 transition hidden items-center gap-1" onclick="clearBudgetSelection()">
                             <i class="fa-solid fa-rotate-left text-[10px]"></i> Clear Selection
@@ -145,7 +149,7 @@
                         <!-- Option 1: Below ₹50 Lakhs -->
                         <label class="relative block cursor-pointer select-none group">
                             <input type="radio" name="budget" value="less_50l" class="peer sr-only budget-radio" id="budget-1" onchange="onBudgetChange(this)">
-                            <div class="h-full min-h-[60px] flex flex-col items-center justify-center px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
+                            <div class="h-full min-h-[58px] flex flex-col items-center justify-center px-2 py-2 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
                                 <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600 scale-0 peer-checked:scale-100 transition-transform duration-200"></span>
                                 <span class="text-xs font-bold text-slate-700 peer-checked:text-brand-900 group-hover:text-brand-700 transition-colors leading-snug">
                                     Below ₹50 Lakhs
@@ -156,7 +160,7 @@
                         <!-- Option 2: ₹50–80 Lakhs -->
                         <label class="relative block cursor-pointer select-none group">
                             <input type="radio" name="budget" value="50l_80l" class="peer sr-only budget-radio" id="budget-2" onchange="onBudgetChange(this)">
-                            <div class="h-full min-h-[60px] flex flex-col items-center justify-center px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
+                            <div class="h-full min-h-[58px] flex flex-col items-center justify-center px-2 py-2 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
                                 <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600 scale-0 peer-checked:scale-100 transition-transform duration-200"></span>
                                 <span class="text-xs font-bold text-slate-700 peer-checked:text-brand-900 group-hover:text-brand-700 transition-colors leading-snug">
                                     ₹50–80 Lakhs
@@ -167,7 +171,7 @@
                         <!-- Option 3: ₹80 Lakhs–₹1 Crore -->
                         <label class="relative block cursor-pointer select-none group">
                             <input type="radio" name="budget" value="80l_1cr" class="peer sr-only budget-radio" id="budget-3" onchange="onBudgetChange(this)">
-                            <div class="h-full min-h-[60px] flex flex-col items-center justify-center px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
+                            <div class="h-full min-h-[58px] flex flex-col items-center justify-center px-2 py-2 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
                                 <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600 scale-0 peer-checked:scale-100 transition-transform duration-200"></span>
                                 <span class="text-xs font-bold text-slate-700 peer-checked:text-brand-900 group-hover:text-brand-700 transition-colors leading-snug">
                                     ₹80 Lakhs–₹1 Crore
@@ -178,7 +182,7 @@
                         <!-- Option 4: ₹1–3 Crores -->
                         <label class="relative block cursor-pointer select-none group">
                             <input type="radio" name="budget" value="1cr_3cr" class="peer sr-only budget-radio" id="budget-4" onchange="onBudgetChange(this)">
-                            <div class="h-full min-h-[60px] flex flex-col items-center justify-center px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
+                            <div class="h-full min-h-[58px] flex flex-col items-center justify-center px-2 py-2 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
                                 <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600 scale-0 peer-checked:scale-100 transition-transform duration-200"></span>
                                 <span class="text-xs font-bold text-slate-700 peer-checked:text-brand-900 group-hover:text-brand-700 transition-colors leading-snug">
                                     ₹1–3 Crores
@@ -189,7 +193,7 @@
                         <!-- Option 5: ₹3–5 Crores -->
                         <label class="relative block cursor-pointer select-none group">
                             <input type="radio" name="budget" value="3cr_5cr" class="peer sr-only budget-radio" id="budget-5" onchange="onBudgetChange(this)">
-                            <div class="h-full min-h-[60px] flex flex-col items-center justify-center px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
+                            <div class="h-full min-h-[58px] flex flex-col items-center justify-center px-2 py-2 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
                                 <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600 scale-0 peer-checked:scale-100 transition-transform duration-200"></span>
                                 <span class="text-xs font-bold text-slate-700 peer-checked:text-brand-900 group-hover:text-brand-700 transition-colors leading-snug">
                                     ₹3–5 Crores
@@ -200,7 +204,7 @@
                         <!-- Option 6: ₹5–10 Crores -->
                         <label class="relative block cursor-pointer select-none group">
                             <input type="radio" name="budget" value="5cr_10cr" class="peer sr-only budget-radio" id="budget-6" onchange="onBudgetChange(this)">
-                            <div class="h-full min-h-[60px] flex flex-col items-center justify-center px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
+                            <div class="h-full min-h-[58px] flex flex-col items-center justify-center px-2 py-2 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
                                 <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600 scale-0 peer-checked:scale-100 transition-transform duration-200"></span>
                                 <span class="text-xs font-bold text-slate-700 peer-checked:text-brand-900 group-hover:text-brand-700 transition-colors leading-snug">
                                     ₹5–10 Crores
@@ -211,7 +215,7 @@
                         <!-- Option 7: Above ₹10 Crores -->
                         <label class="relative block cursor-pointer select-none group">
                             <input type="radio" name="budget" value="above_10cr" class="peer sr-only budget-radio" id="budget-7" onchange="onBudgetChange(this)">
-                            <div class="h-full min-h-[60px] flex flex-col items-center justify-center px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
+                            <div class="h-full min-h-[58px] flex flex-col items-center justify-center px-2 py-2 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
                                 <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600 scale-0 peer-checked:scale-100 transition-transform duration-200"></span>
                                 <span class="text-xs font-bold text-slate-700 peer-checked:text-brand-900 group-hover:text-brand-700 transition-colors leading-snug">
                                     Above ₹10 Crores
@@ -221,17 +225,10 @@
                     </div>
                 </div>
 
-                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-slate-100">
-                    <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                        <span class="font-bold text-slate-700">Popular:</span>
-                        <a href="{{ url_for('properties', category='Apartment', location='Kokapet') }}" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 transition font-medium">Kokapet Flats</a>
-                        <a href="{{ url_for('properties', category='Villa', location='Tellapur') }}" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 transition font-medium">Tellapur Villas</a>
-                        <a href="{{ url_for('properties', category='Apartment', location='Gachibowli') }}" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 transition font-medium">Gachibowli 3BHK</a>
-                        <a href="{{ url_for('properties', category='Plot', location='Patancheru') }}" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 transition font-medium">Patancheru Plots</a>
-                    </div>
-                    
-                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-700 hover:bg-brand-800 text-white font-bold px-8 py-3 rounded-xl transition shadow-md shadow-brand-700/20">
-                        <i class="fa-solid fa-magnifying-glass"></i> Search Properties
+                <!-- Submit Search Button -->
+                <div class="pt-3">
+                    <button type="submit" class="w-full bg-brand-700 hover:bg-brand-800 text-white font-extrabold py-3.5 px-6 rounded-2xl transition duration-200 shadow-lg shadow-brand-700/25 flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-magnifying-glass"></i> Search Available Properties
                     </button>
                 </div>
             </form>
@@ -239,19 +236,19 @@
     </div>
 </section>
 
-<!-- Four Launch Pillars (Welcoming First Property Owners & Buyers) -->
-<section class="bg-white border-b border-slate-200/90 py-12">
+<!-- Trust & Launch Pillars Bar -->
+<section class="py-12 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Pillar 1: Now Welcoming Listings -->
-            <div class="bg-slate-50/80 rounded-2xl p-6 border border-slate-200/80 shadow-premium-card hover-lift flex flex-col justify-between">
+            <!-- Pillar 1 -->
+            <div class="bg-slate-50/80 rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                 <div>
-                    <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center text-xl mb-4 shadow-sm border border-brand-100">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl mb-4 shadow-sm border border-emerald-100">
                         <i class="fa-solid fa-house-chimney"></i>
                     </div>
-                    <h3 class="text-base font-bold text-slate-900 mb-2">Now Welcoming Listings</h3>
+                    <h3 class="text-base font-bold text-slate-900 mb-1.5">Free Property Listing</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Property owners can submit apartments, villas and open plots across Hyderabad without an upfront listing fee.
+                        Property owners can list apartments, villas and open plots across Hyderabad with zero upfront fee. Standard commission applies only upon closing.
                     </p>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-200/60">
@@ -261,15 +258,15 @@
                 </div>
             </div>
 
-            <!-- Pillar 2: Buyer Requirements Open -->
-            <div class="bg-slate-50/80 rounded-2xl p-6 border border-slate-200/80 shadow-premium-card hover-lift flex flex-col justify-between">
+            <!-- Pillar 2 -->
+            <div class="bg-slate-50/80 rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                 <div>
-                    <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center text-xl mb-4 shadow-sm border border-brand-100">
+                    <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center text-xl mb-4 shadow-sm border border-teal-100">
                         <i class="fa-solid fa-bullseye"></i>
                     </div>
-                    <h3 class="text-base font-bold text-slate-900 mb-2">Buyer Requirements Open</h3>
+                    <h3 class="text-base font-bold text-slate-900 mb-1.5">Buyer Requirements Open</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Share your preferred location, property type and budget to help us understand what you are looking for.
+                        Share your preferred corridor, BHK configuration and budget range so our team can directly match you with genuine available properties.
                     </p>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-200/60">
@@ -279,38 +276,38 @@
                 </div>
             </div>
 
-            <!-- Pillar 3: Property Connections -->
-            <div class="bg-slate-50/80 rounded-2xl p-6 border border-slate-200/80 shadow-premium-card hover-lift flex flex-col justify-between">
+            <!-- Pillar 3 -->
+            <div class="bg-slate-50/80 rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                 <div>
-                    <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center text-xl mb-4 shadow-sm border border-brand-100">
-                        <i class="fa-solid fa-handshake-simple"></i>
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl mb-4 shadow-sm border border-amber-100">
+                        <i class="fa-solid fa-calendar-check"></i>
                     </div>
-                    <h3 class="text-base font-bold text-slate-900 mb-2">Property Connections</h3>
+                    <h3 class="text-base font-bold text-slate-900 mb-1.5">Escorted Site Visits</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        We aim to connect property owners with interested buyers through clear communication and organised property visits.
+                        HPM provides escorted on-ground property walkthroughs with dedicated field assistance across West and North Hyderabad corridors.
                     </p>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-200/60">
-                    <span class="text-xs font-bold text-slate-500 flex items-center gap-1">
+                    <span class="text-xs font-bold text-slate-600 flex items-center gap-1">
                         <i class="fa-solid fa-check text-emerald-600 text-[10px]"></i> Organised Visits
                     </span>
                 </div>
             </div>
 
-            <!-- Pillar 4: Transparent Process -->
-            <div class="bg-slate-50/80 rounded-2xl p-6 border border-slate-200/80 shadow-premium-card hover-lift flex flex-col justify-between">
+            <!-- Pillar 4 -->
+            <div class="bg-slate-50/80 rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                 <div>
                     <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center text-xl mb-4 shadow-sm border border-brand-100">
-                        <i class="fa-solid fa-shield-halved"></i>
+                        <i class="fa-solid fa-handshake"></i>
                     </div>
-                    <h3 class="text-base font-bold text-slate-900 mb-2">Transparent Process</h3>
+                    <h3 class="text-base font-bold text-slate-900 mb-1.5">Transparent Commission</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Understand the property information, communication process and applicable commission terms before proceeding.
+                        Both buyers and sellers pay the standard 2% (&lt; ₹1 Cr) or 1% (≥ ₹1 Cr) commission per side. Clear terms with zero hidden charges.
                     </p>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-200/60">
-                    <a href="#how-it-works" class="text-xs font-bold text-brand-700 hover:text-brand-900 flex items-center gap-1">
-                        How We Work <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    <a href="#commission-section" class="text-xs font-bold text-brand-700 hover:text-brand-900 flex items-center gap-1">
+                        View Rates <i class="fa-solid fa-arrow-right text-[10px]"></i>
                     </a>
                 </div>
             </div>
@@ -318,99 +315,102 @@
     </div>
 </section>
 
-<!-- 3 Main Categories Showcase (Clean Architectural Cards, No Demo Stock Photos) -->
-<section class="py-16 bg-slate-50">
+<!-- Beautiful Image-Based Category Showcase (Apartments, Villas, Open Plots) -->
+<section class="py-20 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-2">Explore By Property Type</h2>
-            <h3 class="text-3xl font-extrabold text-slate-900">Tailored for Every Hyderabad Buyer</h3>
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-3 py-1 rounded-full border border-brand-200/60">
+                Explore By Category
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Tailored for Every Hyderabad Buyer</h2>
+            <p class="text-sm text-slate-600 mt-2">Browse through genuine listings across high-growth corridors in Hyderabad.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Apartments Card -->
-            <a href="{{ url_for('properties', category='Apartment') }}" class="group bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+            <!-- 1. Apartments Card (Real Photography) -->
+            <a href="{{ url_for('properties', category='Apartment') }}" class="group bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
                 <div>
-                    <div class="h-44 rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 flex flex-col justify-between relative overflow-hidden mb-5 group-hover:scale-[1.02] transition-transform">
-                        <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:14px_14px]"></div>
-                        <div class="flex justify-between items-start relative z-10">
-                            <span class="bg-blue-500/20 text-blue-300 border border-blue-400/30 text-[11px] font-bold px-3 py-1 rounded-lg backdrop-blur-md">
-                                High-Rise Flats
-                            </span>
-                            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-blue-400 text-2xl">
-                                <i class="fa-solid fa-building"></i>
-                            </div>
+                    <div class="relative h-60 overflow-hidden bg-slate-900">
+                        <img src="{{ url_for('static', filename='images/cat-apartment.jpg') }}" alt="Hyderabad Luxury Apartments" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                        <div class="absolute top-3 left-3 flex items-center gap-1.5 bg-brand-900/90 text-white text-[11px] font-bold px-3 py-1 rounded-lg backdrop-blur-md shadow">
+                            <i class="fa-solid fa-building text-[10px]"></i> High-Rise Flats
                         </div>
-                        <div class="relative z-10">
-                            <div class="text-xl font-extrabold text-white">2, 3 & 4 BHK</div>
-                            <div class="text-xs text-slate-300">Kokapet, Gachibowli, Miyapur, Kondapur</div>
+                        <div class="absolute bottom-3 left-3 right-3 text-white">
+                            <span class="text-lg font-extrabold block">2, 3 & 4 BHK Luxury Flats</span>
+                            <span class="text-xs text-slate-200">Kokapet • Gachibowli • Kondapur • Miyapur</span>
                         </div>
                     </div>
-                    <h4 class="text-xl font-bold text-slate-900 group-hover:text-brand-700 transition mb-2">Apartments & Flats</h4>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                        Modern high-rises with swimming pools, clubhouses, 100% power backup, and top security near the Financial District & IT Corridors.
-                    </p>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-700 transition mb-2">Apartments & Flats</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                            Premium high-rise gated communities featuring clubhouses, swimming pools, 100% power backup, and round-the-clock security near the Financial District & IT Corridors.
+                        </p>
+                    </div>
                 </div>
-                <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-xs font-bold text-brand-700">
-                    <span>Browse {{ apartment_count }} Apartments</span>
-                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                <div class="p-6 pt-0">
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-xs font-bold text-brand-700 group-hover:text-brand-800">
+                        <span>Browse {{ apartment_count }} Apartments</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                    </div>
                 </div>
             </a>
 
-            <!-- Villas Card -->
-            <a href="{{ url_for('properties', category='Villa') }}" class="group bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+            <!-- 2. Villas Card (Real Photography) -->
+            <a href="{{ url_for('properties', category='Villa') }}" class="group bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
                 <div>
-                    <div class="h-44 rounded-2xl bg-gradient-to-br from-slate-900 via-amber-950 to-slate-900 p-6 flex flex-col justify-between relative overflow-hidden mb-5 group-hover:scale-[1.02] transition-transform">
-                        <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:14px_14px]"></div>
-                        <div class="flex justify-between items-start relative z-10">
-                            <span class="bg-amber-500/20 text-amber-300 border border-amber-400/30 text-[11px] font-bold px-3 py-1 rounded-lg backdrop-blur-md">
-                                Gated Villas
-                            </span>
-                            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-amber-400 text-2xl">
-                                <i class="fa-solid fa-house-chimney-window"></i>
-                            </div>
+                    <div class="relative h-60 overflow-hidden bg-slate-900">
+                        <img src="{{ url_for('static', filename='images/cat-villa.jpg') }}" alt="Hyderabad Luxury Villas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                        <div class="absolute top-3 left-3 flex items-center gap-1.5 bg-amber-900/90 text-white text-[11px] font-bold px-3 py-1 rounded-lg backdrop-blur-md shadow">
+                            <i class="fa-solid fa-house-chimney-window text-[10px]"></i> Gated Villas
                         </div>
-                        <div class="relative z-10">
-                            <div class="text-xl font-extrabold text-white">Triplex & Independent</div>
-                            <div class="text-xs text-slate-300">Tellapur, Kompally, Mokila, Manikonda</div>
+                        <div class="absolute bottom-3 left-3 right-3 text-white">
+                            <span class="text-lg font-extrabold block">Independent & Triplex Villas</span>
+                            <span class="text-xs text-slate-200">Tellapur • Mokila • Kompally • Manikonda</span>
                         </div>
                     </div>
-                    <h4 class="text-xl font-bold text-slate-900 group-hover:text-brand-700 transition mb-2">Luxury Gated Villas</h4>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                        Spacious 3, 4 & 5 BHK villas with private elevators, landscaped gardens, home theatres, and premier community clubhouses.
-                    </p>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-700 transition mb-2">Luxury Gated Villas</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                            Spacious 3, 4 & 5 BHK villas with private elevators, landscaped terraces, private gardens, and clubhouse amenities in serene gated enclaves.
+                        </p>
+                    </div>
                 </div>
-                <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-xs font-bold text-brand-700">
-                    <span>Browse {{ villa_count }} Luxury Villas</span>
-                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                <div class="p-6 pt-0">
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-xs font-bold text-brand-700 group-hover:text-brand-800">
+                        <span>Browse {{ villa_count }} Luxury Villas</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                    </div>
                 </div>
             </a>
 
-            <!-- Plots Card -->
-            <a href="{{ url_for('properties', category='Plot') }}" class="group bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+            <!-- 3. Open Plots Card (Real Photography) -->
+            <a href="{{ url_for('properties', category='Plot') }}" class="group bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
                 <div>
-                    <div class="h-44 rounded-2xl bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 p-6 flex flex-col justify-between relative overflow-hidden mb-5 group-hover:scale-[1.02] transition-transform">
-                        <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:14px_14px]"></div>
-                        <div class="flex justify-between items-start relative z-10">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-bold px-3 py-1 rounded-lg backdrop-blur-md">
-                                Clear Title Land
-                            </span>
-                            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-emerald-400 text-2xl">
-                                <i class="fa-solid fa-vector-square"></i>
-                            </div>
+                    <div class="relative h-60 overflow-hidden bg-slate-900">
+                        <img src="{{ url_for('static', filename='images/cat-plot.jpg') }}" alt="Hyderabad Open Plots and Land" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                        <div class="absolute top-3 left-3 flex items-center gap-1.5 bg-emerald-900/90 text-white text-[11px] font-bold px-3 py-1 rounded-lg backdrop-blur-md shadow">
+                            <i class="fa-solid fa-vector-square text-[10px]"></i> Clear Title Land
                         </div>
-                        <div class="relative z-10">
-                            <div class="text-xl font-extrabold text-white">HMDA & RERA Approved</div>
-                            <div class="text-xs text-slate-300">Patancheru, Shamshabad, Gagillapur</div>
+                        <div class="absolute bottom-3 left-3 right-3 text-white">
+                            <span class="text-lg font-extrabold block">HMDA & RERA Approved Plots</span>
+                            <span class="text-xs text-slate-200">Patancheru • Shamshabad • Gagillapur</span>
                         </div>
                     </div>
-                    <h4 class="text-xl font-bold text-slate-900 group-hover:text-brand-700 transition mb-2">Open Plots & Land</h4>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                        Residential plots and high appreciation commercial parcels ready for immediate construction and SRO registration.
-                    </p>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-700 transition mb-2">Open Plots & Land</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                            Clear title residential layout plots and high-appreciation land parcels ready for immediate construction and SRO deed registration.
+                        </p>
+                    </div>
                 </div>
-                <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-xs font-bold text-brand-700">
-                    <span>Browse {{ plot_count }} Open Plots</span>
-                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                <div class="p-6 pt-0">
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100 text-xs font-bold text-brand-700 group-hover:text-brand-800">
+                        <span>Browse {{ plot_count }} Open Plots</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                    </div>
                 </div>
             </a>
         </div>
@@ -455,17 +455,14 @@
         {% else %}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {% for prop in featured_properties %}
-            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-premium-card shadow-premium-hover flex flex-col group">
-                
-                <!-- Card Visual: ONLY display genuine image if available; otherwise elegant architectural SVG placeholder -->
-                <div class="relative card-image-container overflow-hidden bg-slate-900">
+            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                <div class="relative h-48 overflow-hidden bg-slate-900">
                     {% if prop.image_url %}
-                        <img src="{{ prop.image_url }}" alt="{{ prop.title }}" loading="lazy" onerror="handleImgError(this)" class="w-full h-full object-cover">
+                        <img src="{{ prop.image_url }}" alt="{{ prop.title }}" loading="lazy" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     {% else %}
                         <img src="{{ url_for('static', filename='images/property-placeholder.svg') }}" alt="{{ prop.title }}" loading="lazy" class="w-full h-full object-cover">
                     {% endif %}
 
-                    <!-- Top Badges -->
                     <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1 z-10">
                         <span class="bg-brand-900/90 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow backdrop-blur-md">
                             {{ prop.property_category }}
@@ -475,7 +472,6 @@
                             {{ prop.bhk }}
                         </span>
                         {% endif %}
-                        <!-- RERA / HMDA Verification Badge: ONLY displayed when genuinely verified in database -->
                         {% if prop.approval and ('RERA' in prop.approval or 'HMDA' in prop.approval) %}
                         <span class="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow flex items-center gap-1">
                             <i class="fa-solid fa-shield-halved text-[9px]"></i> {{ 'RERA Verified' if 'RERA' in prop.approval else 'HMDA Approved' }}
@@ -487,7 +483,6 @@
                     </div>
                 </div>
 
-                <!-- Content -->
                 <div class="p-4 flex-grow flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-700 mb-1">
@@ -498,7 +493,6 @@
                             <a href="{{ url_for('property_detail', prop_id=prop.id) }}">{{ prop.title }}</a>
                         </h3>
 
-                        <!-- Specifications -->
                         <div class="grid grid-cols-2 gap-2 py-2 border-y border-slate-100 text-xs mb-3">
                             {% if prop.builtup_area > 0 %}
                             <div>
@@ -525,7 +519,6 @@
                         </div>
                     </div>
 
-                    <!-- Price & Actions -->
                     <div>
                         <div class="flex items-baseline justify-between mb-3">
                             <span class="text-lg font-extrabold text-brand-900">{{ prop.price | currency_inr }}</span>
@@ -549,142 +542,173 @@
     </div>
 </section>
 
-<!-- The Problem & Solution -->
-<section class="py-20 bg-slate-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-2">Why Hyderabad Needs HPM</h2>
-            <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Direct Real Estate Matching</h3>
-            <p class="text-sm text-slate-600 mt-3">Whether buying a high-rise flat, an independent villa, or an investment plot, we remove broker chains.</p>
+<!-- Premium "Why Choose HPM?" Section -->
+<section class="py-20 bg-slate-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/20 px-3.5 py-1 rounded-full border border-emerald-400/30">
+                The Hyderabad Advantage
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">Why Choose Hyderabad Property Match?</h2>
+            <p class="text-sm text-slate-300 mt-2">
+                We remove broker markups and chaotic phone spam, giving both property owners and home seekers a structured, reliable real-estate marketplace.
+            </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div class="bg-rose-50/70 border border-rose-200/80 rounded-2xl p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold">
-                        <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="bg-slate-800/80 p-7 rounded-3xl border border-slate-700/80 hover:border-emerald-500/50 transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-5 border border-emerald-500/30">
+                        <i class="fa-solid fa-handshake-simple"></i>
                     </div>
-                    <div>
-                        <h4 class="text-xl font-bold text-slate-900">Traditional Real Estate Traps</h4>
-                        <p class="text-xs text-rose-700 font-medium">Fake prices, duplicate listings & middlemen chains</p>
-                    </div>
-                </div>
-                <div class="space-y-3 text-xs text-slate-700">
-                    <div class="bg-white/80 p-3.5 rounded-xl border border-rose-100 flex items-start gap-2.5">
-                        <i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5"></i>
-                        <span><strong>Inflated Flat & Villa Quotes:</strong> Broker middlemen adding ₹500 - ₹1,000 per sft on apartments and villas.</span>
-                    </div>
-                    <div class="bg-white/80 p-3.5 rounded-xl border border-rose-100 flex items-start gap-2.5">
-                        <i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5"></i>
-                        <span><strong>Telecaller Spam:</strong> Your phone number sold to dozens of loan and marketing telecallers.</span>
-                    </div>
-                    <div class="bg-white/80 p-3.5 rounded-xl border border-rose-100 flex items-start gap-2.5">
-                        <i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5"></i>
-                        <span><strong>Disputed Clearances:</strong> Unregistered builder floors and unapproved layouts with pending court cases.</span>
-                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Direct Owner Connection</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Say goodbye to lengthy middleman chains. HPM coordinates direct communication between genuine buyers and property owners.
+                    </p>
                 </div>
             </div>
 
-            <div class="bg-brand-50/70 border border-brand-200/80 rounded-2xl p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold">
-                        <i class="fa-solid fa-circle-check text-lg"></i>
+            <!-- Feature 2 -->
+            <div class="bg-slate-800/80 p-7 rounded-3xl border border-slate-700/80 hover:border-emerald-500/50 transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-5 border border-emerald-500/30">
+                        <i class="fa-solid fa-person-walking-luggage"></i>
                     </div>
-                    <div>
-                        <h4 class="text-xl font-bold text-slate-900">The HPM Approach</h4>
-                        <p class="text-xs text-brand-700 font-medium">Direct matching, transparent terms & escorted property visits</p>
-                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Escorted Property Visits</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Never visit properties alone or unassisted. Our Hyderabad field leads provide organized, physical walkthroughs and master plan reviews.
+                    </p>
                 </div>
-                <div class="space-y-3 text-xs text-slate-700">
-                    <div class="bg-white/80 p-3.5 rounded-xl border border-brand-100 flex items-start gap-2.5">
-                        <i class="fa-solid fa-check text-brand-600 mt-0.5"></i>
-                        <span><strong>Direct Owner Listings:</strong> Connect with landowners and home sellers directly with clear communication.</span>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="bg-slate-800/80 p-7 rounded-3xl border border-slate-700/80 hover:border-emerald-500/50 transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-5 border border-emerald-500/30">
+                        <i class="fa-solid fa-scale-balanced"></i>
                     </div>
-                    <div class="bg-white/80 p-3.5 rounded-xl border border-brand-100 flex items-start gap-2.5">
-                        <i class="fa-solid fa-check text-brand-600 mt-0.5"></i>
-                        <span><strong>Escorted Property Visits:</strong> HPM coordinates property walkthroughs with local field assistance.</span>
+                    <h3 class="text-lg font-bold text-white mb-2">Equal Per-Side Commission</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Transparent 2% (&lt; ₹1 Cr) or 1% (≥ ₹1 Cr) per side paid equally by buyer and seller upon closing. Zero inflated prices or hidden fees.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="bg-slate-800/80 p-7 rounded-3xl border border-slate-700/80 hover:border-emerald-500/50 transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-5 border border-emerald-500/30">
+                        <i class="fa-solid fa-file-shield"></i>
                     </div>
-                    <div class="bg-white/80 p-3.5 rounded-xl border border-brand-100 flex items-start gap-2.5">
-                        <i class="fa-solid fa-check text-brand-600 mt-0.5"></i>
-                        <span><strong>Free Property Listings:</strong> Property owners list without upfront fees under our transparent 1% or 2% structure.</span>
+                    <h3 class="text-lg font-bold text-white mb-2">Document & Approval Screening</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        We review layout approvals (HMDA, GHMC, RERA, DTCP) and title documentation before coordinating introductions.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="bg-slate-800/80 p-7 rounded-3xl border border-slate-700/80 hover:border-emerald-500/50 transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-5 border border-emerald-500/30">
+                        <i class="fa-solid fa-tag"></i>
                     </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Free Listing for Owners</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Owners list their property without any upfront fee. Listing on HPM is completely free; commission applies only upon deal closing.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="bg-slate-800/80 p-7 rounded-3xl border border-slate-700/80 hover:border-emerald-500/50 transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-5 border border-emerald-500/30">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Zero Spam & Strict Privacy</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Your phone number is never sold or shared with telecallers. All inquiries are screened and coordinated confidentially.
+                    </p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Trust and Transparency – Five-Step Process -->
+<!-- Clean & Visual "How It Works" Section -->
 <section id="how-it-works" class="py-20 bg-white border-t border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-16">
             <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-3 py-1 rounded-full border border-brand-200/60">
-                Clear & Responsible Process
+                Simple & Structured
             </span>
-            <h2 class="text-3xl font-extrabold text-slate-900 mt-3">Transparent Property Assistance</h2>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">How HPM Works</h2>
             <p class="text-sm text-slate-600 mt-2">
-                Our approach focuses on clear communication, responsible property information review and organised connections between property owners and buyers.
+                A 5-step transparent process designed to give both sellers and buyers full clarity from first contact to deal registration.
             </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
             <!-- Step 1 -->
-            <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between shadow-premium-card hover-lift">
+            <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-brand-900 text-emerald-400 font-extrabold text-base flex items-center justify-center mb-4 shadow-sm">1</div>
-                    <h3 class="text-sm font-bold text-slate-900 mb-1.5">Property Owner Registration</h3>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1.5">Owner Listing & Buyer Needs</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Property owners submit their apartment, villa or open plot details, including location, expected price, property size and contact information.
+                        Owners list for free with zero upfront fee. Home seekers submit their corridor, BHK preference and budget.
                     </p>
                 </div>
             </div>
 
             <!-- Step 2 -->
-            <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between shadow-premium-card hover-lift">
+            <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-brand-900 text-emerald-400 font-extrabold text-base flex items-center justify-center mb-4 shadow-sm">2</div>
                     <h3 class="text-sm font-bold text-slate-900 mb-1.5">Initial Property Review</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        The HPM team reviews the submitted property information for completeness and requests clarification where necessary.
+                        Our team verifies property dimensions, built-up area, society details and pricing for cataloging clarity.
                     </p>
                 </div>
             </div>
 
             <!-- Step 3 -->
-            <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between shadow-premium-card hover-lift">
+            <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-brand-900 text-emerald-400 font-extrabold text-base flex items-center justify-center mb-4 shadow-sm">3</div>
-                    <h3 class="text-sm font-bold text-slate-900 mb-1.5">Document & Approval Review</h3>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1.5">Document Screening</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Relevant property documents and applicable approvals are requested and reviewed where possible (HMDA, GHMC, DTCP or Telangana RERA).
+                        Review of applicable approvals (HMDA, GHMC, RERA, DTCP) before introductions.
                     </p>
                 </div>
             </div>
 
             <!-- Step 4 -->
-            <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between shadow-premium-card hover-lift">
+            <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-brand-900 text-emerald-400 font-extrabold text-base flex items-center justify-center mb-4 shadow-sm">4</div>
-                    <h3 class="text-sm font-bold text-slate-900 mb-1.5">Escorted Property Visits</h3>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1.5">Escorted Site Visits</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        HPM helps coordinate property visits and provides escorted assistance to interested buyers, subject to availability and owner confirmation.
+                        Guided physical property inspections, floor plan walkthroughs and boundary verification with our field leads.
                     </p>
                 </div>
             </div>
 
             <!-- Step 5 -->
-            <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between shadow-premium-card hover-lift">
+            <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-brand-900 text-emerald-400 font-extrabold text-base flex items-center justify-center mb-4 shadow-sm">5</div>
-                    <h3 class="text-sm font-bold text-slate-900 mb-1.5">Negotiation & Registration</h3>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1.5">Negotiation & Closing</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Interested buyers and property owners discuss pricing and transaction terms before proceeding with legal formalities and registration.
+                        Direct price negotiation and paperwork assistance. Both buyer and seller pay the standard commission per side.
                     </p>
                 </div>
             </div>
         </div>
 
-        <!-- Document Review Legal Disclaimer as required -->
+        <!-- Document Review Legal Disclaimer -->
         <div class="mt-8 bg-amber-50/80 border border-amber-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3 text-xs text-amber-900">
             <i class="fa-solid fa-circle-info text-amber-600 text-base mt-0.5 flex-shrink-0"></i>
             <div>
@@ -694,7 +718,7 @@
     </div>
 </section>
 
-<!-- Commission Model & Live Calculator -->
+<!-- Commission Model & Live Calculator Section -->
 <section id="commission-section" class="py-20 bg-slate-900 text-white relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
@@ -703,10 +727,10 @@
                     Transparent Commission Structure
                 </span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4 leading-tight">
-                    Fair & Equal Commission Policy<br><span class="text-emerald-400">For Both Sellers & Buyers</span>
+                    Both Buyers & Sellers Pay Commission<br><span class="text-emerald-400">2% (&lt; ₹1 Cr) • 1% (≥ ₹1 Cr) Per Side</span>
                 </h2>
                 <p class="text-sm text-slate-300 mt-4 leading-relaxed">
-                    HPM operates on a transparent, standardized commission model. Both property owners (sellers) and buyers pay the same rate based on the final property deal value.
+                    HPM operates on a transparent, standardized commission policy paid equally by both property owners (sellers) and buyers. While property listing is completely free for owners with zero upfront charges, <strong>free listing does not mean a free property transaction</strong>. Commission is payable per side upon deal closing.
                 </p>
 
                 <!-- Dual Commission Cards: Seller Card & Buyer Card -->
@@ -724,25 +748,25 @@
                             <div class="space-y-2 py-2 border-y border-slate-700/80 mb-3 text-xs">
                                 <div class="flex justify-between items-center">
                                     <span class="text-slate-400">Below ₹1 Crore:</span>
-                                    <span class="text-lg font-extrabold text-emerald-400">2%</span>
+                                    <span class="text-lg font-extrabold text-emerald-400">2% per side</span>
                                 </div>
                                 <div class="flex justify-between items-center">
                                     <span class="text-slate-400">₹1 Crore & Above:</span>
-                                    <span class="text-lg font-extrabold text-emerald-400">1%</span>
+                                    <span class="text-lg font-extrabold text-emerald-400">1% per side</span>
                                 </div>
                             </div>
                             <ul class="space-y-1.5 text-[11px] text-slate-300">
                                 <li class="flex items-start gap-1.5">
                                     <i class="fa-solid fa-check text-emerald-400 text-xs mt-0.5"></i>
-                                    <span>Free property listing (no upfront fee)</span>
+                                    <span>Free property listing with zero upfront fee</span>
+                                </li>
+                                <li class="flex items-start gap-1.5">
+                                    <i class="fa-solid fa-circle-exclamation text-amber-400 text-xs mt-0.5"></i>
+                                    <span>Free listing does not mean a free transaction</span>
                                 </li>
                                 <li class="flex items-start gap-1.5">
                                     <i class="fa-solid fa-check text-emerald-400 text-xs mt-0.5"></i>
-                                    <span>Direct connection with verified buyers</span>
-                                </li>
-                                <li class="flex items-start gap-1.5">
-                                    <i class="fa-solid fa-check text-emerald-400 text-xs mt-0.5"></i>
-                                    <span>Payable as per agreed terms</span>
+                                    <span>2% or 1% commission payable upon closing</span>
                                 </li>
                             </ul>
                         </div>
@@ -764,11 +788,11 @@
                             <div class="space-y-2 py-2 border-y border-slate-700/80 mb-3 text-xs">
                                 <div class="flex justify-between items-center">
                                     <span class="text-slate-400">Below ₹1 Crore:</span>
-                                    <span class="text-lg font-extrabold text-teal-400">2%</span>
+                                    <span class="text-lg font-extrabold text-teal-400">2% per side</span>
                                 </div>
                                 <div class="flex justify-between items-center">
                                     <span class="text-slate-400">₹1 Crore & Above:</span>
-                                    <span class="text-lg font-extrabold text-teal-400">1%</span>
+                                    <span class="text-lg font-extrabold text-teal-400">1% per side</span>
                                 </div>
                             </div>
                             <ul class="space-y-1.5 text-[11px] text-slate-300">
@@ -782,7 +806,7 @@
                                 </li>
                                 <li class="flex items-start gap-1.5">
                                     <i class="fa-solid fa-check text-teal-400 text-xs mt-0.5"></i>
-                                    <span>Payable as per agreed terms</span>
+                                    <span>2% or 1% commission payable upon closing</span>
                                 </li>
                             </ul>
                         </div>
@@ -794,7 +818,7 @@
 
                 <div class="mt-6 flex items-center gap-3 text-xs text-slate-300 bg-slate-800/60 p-3.5 rounded-xl border border-slate-700/60">
                     <i class="fa-solid fa-circle-check text-emerald-400 text-base flex-shrink-0"></i>
-                    <span><strong>Equal & Transparent:</strong> Same 1% or 2% rate applies to both buyers and sellers as per agreed transaction terms.</span>
+                    <span><strong>Equal Commission Policy:</strong> Both buyers and sellers pay the same 2% (&lt; ₹1 Cr) or 1% (≥ ₹1 Cr) commission per side. Free listing does not mean a free transaction.</span>
                 </div>
             </div>
 
@@ -803,9 +827,9 @@
                 <div class="flex items-center justify-between mb-5">
                     <div>
                         <h3 class="text-lg font-bold text-slate-900">Live Commission Calculator</h3>
-                        <p class="text-xs text-slate-500">Calculate estimated fee for Buyer or Seller</p>
+                        <p class="text-xs text-slate-500">Calculates separately for Buyer & Seller</p>
                     </div>
-                    <span class="text-xs font-bold bg-brand-50 text-brand-700 px-3 py-1 rounded-full border border-brand-200/60">Applies to Both Sides</span>
+                    <span class="text-xs font-bold bg-brand-50 text-brand-700 px-3 py-1 rounded-full border border-brand-200/60">2% or 1% Per Side</span>
                 </div>
 
                 <div class="space-y-5">
@@ -822,7 +846,7 @@
 
                     <div>
                         <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-slate-700 mb-2">
-                            <span>Selected Value:</span>
+                            <span>Selected Property Value:</span>
                             <span id="calc-display-price" class="text-base sm:text-lg text-brand-900 font-extrabold">₹ 1.20 Crores (₹ 1,20,00,000)</span>
                         </div>
                         <input id="calc-range" type="range" min="3000000" max="50000000" step="500000" value="12000000" class="custom-range cursor-pointer">
@@ -836,27 +860,91 @@
                     <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3">
                         <div class="flex justify-between text-xs sm:text-sm">
                             <span class="text-slate-600">Applicable Tier:</span>
-                            <span id="calc-tier" class="font-bold text-slate-900">1% (₹1 Crore & Above)</span>
-                        </div>
-                        <div class="flex justify-between items-baseline text-sm">
-                            <span class="text-slate-600 font-medium">Estimated Fee (Per Side):</span>
-                            <span id="calc-commission" class="font-extrabold text-2xl text-emerald-700">₹ 1,20,000</span>
+                            <span id="calc-tier" class="font-bold text-slate-900">1% Per Side (₹1 Crore & Above)</span>
                         </div>
 
-                        <div class="flex justify-between text-xs pt-2.5 border-t border-slate-200/80">
-                            <span class="text-slate-500">Commission terms:</span>
-                            <span class="font-bold text-brand-900 flex items-center gap-1"><i class="fa-solid fa-check-circle text-emerald-600 text-[10px]"></i> As Per Agreed Terms</span>
+                        <!-- Separate Breakdown for Seller and Buyer -->
+                        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-200/80 text-xs">
+                            <div class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm">
+                                <span class="text-[11px] text-slate-500 block mb-0.5 font-bold uppercase tracking-wider">Seller Commission:</span>
+                                <span id="calc-seller-comm" class="font-extrabold text-base text-emerald-700">₹ 1,20,000</span>
+                                <span class="text-[10px] text-slate-400 block mt-0.5 font-medium">Paid by property owner</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm">
+                                <span class="text-[11px] text-slate-500 block mb-0.5 font-bold uppercase tracking-wider">Buyer Commission:</span>
+                                <span id="calc-buyer-comm" class="font-extrabold text-base text-teal-700">₹ 1,20,000</span>
+                                <span class="text-[10px] text-slate-400 block mt-0.5 font-medium">Paid by property buyer</span>
+                            </div>
+                        </div>
+
+                        <!-- Total Commission Combined -->
+                        <div class="flex justify-between items-baseline text-xs sm:text-sm pt-2 border-t border-slate-200/80">
+                            <span class="text-slate-700 font-bold">Total Deal Commission (Both Sides):</span>
+                            <span id="calc-total-comm" class="font-extrabold text-lg text-slate-900">₹ 2,40,000</span>
+                        </div>
+
+                        <!-- Backward compatibility span -->
+                        <span id="calc-commission" class="hidden">₹ 1,20,000</span>
+
+                        <div class="text-[11px] text-slate-500 pt-2 border-t border-slate-200/80 flex items-start gap-1.5">
+                            <i class="fa-solid fa-circle-info text-emerald-600 text-[11px] mt-0.5 flex-shrink-0"></i>
+                            <span>Both buyers and sellers pay the applicable commission per side upon transaction closing. Free listing does not mean a free transaction.</span>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
                         <a href="{{ url_for('seller_upload') }}" class="text-center py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm transition shadow-md shadow-brand-700/20 hover:-translate-y-0.5 transform">
-                            List Property (Free)
+                            List Property (Free Listing)
                         </a>
                         <a href="{{ url_for('buyer_requirement') }}" class="text-center py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition hover:-translate-y-0.5 transform border border-slate-200">
                             Find Property
                         </a>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Attractive Buyer and Seller Call-To-Action Sections -->
+<section class="py-16 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Buyer CTA Card -->
+            <div class="relative bg-gradient-to-br from-slate-900 via-brand-950 to-slate-900 rounded-3xl p-8 sm:p-10 text-white overflow-hidden shadow-xl border border-slate-800 flex flex-col justify-between group">
+                <div class="absolute -right-8 -bottom-8 w-48 h-48 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-4 border border-emerald-400/30">
+                        <i class="fa-solid fa-house-heart"></i> For Home Buyers
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">Looking to Buy in Hyderabad?</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+                        Tell us your preferred location, configuration, and budget. Our advisory team matches you directly with genuine property owners and arranges escorted walkthroughs.
+                    </p>
+                </div>
+                <div>
+                    <a href="{{ url_for('buyer_requirement') }}" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl transition shadow-lg text-xs sm:text-sm">
+                        Submit Buyer Requirement <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Seller CTA Card -->
+            <div class="relative bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 rounded-3xl p-8 sm:p-10 text-white overflow-hidden shadow-xl border border-slate-800 flex flex-col justify-between group">
+                <div class="absolute -right-8 -bottom-8 w-48 h-48 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-4 border border-emerald-400/30">
+                        <i class="fa-solid fa-badge-percent"></i> For Property Owners
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">Have a Property to Sell?</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+                        List your apartment, luxury villa or open plot with zero upfront fee. Connect directly with serious buyers across Hyderabad under our fair 1% or 2% commission structure.
+                    </p>
+                </div>
+                <div>
+                    <a href="{{ url_for('seller_upload') }}" class="inline-flex items-center gap-2 bg-brand-700 hover:bg-brand-600 text-white font-bold px-6 py-3 rounded-xl transition shadow-lg text-xs sm:text-sm">
+                        List Your Property (Free Listing) <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
                 </div>
             </div>
         </div>
