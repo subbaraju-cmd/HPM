@@ -70,15 +70,15 @@
             {% endif %}
         </div>
 
-        <!-- 6 Budget Cards Grid (Low to High) -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+        <!-- 7 Budget Cards Grid (Low to High) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2.5 sm:gap-3">
             <!-- 1. Less than ₹50 Lakhs -->
             <a href="{{ url_for('properties', category=current_filters.get('category') if current_filters.get('category') else None, budget=None if current_filters.get('budget') == 'less_50l' else 'less_50l', location=current_filters.get('location') if current_filters.get('location') and current_filters.get('location') != 'All Areas' else None, bhk=current_filters.get('bhk') if current_filters.get('bhk') and current_filters.get('bhk') != 'All' else None, facing=current_filters.get('facing') if current_filters.get('facing') and current_filters.get('facing') != 'All' else None, sort_by=current_filters.get('sort_by') if current_filters.get('sort_by') and current_filters.get('sort_by') != 'newest' else None) }}" class="relative block select-none group">
-                <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-3 py-2.5 rounded-xl border text-center transition-all duration-200 {% if current_filters.get('budget') == 'less_50l' %}border-brand-600 bg-gradient-to-b from-brand-50/90 to-emerald-50/50 ring-2 ring-brand-500/25 shadow-md text-brand-900{% else %}border-slate-200 bg-white text-slate-700 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 hover:text-brand-700{% endif %}">
+                <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-2.5 py-2.5 rounded-xl border text-center transition-all duration-200 {% if current_filters.get('budget') == 'less_50l' %}border-brand-600 bg-gradient-to-b from-brand-50/90 to-emerald-50/50 ring-2 ring-brand-500/25 shadow-md text-brand-900{% else %}border-slate-200 bg-white text-slate-700 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 hover:text-brand-700{% endif %}">
                     {% if current_filters.get('budget') == 'less_50l' %}
                     <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600"></span>
                     {% endif %}
-                    <span class="text-xs sm:text-[13px] font-bold leading-snug">
+                    <span class="text-xs sm:text-[12px] font-bold leading-snug">
                         Less than ₹50 Lakhs
                     </span>
                 </div>
@@ -86,11 +86,11 @@
 
             <!-- 2. ₹50 Lakhs – ₹80 Lakhs -->
             <a href="{{ url_for('properties', category=current_filters.get('category') if current_filters.get('category') else None, budget=None if current_filters.get('budget') == '50l_80l' else '50l_80l', location=current_filters.get('location') if current_filters.get('location') and current_filters.get('location') != 'All Areas' else None, bhk=current_filters.get('bhk') if current_filters.get('bhk') and current_filters.get('bhk') != 'All' else None, facing=current_filters.get('facing') if current_filters.get('facing') and current_filters.get('facing') != 'All' else None, sort_by=current_filters.get('sort_by') if current_filters.get('sort_by') and current_filters.get('sort_by') != 'newest' else None) }}" class="relative block select-none group">
-                <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-3 py-2.5 rounded-xl border text-center transition-all duration-200 {% if current_filters.get('budget') == '50l_80l' %}border-brand-600 bg-gradient-to-b from-brand-50/90 to-emerald-50/50 ring-2 ring-brand-500/25 shadow-md text-brand-900{% else %}border-slate-200 bg-white text-slate-700 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 hover:text-brand-700{% endif %}">
+                <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-2.5 py-2.5 rounded-xl border text-center transition-all duration-200 {% if current_filters.get('budget') == '50l_80l' %}border-brand-600 bg-gradient-to-b from-brand-50/90 to-emerald-50/50 ring-2 ring-brand-500/25 shadow-md text-brand-900{% else %}border-slate-200 bg-white text-slate-700 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 hover:text-brand-700{% endif %}">
                     {% if current_filters.get('budget') == '50l_80l' %}
                     <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600"></span>
                     {% endif %}
-                    <span class="text-xs sm:text-[13px] font-bold leading-snug">
+                    <span class="text-xs sm:text-[12px] font-bold leading-snug">
                         ₹50 Lakhs – ₹80 Lakhs
                     </span>
                 </div>
@@ -98,11 +98,11 @@
 
             <!-- 3. ₹80 Lakhs – ₹1 Crore -->
             <a href="{{ url_for('properties', category=current_filters.get('category') if current_filters.get('category') else None, budget=None if current_filters.get('budget') == '80l_1cr' else '80l_1cr', location=current_filters.get('location') if current_filters.get('location') and current_filters.get('location') != 'All Areas' else None, bhk=current_filters.get('bhk') if current_filters.get('bhk') and current_filters.get('bhk') != 'All' else None, facing=current_filters.get('facing') if current_filters.get('facing') and current_filters.get('facing') != 'All' else None, sort_by=current_filters.get('sort_by') if current_filters.get('sort_by') and current_filters.get('sort_by') != 'newest' else None) }}" class="relative block select-none group">
-                <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-3 py-2.5 rounded-xl border text-center transition-all duration-200 {% if current_filters.get('budget') == '80l_1cr' %}border-brand-600 bg-gradient-to-b from-brand-50/90 to-emerald-50/50 ring-2 ring-brand-500/25 shadow-md text-brand-900{% else %}border-slate-200 bg-white text-slate-700 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 hover:text-brand-700{% endif %}">
+                <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-2.5 py-2.5 rounded-xl border text-center transition-all duration-200 {% if current_filters.get('budget') == '80l_1cr' %}border-brand-600 bg-gradient-to-b from-brand-50/90 to-emerald-50/50 ring-2 ring-brand-500/25 shadow-md text-brand-900{% else %}border-slate-200 bg-white text-slate-700 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 hover:text-brand-700{% endif %}">
                     {% if current_filters.get('budget') == '80l_1cr' %}
                     <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600"></span>
                     {% endif %}
-                    <span class="text-xs sm:text-[13px] font-bold leading-snug">
+                    <span class="text-xs sm:text-[12px] font-bold leading-snug">
                         ₹80 Lakhs – ₹1 Crore
                     </span>
                 </div>
@@ -110,11 +110,11 @@
 
             <!-- 4. ₹1 Crore – ₹3 Crores -->
             <a href="{{ url_for('properties', category=current_filters.get('category') if current_filters.get('category') else None, budget=None if current_filters.get('budget') == '1cr_3cr' else '1cr_3cr', location=current_filters.get('location') if current_filters.get('location') and current_filters.get('location') != 'All Areas' else None, bhk=current_filters.get('bhk') if current_filters.get('bhk') and current_filters.get('bhk') != 'All' else None, facing=current_filters.get('facing') if current_filters.get('facing') and current_filters.get('facing') != 'All' else None, sort_by=current_filters.get('sort_by') if current_filters.get('sort_by') and current_filters.get('sort_by') != 'newest' else None) }}" class="relative block select-none group">
-                <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-3 py-2.5 rounded-xl border text-center transition-all duration-200 {% if current_filters.get('budget') == '1cr_3cr' %}border-brand-600 bg-gradient-to-b from-brand-50/90 to-emerald-50/50 ring-2 ring-brand-500/25 shadow-md text-brand-900{% else %}border-slate-200 bg-white text-slate-700 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 hover:text-brand-700{% endif %}">
+                <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-2.5 py-2.5 rounded-xl border text-center transition-all duration-200 {% if current_filters.get('budget') == '1cr_3cr' %}border-brand-600 bg-gradient-to-b from-brand-50/90 to-emerald-50/50 ring-2 ring-brand-500/25 shadow-md text-brand-900{% else %}border-slate-200 bg-white text-slate-700 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 hover:text-brand-700{% endif %}">
                     {% if current_filters.get('budget') == '1cr_3cr' %}
                     <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600"></span>
                     {% endif %}
-                    <span class="text-xs sm:text-[13px] font-bold leading-snug">
+                    <span class="text-xs sm:text-[12px] font-bold leading-snug">
                         ₹1 Crore – ₹3 Crores
                     </span>
                 </div>
@@ -122,11 +122,11 @@
 
             <!-- 5. ₹3 Crores – ₹5 Crores -->
             <a href="{{ url_for('properties', category=current_filters.get('category') if current_filters.get('category') else None, budget=None if current_filters.get('budget') == '3cr_5cr' else '3cr_5cr', location=current_filters.get('location') if current_filters.get('location') and current_filters.get('location') != 'All Areas' else None, bhk=current_filters.get('bhk') if current_filters.get('bhk') and current_filters.get('bhk') != 'All' else None, facing=current_filters.get('facing') if current_filters.get('facing') and current_filters.get('facing') != 'All' else None, sort_by=current_filters.get('sort_by') if current_filters.get('sort_by') and current_filters.get('sort_by') != 'newest' else None) }}" class="relative block select-none group">
-                <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-3 py-2.5 rounded-xl border text-center transition-all duration-200 {% if current_filters.get('budget') == '3cr_5cr' %}border-brand-600 bg-gradient-to-b from-brand-50/90 to-emerald-50/50 ring-2 ring-brand-500/25 shadow-md text-brand-900{% else %}border-slate-200 bg-white text-slate-700 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 hover:text-brand-700{% endif %}">
+                <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-2.5 py-2.5 rounded-xl border text-center transition-all duration-200 {% if current_filters.get('budget') == '3cr_5cr' %}border-brand-600 bg-gradient-to-b from-brand-50/90 to-emerald-50/50 ring-2 ring-brand-500/25 shadow-md text-brand-900{% else %}border-slate-200 bg-white text-slate-700 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 hover:text-brand-700{% endif %}">
                     {% if current_filters.get('budget') == '3cr_5cr' %}
                     <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600"></span>
                     {% endif %}
-                    <span class="text-xs sm:text-[13px] font-bold leading-snug">
+                    <span class="text-xs sm:text-[12px] font-bold leading-snug">
                         ₹3 Crores – ₹5 Crores
                     </span>
                 </div>
@@ -134,12 +134,24 @@
 
             <!-- 6. ₹5 Crores – ₹10 Crores -->
             <a href="{{ url_for('properties', category=current_filters.get('category') if current_filters.get('category') else None, budget=None if current_filters.get('budget') == '5cr_10cr' else '5cr_10cr', location=current_filters.get('location') if current_filters.get('location') and current_filters.get('location') != 'All Areas' else None, bhk=current_filters.get('bhk') if current_filters.get('bhk') and current_filters.get('bhk') != 'All' else None, facing=current_filters.get('facing') if current_filters.get('facing') and current_filters.get('facing') != 'All' else None, sort_by=current_filters.get('sort_by') if current_filters.get('sort_by') and current_filters.get('sort_by') != 'newest' else None) }}" class="relative block select-none group">
-                <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-3 py-2.5 rounded-xl border text-center transition-all duration-200 {% if current_filters.get('budget') == '5cr_10cr' %}border-brand-600 bg-gradient-to-b from-brand-50/90 to-emerald-50/50 ring-2 ring-brand-500/25 shadow-md text-brand-900{% else %}border-slate-200 bg-white text-slate-700 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 hover:text-brand-700{% endif %}">
+                <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-2.5 py-2.5 rounded-xl border text-center transition-all duration-200 {% if current_filters.get('budget') == '5cr_10cr' %}border-brand-600 bg-gradient-to-b from-brand-50/90 to-emerald-50/50 ring-2 ring-brand-500/25 shadow-md text-brand-900{% else %}border-slate-200 bg-white text-slate-700 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 hover:text-brand-700{% endif %}">
                     {% if current_filters.get('budget') == '5cr_10cr' %}
                     <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600"></span>
                     {% endif %}
-                    <span class="text-xs sm:text-[13px] font-bold leading-snug">
+                    <span class="text-xs sm:text-[12px] font-bold leading-snug">
                         ₹5 Crores – ₹10 Crores
+                    </span>
+                </div>
+            </a>
+
+            <!-- 7. Above ₹10 Crores -->
+            <a href="{{ url_for('properties', category=current_filters.get('category') if current_filters.get('category') else None, budget=None if current_filters.get('budget') == 'above_10cr' else 'above_10cr', location=current_filters.get('location') if current_filters.get('location') and current_filters.get('location') != 'All Areas' else None, bhk=current_filters.get('bhk') if current_filters.get('bhk') and current_filters.get('bhk') != 'All' else None, facing=current_filters.get('facing') if current_filters.get('facing') and current_filters.get('facing') != 'All' else None, sort_by=current_filters.get('sort_by') if current_filters.get('sort_by') and current_filters.get('sort_by') != 'newest' else None) }}" class="relative block select-none group">
+                <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-2.5 py-2.5 rounded-xl border text-center transition-all duration-200 {% if current_filters.get('budget') == 'above_10cr' %}border-brand-600 bg-gradient-to-b from-brand-50/90 to-emerald-50/50 ring-2 ring-brand-500/25 shadow-md text-brand-900{% else %}border-slate-200 bg-white text-slate-700 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 hover:text-brand-700{% endif %}">
+                    {% if current_filters.get('budget') == 'above_10cr' %}
+                    <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600"></span>
+                    {% endif %}
+                    <span class="text-xs sm:text-[12px] font-bold leading-snug">
+                        Above ₹10 Crores
                     </span>
                 </div>
             </a>
@@ -223,6 +235,7 @@
                             <option value="1cr_3cr" {% if current_filters.get('budget') == '1cr_3cr' %}selected{% endif %}>₹1 Crore – ₹3 Crores</option>
                             <option value="3cr_5cr" {% if current_filters.get('budget') == '3cr_5cr' %}selected{% endif %}>₹3 Crores – ₹5 Crores</option>
                             <option value="5cr_10cr" {% if current_filters.get('budget') == '5cr_10cr' %}selected{% endif %}>₹5 Crores – ₹10 Crores</option>
+                            <option value="above_10cr" {% if current_filters.get('budget') == 'above_10cr' %}selected{% endif %}>Above ₹10 Crores</option>
                         </select>
                     </div>
 
@@ -248,23 +261,26 @@
         <div class="lg:col-span-3">
             <div class="flex items-center justify-between mb-6 pb-2 border-b border-slate-200">
                 <span class="text-sm font-bold text-slate-700">Showing <span class="text-brand-700">{{ properties | length }}</span> Available Properties</span>
-                <span class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-calendar-check text-emerald-600"></i> Escorted Weekend Visits Available</span>
+                <span class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-calendar-check text-emerald-600"></i> Escorted Property Visits Available</span>
             </div>
 
             {% if properties | length == 0 %}
-            <div class="bg-white rounded-2xl p-12 text-center border border-slate-200">
-                <div class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-4 text-slate-400 text-2xl">
-                    <i class="fa-solid fa-magnifying-glass"></i>
+            <div class="bg-white rounded-2xl p-10 sm:p-12 text-center border border-slate-200 shadow-sm">
+                <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-house-chimney"></i>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-2">No Properties Match Your Search</h3>
-                <p class="text-xs text-slate-500 max-w-sm mx-auto mb-6">
-                    Try relaxing your filters or submit a custom requirement so our team can source it for you directly.
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-sparkles text-[10px]"></i> Now Welcoming Listings
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900 mb-2">Be Among Our First Property Listings</h3>
+                <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto mb-6 leading-relaxed">
+                    Hyderabad Property Match is currently welcoming its initial property submissions. If you are an owner looking to sell an apartment, villa or open plot in Hyderabad, submit your details today with free listing.
                 </p>
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                    <a href="{{ url_for('seller_upload') }}" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow">
-                        <i class="fa-solid fa-plus mr-1"></i> List Your Property
+                    <a href="{{ url_for('seller_upload') }}" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
+                        <i class="fa-solid fa-plus mr-1"></i> List Your Property (Free)
                     </a>
-                    <a href="{{ url_for('buyer_requirement') }}" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold shadow">
+                    <a href="{{ url_for('buyer_requirement') }}" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold shadow transition">
                         <i class="fa-solid fa-bullhorn mr-1"></i> Submit Buyer Requirement
                     </a>
                 </div>
@@ -352,11 +368,6 @@
                                 </a>
                                 <a href="{{ url_for('property_detail', prop_id=prop.id) }}#schedule-visit" class="text-center py-2 px-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs transition shadow-sm hover:shadow flex items-center justify-center gap-1">
                                     <i class="fa-solid fa-calendar-check text-[10px]"></i> Book Visit
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                                    Book Visit
                                 </a>
                             </div>
                         </div>

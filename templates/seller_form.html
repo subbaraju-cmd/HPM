@@ -1,16 +1,16 @@
 {% extends 'base.html' %}
 
-{% block title %}List Your Apartment, Villa or Plot Free | HPM Hyderabad{% endblock %}
+{% block title %}Have a Property to Sell in Hyderabad? | Free Property Listing | HPM{% endblock %}
 
 {% block content %}
 <div class="bg-gradient-to-b from-brand-950 to-brand-900 py-12 text-white border-b border-brand-800">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3 border border-emerald-500/30">
-            <i class="fa-solid fa-bolt"></i> No Upfront Fee • List 100% Free
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3 border border-emerald-500/30">
+            <i class="fa-solid fa-sparkles text-[11px]"></i> Free Property Listing – No Upfront Listing Fee
         </span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">List Your Apartment, Villa or Plot in Hyderabad</h1>
-        <p class="text-sm sm:text-base text-slate-300 mt-2 max-w-xl mx-auto">
-            Connect with pre-screened genuine buyers across Hyderabad. We qualify buyers, arrange escorted weekend visits, and manage inquiries.
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Have a Property to Sell in Hyderabad?</h1>
+        <p class="text-sm sm:text-base text-slate-300 mt-2.5 max-w-2xl mx-auto leading-relaxed">
+            List your apartment, villa or open plot with Hyderabad Property Match. Property owners can submit their details without an upfront listing fee. Our team welcomes property submissions and helps coordinate communication with interested buyers.
         </p>
     </div>
 </div>
@@ -24,12 +24,12 @@
                     <i class="fa-solid fa-handshake"></i>
                 </div>
                 <div>
-                    <h4 class="text-sm font-bold text-slate-900">Success-Based Commission Model</h4>
+                    <h4 class="text-sm font-bold text-slate-900">Transparent Commission Terms</h4>
                     <p class="text-xs text-slate-600">Below ₹1 Crore: <strong>2%</strong> | ₹1 Crore & Above: <strong>1%</strong></p>
                 </div>
             </div>
             <span class="text-xs font-bold text-emerald-800 bg-white px-3 py-1.5 rounded-lg border border-emerald-200 shadow-sm">
-                Pay Only After SRO Registration
+                Payable As Per Agreed Terms
             </span>
         </div>
 
@@ -261,8 +261,8 @@
             <!-- Submit Button -->
             <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="text-xs text-slate-500">
-                    <i class="fa-solid fa-bolt text-emerald-600 mr-1"></i>
-                    Your listing is published immediately for buyers to explore and schedule weekend visits.
+                    <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>
+                    Your listing details will be reviewed by our team to connect with interested buyers. Escorted property visits available.
                 </div>
 
                 <button type="submit" class="w-full sm:w-auto px-8 py-4 bg-brand-700 hover:bg-brand-800 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-brand-700/20 transition transform hover:-translate-y-0.5">
@@ -333,9 +333,9 @@
             return;
         }
         if (val >= 10000000) {
-            priceWords.innerText = `Approx. ₹ ${(val / 10000000).toFixed(2)} Crores (Commission: 1% upon registration)`;
+            priceWords.innerText = `Approx. ₹ ${(val / 10000000).toFixed(2)} Crores (Commission: 1% as per agreed terms)`;
         } else if (val >= 100000) {
-            priceWords.innerText = `Approx. ₹ ${(val / 100000).toFixed(2)} Lakhs (Commission: 2% upon registration)`;
+            priceWords.innerText = `Approx. ₹ ${(val / 100000).toFixed(2)} Lakhs (Commission: 2% as per agreed terms)`;
         } else {
             priceWords.innerText = `₹ ${val.toLocaleString('en-IN')}`;
         }

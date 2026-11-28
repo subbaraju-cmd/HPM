@@ -10,7 +10,7 @@
 
     <h1 class="text-3xl font-extrabold text-slate-900 mb-2">Property Listed Successfully!</h1>
     <p class="text-sm text-slate-600 max-w-lg mx-auto mb-8">
-        Your {{ category }} <strong class="text-slate-900">{{ title }}</strong> in <strong class="text-emerald-700">{{ location }}</strong> is now live on HPM for buyers to browse and book weekend visits! Listing ID: <strong class="text-slate-900">#HPM-{{ prop_id }}</strong>.
+        Your {{ category }} <strong class="text-slate-900">{{ title }}</strong> in <strong class="text-emerald-700">{{ location }}</strong> has been submitted to HPM for review and listing! Listing ID: <strong class="text-slate-900">#HPM-{{ prop_id }}</strong>.
     </p>
 
     <!-- Commission Breakdown Card (Slide 14) -->
@@ -34,14 +34,14 @@
             </div>
             <div class="p-3 bg-emerald-50 rounded-xl text-emerald-800 text-[11px] font-semibold flex items-center gap-2">
                 <i class="fa-solid fa-circle-info"></i>
-                <span>You pay zero upfront. Commission is payable ONLY after deed registration at SRO.</span>
+                <span>Free listing with zero upfront charge. Commission is payable as per agreed terms.</span>
             </div>
         </div>
     </div>
 
     <div class="flex flex-wrap justify-center gap-4">
         <a href="{{ url_for('properties') }}" class="px-6 py-3 bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs rounded-xl shadow transition">
-            Browse Live Plots
+            Browse Properties
         </a>
         <a href="{{ url_for('index') }}" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
             Back to Homepage

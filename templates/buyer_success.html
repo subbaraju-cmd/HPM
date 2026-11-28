@@ -10,7 +10,7 @@
 
     <h1 class="text-3xl font-extrabold text-slate-900 mb-2">Requirement Submitted Successfully!</h1>
     <p class="text-sm text-slate-600 max-w-lg mx-auto mb-8">
-        Thank you, <strong class="text-slate-900">{{ name }}</strong>. We have logged your plot criteria for <strong class="text-emerald-700">{{ locations }}</strong>. Our Hyderabad field lead will call you at <strong class="text-slate-900">{{ phone }}</strong> to coordinate an escorted weekend visit.
+        Thank you, <strong class="text-slate-900">{{ name }}</strong>. We have logged your property requirement for <strong class="text-emerald-700">{{ locations }}</strong>. Our Hyderabad team will contact you at <strong class="text-slate-900">{{ phone }}</strong> to share matching properties and coordinate an escorted property visit.
     </p>
 
     <!-- Immediate Matches Banner -->
@@ -18,9 +18,9 @@
         <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-2">
                 <i class="fa-solid fa-sparkles text-amber-500"></i>
-                <h3 class="font-bold text-slate-900 text-sm">Instant Database Matches ({{ matched_count }} Plots Found)</h3>
+                <h3 class="font-bold text-slate-900 text-sm">Matching Properties ({{ matched_count }} Found)</h3>
             </div>
-            <span class="text-xs font-bold text-brand-700 bg-brand-100 px-2 py-0.5 rounded">90%+ Criteria Match</span>
+            <span class="text-xs font-bold text-brand-700 bg-brand-100 px-2 py-0.5 rounded">Criteria Match</span>
         </div>
 
         {% if matched_props %}

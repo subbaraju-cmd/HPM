@@ -136,6 +136,8 @@ def properties():
     elif selected_budget in ['5cr_10cr', '5cr_to_10cr', '50000000_100000000']:
         min_price = 50000000.0
         max_price = 100000000.0
+    elif selected_budget in ['above_10cr', 'above_100000000', '10cr_above', 'more_10cr']:
+        min_price = 100000000.0
     elif selected_budget in ['above_50l', 'above_5000000']:
         min_price = 5000000.0
     elif selected_budget in ['above_80l', 'above_8000000', '80l_above', '8000000_above']:

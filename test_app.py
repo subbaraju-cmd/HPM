@@ -27,7 +27,9 @@ class HPMTestCase(unittest.TestCase):
         response = self.app.get('/')
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'Hyderabad Property Match', response.data)
-        self.assertIn(b'New Listings Coming Soon', response.data)
+        self.assertIn(b'Be Among Our First Property Listings', response.data)
+        self.assertIn(b'Your Property Journey', response.data)
+        self.assertIn(b'Starts Here', response.data)
 
     def test_properties_clean_state(self):
         response = self.app.get('/properties')
@@ -75,7 +77,7 @@ class HPMTestCase(unittest.TestCase):
     def test_buyer_requirement_form(self):
         response = self.app.get('/buyer-requirement')
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b'Find Your Ideal Apartment, Villa or Plot', response.data)
+        self.assertIn(b'Find a Property That Matches Your Requirements', response.data)
 
         post_data = {
             'buyer_name': 'Siddharth Rao',
