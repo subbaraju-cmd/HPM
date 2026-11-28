@@ -72,7 +72,8 @@
                     </label>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Search Filters: Locality, BHK, Facing -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <!-- Locality -->
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -121,23 +122,85 @@
                             <option value="North-East">North-East / Corner</option>
                         </select>
                     </div>
+                </div>
 
-                    <!-- Budget Range -->
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                            <i class="fa-solid fa-indian-rupee-sign text-brand-600 mr-1"></i> Budget
+                <!-- Budget Selection Section (6 Clean Modern Cards) -->
+                <div class="pt-2 border-t border-slate-100">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                            <i class="fa-solid fa-indian-rupee-sign text-brand-600"></i> Budget Selection
                         </label>
-                        <select name="max_price" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                            <option value="">Any Budget</option>
-                            <option value="below_50l">Below ₹50 Lakhs</option>
-                            <option value="above_50l">Above ₹50 Lakhs</option>
-                            <option value="above_80l">₹80 Lakhs and Above</option>
-                            <option value="8000000">Up to ₹80 Lakhs</option>
-                            <option value="12000000">Up to ₹1.2 Crores</option>
-                            <option value="20000000">Up to ₹2 Crores</option>
-                            <option value="30000000">Up to ₹3 Crores</option>
-                            <option value="50000000">Up to ₹5 Crores+</option>
-                        </select>
+                        <button type="button" id="clear-budget-btn" class="text-[11px] font-semibold text-slate-400 hover:text-brand-700 transition hidden items-center gap-1" onclick="clearBudgetSelection()">
+                            <i class="fa-solid fa-rotate-left text-[10px]"></i> Clear Selection
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+                        <!-- Option 1: Less than ₹50 Lakhs -->
+                        <label class="relative block cursor-pointer select-none group">
+                            <input type="radio" name="budget" value="less_50l" class="peer sr-only budget-radio" id="budget-1" onchange="onBudgetChange(this)">
+                            <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
+                                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600 scale-0 peer-checked:scale-100 transition-transform duration-200"></span>
+                                <span class="text-xs sm:text-[13px] font-bold text-slate-700 peer-checked:text-brand-900 group-hover:text-brand-700 transition-colors leading-snug">
+                                    Less than ₹50 Lakhs
+                                </span>
+                            </div>
+                        </label>
+
+                        <!-- Option 2: ₹50 Lakhs – ₹80 Lakhs -->
+                        <label class="relative block cursor-pointer select-none group">
+                            <input type="radio" name="budget" value="50l_80l" class="peer sr-only budget-radio" id="budget-2" onchange="onBudgetChange(this)">
+                            <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
+                                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600 scale-0 peer-checked:scale-100 transition-transform duration-200"></span>
+                                <span class="text-xs sm:text-[13px] font-bold text-slate-700 peer-checked:text-brand-900 group-hover:text-brand-700 transition-colors leading-snug">
+                                    ₹50 Lakhs – ₹80 Lakhs
+                                </span>
+                            </div>
+                        </label>
+
+                        <!-- Option 3: ₹80 Lakhs – ₹1 Crore -->
+                        <label class="relative block cursor-pointer select-none group">
+                            <input type="radio" name="budget" value="80l_1cr" class="peer sr-only budget-radio" id="budget-3" onchange="onBudgetChange(this)">
+                            <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
+                                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600 scale-0 peer-checked:scale-100 transition-transform duration-200"></span>
+                                <span class="text-xs sm:text-[13px] font-bold text-slate-700 peer-checked:text-brand-900 group-hover:text-brand-700 transition-colors leading-snug">
+                                    ₹80 Lakhs – ₹1 Crore
+                                </span>
+                            </div>
+                        </label>
+
+                        <!-- Option 4: ₹1 Crore – ₹3 Crores -->
+                        <label class="relative block cursor-pointer select-none group">
+                            <input type="radio" name="budget" value="1cr_3cr" class="peer sr-only budget-radio" id="budget-4" onchange="onBudgetChange(this)">
+                            <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
+                                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600 scale-0 peer-checked:scale-100 transition-transform duration-200"></span>
+                                <span class="text-xs sm:text-[13px] font-bold text-slate-700 peer-checked:text-brand-900 group-hover:text-brand-700 transition-colors leading-snug">
+                                    ₹1 Crore – ₹3 Crores
+                                </span>
+                            </div>
+                        </label>
+
+                        <!-- Option 5: ₹3 Crores – ₹5 Crores -->
+                        <label class="relative block cursor-pointer select-none group">
+                            <input type="radio" name="budget" value="3cr_5cr" class="peer sr-only budget-radio" id="budget-5" onchange="onBudgetChange(this)">
+                            <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
+                                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600 scale-0 peer-checked:scale-100 transition-transform duration-200"></span>
+                                <span class="text-xs sm:text-[13px] font-bold text-slate-700 peer-checked:text-brand-900 group-hover:text-brand-700 transition-colors leading-snug">
+                                    ₹3 Crores – ₹5 Crores
+                                </span>
+                            </div>
+                        </label>
+
+                        <!-- Option 6: ₹5 Crores – ₹10 Crores -->
+                        <label class="relative block cursor-pointer select-none group">
+                            <input type="radio" name="budget" value="5cr_10cr" class="peer sr-only budget-radio" id="budget-6" onchange="onBudgetChange(this)">
+                            <div class="h-full min-h-[64px] flex flex-col items-center justify-center px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-center transition-all duration-200 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 peer-checked:border-brand-600 peer-checked:bg-gradient-to-b peer-checked:from-brand-50/90 peer-checked:to-emerald-50/50 peer-checked:ring-2 peer-checked:ring-brand-500/25 peer-checked:shadow-md">
+                                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600 scale-0 peer-checked:scale-100 transition-transform duration-200"></span>
+                                <span class="text-xs sm:text-[13px] font-bold text-slate-700 peer-checked:text-brand-900 group-hover:text-brand-700 transition-colors leading-snug">
+                                    ₹5 Crores – ₹10 Crores
+                                </span>
+                            </div>
+                        </label>
                     </div>
                 </div>
 
@@ -604,4 +667,51 @@
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let lastSelectedBudgetRadio = null;
+
+function onBudgetChange(radio) {
+    const clearBtn = document.getElementById('clear-budget-btn');
+    if (clearBtn) {
+        clearBtn.classList.remove('hidden');
+        clearBtn.classList.add('inline-flex');
+    }
+    lastSelectedBudgetRadio = radio;
+}
+
+function clearBudgetSelection() {
+    const radios = document.querySelectorAll('.budget-radio');
+    radios.forEach(r => {
+        r.checked = false;
+    });
+    const clearBtn = document.getElementById('clear-budget-btn');
+    if (clearBtn) {
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('inline-flex');
+    }
+    lastSelectedBudgetRadio = null;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const radios = document.querySelectorAll('.budget-radio');
+    radios.forEach(radio => {
+        // Support click-to-deselect
+        radio.addEventListener('click', function(e) {
+            if (this === lastSelectedBudgetRadio) {
+                clearBudgetSelection();
+            } else {
+                lastSelectedBudgetRadio = this;
+                const clearBtn = document.getElementById('clear-budget-btn');
+                if (clearBtn) {
+                    clearBtn.classList.remove('hidden');
+                    clearBtn.classList.add('inline-flex');
+                }
+            }
+        });
+    });
+});
+</script>
 {% endblock %}

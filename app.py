@@ -119,8 +119,23 @@ def properties():
     max_price = None
 
     selected_budget = raw_budget or raw_max_price
-    if selected_budget in ['below_50l', 'below_5000000', 'under_50l']:
+    if selected_budget in ['less_50l', 'below_50l', 'below_5000000', 'under_50l']:
         max_price = 5000000.0
+    elif selected_budget in ['50l_80l', '50l_to_80l', '5000000_8000000']:
+        min_price = 5000000.0
+        max_price = 8000000.0
+    elif selected_budget in ['80l_1cr', '80l_to_1cr', '8000000_10000000']:
+        min_price = 8000000.0
+        max_price = 10000000.0
+    elif selected_budget in ['1cr_3cr', '1cr_to_3cr', '10000000_30000000']:
+        min_price = 10000000.0
+        max_price = 30000000.0
+    elif selected_budget in ['3cr_5cr', '3cr_to_5cr', '30000000_50000000']:
+        min_price = 30000000.0
+        max_price = 50000000.0
+    elif selected_budget in ['5cr_10cr', '5cr_to_10cr', '50000000_100000000']:
+        min_price = 50000000.0
+        max_price = 100000000.0
     elif selected_budget in ['above_50l', 'above_5000000']:
         min_price = 5000000.0
     elif selected_budget in ['above_80l', 'above_8000000', '80l_above', '8000000_above']:
