@@ -9,3 +9,6 @@ services:
         value: 3.11.9
       - key: SECRET_KEY
         generateValue: true
+      - key: ADMIN_USERNAME
+        value: Subbu
+
