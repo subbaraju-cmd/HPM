@@ -28,8 +28,8 @@ class HPMTestCase(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'Hyderabad Property Match', response.data)
         self.assertIn(b'Be Among Our First Property Listings', response.data)
-        self.assertIn(b'Your Property Journey', response.data)
-        self.assertIn(b'Starts Here', response.data)
+        self.assertIn(b'Find Your Perfect Property', response.data)
+        self.assertIn(b'in Hyderabad.', response.data)
 
     def test_properties_clean_state(self):
         response = self.app.get('/properties')
@@ -38,6 +38,12 @@ class HPMTestCase(unittest.TestCase):
         self.assertIn(b'Showing <span class="text-brand-700">0</span> Available Properties', response.data)
 
     def test_seller_land_upload_and_public_visibility(self):
+        # 0. Check seller form page headline
+        sell_page = self.app.get('/sell')
+        self.assertEqual(sell_page.status_code, 200)
+        self.assertIn(b'List Your Property with', sell_page.data)
+        self.assertIn(b'Hyderabad Property Match.', sell_page.data)
+
         # 1. Post new land/plot
         post_data = {
             'title': '300 Sq Yards Open Plot in Patancheru',
@@ -77,7 +83,8 @@ class HPMTestCase(unittest.TestCase):
     def test_buyer_requirement_form(self):
         response = self.app.get('/buyer-requirement')
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b'Find a Property That Matches Your Requirements', response.data)
+        self.assertIn(b'Find a Property That Matches', response.data)
+        self.assertIn(b'Your Needs.', response.data)
 
         post_data = {
             'buyer_name': 'Siddharth Rao',
