@@ -22,6 +22,7 @@ def init_db(force_reset=False):
     cursor = conn.cursor()
 
     if force_reset:
+        cursor.execute('DROP TABLE IF EXISTS chat_logs')
         cursor.execute('DROP TABLE IF EXISTS users')
         cursor.execute('DROP TABLE IF EXISTS properties')
         cursor.execute('DROP TABLE IF EXISTS buyer_requirements')
@@ -141,6 +142,23 @@ def init_db(force_reset=False):
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (property_id) REFERENCES properties(id),
         FOREIGN KEY (buyer_id) REFERENCES buyer_requirements(id)
+    )
+    ''')
+
+    # 7. Chatbot Logs Table
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS chat_logs (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        session_id TEXT NOT NULL,
+        sender TEXT NOT NULL,
+        message TEXT NOT NULL,
+        intent TEXT DEFAULT 'general',
+        is_admin_chat INTEGER DEFAULT 0,
+        linked_buyer_id INTEGER,
+        linked_property_id INTEGER,
+        linked_visit_id INTEGER,
+        metadata TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )
     ''')
 

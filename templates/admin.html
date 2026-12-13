@@ -78,6 +78,11 @@
                     <span class="bg-brand-100 text-brand-800 text-[10px] font-bold px-1.5 py-0.5 rounded">{{ deals_in_progress_count }}</span>
                 </button>
 
+                <button onclick="switchTab('chatbot-tab')" id="nav-chatbot-tab" class="sidebar-link w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between">
+                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-robot w-4 text-emerald-600"></i> Chatbot & Leads</span>
+                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-1.5 py-0.5 rounded">{{ chat_total_sessions | default(0) }}</span>
+                </button>
+
                 <div class="pt-4 border-t border-slate-100">
                     <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1">Commission Model</div>
                     <div class="px-3 py-2 bg-slate-50 rounded-xl text-[11px] text-slate-600 space-y-1">
@@ -707,6 +712,181 @@
                                                 <option value="closed" {% if d.status == 'closed' %}selected{% endif %}>Closed / Received</option>
                                             </select>
                                         </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 7: CHATBOT ACTIVITY & LEADS -->
+            <div id="chatbot-tab" class="tab-content space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-robot text-emerald-600"></i> Chatbot Activity & Leads
+                        </h2>
+                        <p class="text-xs text-slate-500">Review assistant transcripts, buyer requirements, seller listings, and visits booked via chat</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <form action="{{ url_for('admin_generate_matches') }}" method="POST">
+                            <button type="submit" class="bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow flex items-center gap-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Match Chat Leads
+                            </button>
+                        </form>
+                        <button onclick="openModal('scheduleVisitModal')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-calendar-plus"></i> Book Visit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chatbot KPIs -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Chat Sessions</div>
+                        <div class="text-2xl font-extrabold text-slate-900">{{ chat_total_sessions | default(0) }}</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Total Messages Logged</div>
+                        <div class="text-2xl font-extrabold text-brand-700">{{ chat_total_messages | default(0) }}</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Leads / Visits / Units Captured</div>
+                        <div class="text-2xl font-extrabold text-emerald-600">{{ chat_leads_count | default(0) }}</div>
+                    </div>
+                </div>
+
+                <!-- Recent Chat Sessions Summary Table -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-slate-900">Recent Chat Sessions & Captured Records</h3>
+                        <span class="text-[11px] text-slate-400">Latest 20 sessions</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100">
+                                <tr>
+                                    <th class="py-3 px-4">Session</th>
+                                    <th class="py-3 px-4">First User Query</th>
+                                    <th class="py-3 px-4">Intents</th>
+                                    <th class="py-3 px-4">Captured Records</th>
+                                    <th class="py-3 px-4">Messages</th>
+                                    <th class="py-3 px-4 text-right">Follow-Up Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                {% if not chat_sessions %}
+                                <tr>
+                                    <td colspan="6" class="py-10 text-center text-slate-400">
+                                        <i class="fa-solid fa-comments text-3xl mb-2 text-slate-300 block"></i>
+                                        <p class="font-bold text-slate-600 text-xs">No chatbot conversations recorded yet.</p>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                {% for cs in chat_sessions %}
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3 px-4 font-mono text-[11px] text-slate-500">
+                                        <div>{{ cs.session_id[:16] }}...</div>
+                                        <div class="text-[10px] text-slate-400">{{ cs.last_active }}</div>
+                                    </td>
+                                    <td class="py-3 px-4 font-medium text-slate-800 max-w-xs truncate">
+                                        {{ cs.first_user_msg or '-' }}
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">
+                                            {{ cs.intents }}
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-4 space-x-1">
+                                        {% if cs.linked_buyer_id %}
+                                        <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold">Buyer #{{ cs.linked_buyer_id }}</span>
+                                        {% endif %}
+                                        {% if cs.linked_property_id %}
+                                        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Unit #{{ cs.linked_property_id }}</span>
+                                        {% endif %}
+                                        {% if cs.linked_visit_id %}
+                                        <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-bold">Visit #{{ cs.linked_visit_id }}</span>
+                                        {% endif %}
+                                        {% if not cs.linked_buyer_id and not cs.linked_property_id and not cs.linked_visit_id %}
+                                        <span class="text-slate-400 text-[11px]">Inquiry</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="py-3 px-4 font-bold text-slate-700">{{ cs.msg_count }}</td>
+                                    <td class="py-3 px-4 text-right space-x-1">
+                                        {% if cs.linked_property_id and cs.linked_buyer_id %}
+                                        <button type="button" onclick="scheduleVisitFromMatch({{ cs.linked_property_id }}, {{ cs.linked_buyer_id }})" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded text-[10px] transition">
+                                            Book Visit
+                                        </button>
+                                        {% elif cs.linked_buyer_id %}
+                                        <button type="button" onclick="scheduleForBuyer({{ cs.linked_buyer_id }}, 'Chat Lead')" class="px-2.5 py-1 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded text-[10px] transition">
+                                            Follow Up
+                                        </button>
+                                        {% endif %}
+                                        {% if cs.linked_property_id %}
+                                        <a href="{{ url_for('property_detail', prop_id=cs.linked_property_id) }}" target="_blank" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded text-[10px] transition">
+                                            View Unit
+                                        </a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recent Chat Transcripts Log -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-slate-900">Recent Chat Transcripts</h3>
+                        <span class="text-[11px] text-slate-400">Latest 80 messages</span>
+                    </div>
+                    <div class="overflow-x-auto max-h-96 overflow-y-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-500 uppercase font-bold text-[10px] tracking-wider border-b border-slate-100 sticky top-0">
+                                <tr>
+                                    <th class="py-3 px-4">Time & Session</th>
+                                    <th class="py-3 px-4">Sender</th>
+                                    <th class="py-3 px-4">Intent</th>
+                                    <th class="py-3 px-4">Message</th>
+                                    <th class="py-3 px-4">Linked Record</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                {% if not recent_chat_logs %}
+                                <tr>
+                                    <td colspan="5" class="py-8 text-center text-slate-400">No messages logged yet.</td>
+                                </tr>
+                                {% else %}
+                                {% for log in recent_chat_logs %}
+                                <tr class="hover:bg-slate-50/70">
+                                    <td class="py-2.5 px-4 text-[11px] text-slate-500 whitespace-nowrap">
+                                        <div>{{ log.created_at }}</div>
+                                        <div class="font-mono text-[10px] text-slate-400">{{ log.session_id[:14] }}</div>
+                                    </td>
+                                    <td class="py-2.5 px-4">
+                                        {% if log.sender == 'user' %}
+                                        <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-800 text-[10px] font-bold uppercase">User</span>
+                                        {% else %}
+                                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold uppercase">Bot</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="py-2.5 px-4 font-mono text-[10px] text-slate-600">{{ log.intent }}</td>
+                                    <td class="py-2.5 px-4 text-xs text-slate-800 max-w-md">{{ log.message }}</td>
+                                    <td class="py-2.5 px-4 text-[11px]">
+                                        {% if log.buyer_name %}
+                                        <span class="block text-blue-700 font-bold">Buyer: {{ log.buyer_name }} ({{ log.buyer_phone }})</span>
+                                        {% endif %}
+                                        {% if log.prop_title %}
+                                        <span class="block text-emerald-700 font-bold">Property: {{ log.prop_title }}</span>
+                                        {% endif %}
+                                        {% if log.visit_date %}
+                                        <span class="block text-purple-700 font-bold">Visit: {{ log.visit_date }} {{ log.visit_time }}</span>
+                                        {% endif %}
                                     </td>
                                 </tr>
                                 {% endfor %}

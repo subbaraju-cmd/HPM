@@ -6,6 +6,7 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 from database import get_db_connection, init_db
+from chatbot import process_chat_message, get_welcome_payload
 
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'hpm-hyderabad-property-match-secret-2026')
@@ -510,6 +511,53 @@ def admin_dashboard():
     """)
     all_matches = cursor.fetchall()
 
+    # Chatbot Activity & Leads
+    cursor.execute("SELECT COUNT(*) FROM chat_logs")
+    chat_total_messages = cursor.fetchone()[0]
+
+    cursor.execute("SELECT COUNT(DISTINCT session_id) FROM chat_logs")
+    chat_total_sessions = cursor.fetchone()[0]
+
+    cursor.execute("""
+        SELECT
+            COUNT(DISTINCT CASE WHEN linked_buyer_id IS NOT NULL THEN linked_buyer_id END) +
+            COUNT(DISTINCT CASE WHEN linked_property_id IS NOT NULL THEN linked_property_id END) +
+            COUNT(DISTINCT CASE WHEN linked_visit_id IS NOT NULL THEN linked_visit_id END)
+        FROM chat_logs
+    """)
+    chat_leads_count = cursor.fetchone()[0] or 0
+
+    cursor.execute("""
+        SELECT cl.session_id,
+               COUNT(*) as msg_count,
+               MAX(cl.created_at) as last_active,
+               MAX(cl.is_admin_chat) as is_admin_chat,
+               MAX(cl.linked_buyer_id) as linked_buyer_id,
+               MAX(cl.linked_property_id) as linked_property_id,
+               MAX(cl.linked_visit_id) as linked_visit_id,
+               GROUP_CONCAT(DISTINCT cl.intent) as intents,
+               (SELECT message FROM chat_logs c2 WHERE c2.session_id = cl.session_id AND c2.sender = 'user' ORDER BY c2.id ASC LIMIT 1) as first_user_msg
+        FROM chat_logs cl
+        GROUP BY cl.session_id
+        ORDER BY MAX(cl.id) DESC
+        LIMIT 20
+    """)
+    chat_sessions = cursor.fetchall()
+
+    cursor.execute("""
+        SELECT cl.*,
+               b.buyer_name, b.buyer_phone, b.property_category as buyer_cat, b.preferred_locations as buyer_locs,
+               p.title as prop_title, p.location as prop_location, p.price as prop_price,
+               v.visit_date, v.visit_time
+        FROM chat_logs cl
+        LEFT JOIN buyer_requirements b ON cl.linked_buyer_id = b.id
+        LEFT JOIN properties p ON cl.linked_property_id = p.id
+        LEFT JOIN visits v ON cl.linked_visit_id = v.id
+        ORDER BY cl.id DESC
+        LIMIT 80
+    """)
+    recent_chat_logs = cursor.fetchall()
+
     conn.close()
 
     return render_template('admin.html',
@@ -527,7 +575,12 @@ def admin_dashboard():
                            recent_buyers=recent_buyers,
                            visits=all_visits,
                            deals=all_deals,
-                           matches=all_matches)
+                           matches=all_matches,
+                           chat_total_messages=chat_total_messages,
+                           chat_total_sessions=chat_total_sessions,
+                           chat_leads_count=chat_leads_count,
+                           chat_sessions=chat_sessions,
+                           recent_chat_logs=recent_chat_logs)
 
 # ----------------- ADMIN API & ACTIONS ----------------- #
 
@@ -770,6 +823,38 @@ def api_commission_calculate():
         'formatted_buyer_commission': currency_inr(amount),
         'formatted_total_commission': currency_inr(amount * 2.0)
     })
+
+
+@app.route('/api/chatbot', methods=['POST'])
+def api_chatbot():
+    payload = request.get_json(silent=True) or {}
+    user_message = str(payload.get('message', '') or '')
+    action = payload.get('action')
+    page_context = payload.get('page_context')
+    result = process_chat_message(session, user_message, action=action, page_context=page_context)
+    return jsonify(result)
+
+
+@app.route('/api/chatbot/history', methods=['GET'])
+def api_chatbot_history():
+    is_admin = bool(session.get('admin_logged_in'))
+    welcome = get_welcome_payload(is_admin=is_admin)
+    return jsonify({
+        'history': session.get('chat_history', []),
+        'welcome': welcome,
+        'is_admin': is_admin,
+        'session_id': session.get('chat_session_id')
+    })
+
+
+@app.route('/api/chatbot/reset', methods=['POST'])
+def api_chatbot_reset():
+    session.pop('chat_state', None)
+    session.pop('chat_history', None)
+    session.pop('chat_session_id', None)
+    session.modified = True
+    is_admin = bool(session.get('admin_logged_in'))
+    return jsonify(get_welcome_payload(is_admin=is_admin))
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))

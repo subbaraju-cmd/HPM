@@ -143,5 +143,209 @@ class HPMTestCase(unittest.TestCase):
         self.assertEqual(data['rate_percent'], 1.0)
         self.assertEqual(data['commission_amount'], 350000.0)
 
+    def _chat(self, message, action=None):
+        res = self.app.post('/api/chatbot', json={'message': message, 'action': action})
+        self.assertEqual(res.status_code, 200)
+        return res.get_json()
+
+    def test_chatbot_ui_and_history_endpoints(self):
+        for route in ['/', '/properties', '/buyer-requirement', '/sell', '/how-it-works', '/contact']:
+            page = self.app.get(route)
+            self.assertEqual(page.status_code, 200)
+            self.assertIn(b'id="hpm-chat-launcher"', page.data)
+            self.assertIn(b'id="hpm-chat-drawer"', page.data)
+            self.assertIn(b'chatbot.js', page.data)
+
+        hist = self.app.get('/api/chatbot/history')
+        self.assertEqual(hist.status_code, 200)
+        hdata = hist.get_json()
+        chips = [c['label'] for c in hdata['welcome']['quick_replies']]
+        for expected in ['Find a Property', 'Post Buyer Requirement', 'List My Property', 'Book a Site Visit', 'Commission Calculator', 'Talk to Support / FAQ']:
+            self.assertIn(expected, chips)
+
+        rst = self.app.post('/api/chatbot/reset')
+        self.assertEqual(rst.status_code, 200)
+        self.assertEqual(rst.get_json()['intent'], 'welcome')
+
+    def test_chatbot_property_search_and_no_match(self):
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute("""
+            INSERT INTO properties (title, property_category, bhk, builtup_area, seller_name, seller_phone, location, facing, price, status)
+            VALUES ('Skyline 3 BHK in Kokapet', 'Apartment', '3 BHK', 1950, 'Owner A', '9849992427', 'Kokapet', 'East', 15000000, 'active')
+        """)
+        c.execute("""
+            INSERT INTO properties (title, property_category, bhk, plot_size, seller_name, seller_phone, location, facing, price, status)
+            VALUES ('HMDA Plot in Patancheru', 'Plot', 'Plot', 250, 'Owner B', '9849992428', 'Patancheru', 'North', 7000000, 'active')
+        """)
+        conn.commit()
+        conn.close()
+
+        # Match natural language query
+        res1 = self._chat('3 BHK apartment in Kokapet under 2 Cr')
+        self.assertEqual(res1['intent'], 'search_property')
+        self.assertEqual(len(res1['properties']), 1)
+        self.assertEqual(res1['properties'][0]['title'], 'Skyline 3 BHK in Kokapet')
+        self.assertEqual(res1['properties'][0]['url'], '/property/1')
+
+        # No-match query
+        res2 = self._chat('5 BHK villa in Jubilee Hills under 40L')
+        self.assertEqual(res2['intent'], 'search_no_match')
+        self.assertEqual(len(res2['properties']), 0)
+
+    def test_chatbot_buyer_requirement_capture_and_auto_match(self):
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute("""
+            INSERT INTO properties (title, property_category, bhk, builtup_area, seller_name, seller_phone, location, facing, price, status)
+            VALUES ('Matched 3 BHK in Gachibowli', 'Apartment', '3 BHK', 1800, 'Owner M', '9849991111', 'Gachibowli', 'East', 14000000, 'active')
+        """)
+        conn.commit()
+        conn.close()
+
+        self._chat('Post Buyer Requirement')
+        self._chat('Apartment')
+        self._chat('3 BHK')
+        self._chat('Gachibowli, Kokapet')
+        self._chat('1 Cr to 2 Cr')
+        self._chat('1500 to 2200')
+        self._chat('Residential')
+        self._chat('1-3 Months')
+        self._chat('Kiran Kumar')
+        # Invalid phone first
+        bad_phone = self._chat('12345')
+        self.assertIn('valid 10-digit', bad_phone['reply'])
+        # Valid phone
+        self._chat('9849992427')
+        self._chat('kiran@example.com')
+        final_res = self._chat('East facing preferred')
+
+        self.assertEqual(final_res['intent'], 'buyer_requirement_saved')
+        self.assertEqual(len(final_res['properties']), 1)
+        self.assertEqual(final_res['properties'][0]['title'], 'Matched 3 BHK in Gachibowli')
+
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute("SELECT * FROM buyer_requirements WHERE buyer_name = 'Kiran Kumar'")
+        buyer = c.fetchone()
+        self.assertIsNotNone(buyer)
+        self.assertEqual(buyer['min_budget'], 10000000.0)
+        self.assertEqual(buyer['max_budget'], 20000000.0)
+        c.execute("SELECT * FROM matches WHERE buyer_id = ?", (buyer['id'],))
+        self.assertIsNotNone(c.fetchone())
+        conn.close()
+
+    def test_chatbot_seller_listing_intake(self):
+        self._chat('List My Property')
+        self._chat('Plot')
+        self._chat('300')
+        self._chat('Patancheru')
+        self._chat('Near ORR Exit 3')
+        self._chat('East')
+        self._chat('85L')
+        self._chat('HMDA Approved')
+        self._chat('300 Sq Yards Chat Plot in Patancheru')
+        self._chat('Clear title ready to build')
+        self._chat('Venkat Reddy')
+        self._chat('9849992427')
+        final_res = self._chat('skip')
+
+        self.assertEqual(final_res['intent'], 'seller_listing_saved')
+        self.assertEqual(len(final_res['properties']), 1)
+
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute("SELECT * FROM properties WHERE seller_name = 'Venkat Reddy'")
+        prop = c.fetchone()
+        conn.close()
+        self.assertIsNotNone(prop)
+        self.assertEqual(prop['price'], 8500000.0)
+        self.assertEqual(prop['plot_size'], 300)
+        self.assertEqual(prop['status'], 'active')
+
+    def test_chatbot_site_visit_booking(self):
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute("""
+            INSERT INTO properties (title, property_category, bhk, builtup_area, seller_name, seller_phone, location, facing, price, status)
+            VALUES ('Visit Ready Villa', 'Villa', '4 BHK', 3200, 'Owner V', '9849992222', 'Tellapur', 'East', 28000000, 'active')
+        """)
+        conn.commit()
+        conn.close()
+
+        self._chat('Book visit for property #1')
+        self._chat('Ananya Sharma')
+        self._chat('9885544332')
+        self._chat('2026-12-20')
+        self._chat('11:30 AM')
+        final_res = self._chat('skip')
+
+        self.assertEqual(final_res['intent'], 'visit_booked')
+        self.assertIn('Confirmed', final_res['reply'])
+
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute("""
+            SELECT v.*, b.buyer_name FROM visits v
+            JOIN buyer_requirements b ON v.buyer_id = b.id
+            WHERE v.property_id = 1
+        """)
+        visit = c.fetchone()
+        conn.close()
+        self.assertIsNotNone(visit)
+        self.assertEqual(visit['buyer_name'], 'Ananya Sharma')
+        self.assertEqual(visit['visit_date'], '2026-12-20')
+        self.assertEqual(visit['status'], 'confirmed')
+
+    def test_chatbot_commission_and_faq(self):
+        r1 = self._chat('commission on 80L')
+        self.assertEqual(r1['intent'], 'commission_calc')
+        self.assertIn('2% per side', r1['reply'])
+        self.assertIn('1.6 Lakhs', r1['reply'])
+
+        r2 = self._chat('1.5 Cr')
+        self.assertIn('1% per side', r2['reply'])
+        self.assertIn('1.5 Lakhs', r2['reply'])
+
+        r3 = self._chat('how hpm works')
+        self.assertEqual(r3['intent'], 'faq_how_it_works')
+        self.assertIn('5-Step Process', r3['reply'])
+
+    def test_chatbot_admin_commands_and_dashboard_logs(self):
+        # Unauthenticated request must NOT return visits
+        unauth = self._chat('show pending visits')
+        self.assertEqual(unauth['intent'], 'unauthorized_admin')
+
+        # Log in as admin
+        self.app.post('/login', data={'username': 'test_admin', 'password': 'TestPass123!'}, follow_redirects=True)
+
+        # Create a property, buyer, visit, and deal to query
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute("INSERT INTO properties (title, property_category, seller_name, seller_phone, location, price, status) VALUES ('Admin Check Unit', 'Plot', 'S1', '9000011111', 'Mokila', 9500000, 'active')")
+        c.execute("INSERT INTO buyer_requirements (buyer_name, buyer_phone, preferred_locations, min_budget, max_budget, min_size, max_size) VALUES ('Lead One', '9000022222', 'Mokila', 8000000, 12000000, 200, 400)")
+        c.execute("INSERT INTO visits (property_id, buyer_id, visit_date, visit_time, status) VALUES (1, 1, '2026-12-21', '10:00 AM', 'pending')")
+        c.execute("INSERT INTO deals (property_id, buyer_id, deal_amount, commission_rate, commission_amount, status) VALUES (1, 1, 9500000, 2.0, 190000, 'negotiation')")
+        conn.commit()
+        conn.close()
+
+        v_res = self._chat('show pending visits')
+        self.assertEqual(v_res['intent'], 'admin_visits')
+        self.assertIn('Admin Check Unit', v_res['reply'])
+
+        l_res = self._chat("today's buyer leads")
+        self.assertEqual(l_res['intent'], 'admin_leads')
+        self.assertIn('Lead One', l_res['reply'])
+
+        d_res = self._chat('deal summary')
+        self.assertEqual(d_res['intent'], 'admin_deals')
+        self.assertIn('Deal Pipeline Summary', d_res['reply'])
+
+        # Check /admin renders Chatbot Activity & Leads section with logged session
+        admin_page = self.app.get('/admin')
+        self.assertEqual(admin_page.status_code, 200)
+        self.assertIn(b'Chatbot Activity & Leads', admin_page.data)
+        self.assertIn(b'show pending visits', admin_page.data)
+
 if __name__ == '__main__':
     unittest.main()
