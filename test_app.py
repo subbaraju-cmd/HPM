@@ -347,5 +347,33 @@ class HPMTestCase(unittest.TestCase):
         self.assertIn(b'Chatbot Activity & Leads', admin_page.data)
         self.assertIn(b'show pending visits', admin_page.data)
 
+    def test_terms_and_conditions_modal_and_form_links(self):
+        # Seed one active property so we can also check /property/1
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute("INSERT INTO properties (title, property_category, seller_name, seller_phone, location, price, status) VALUES ('Terms Check Plot', 'Plot', 'Owner', '9849992427', 'Kokapet', 10000000, 'active')")
+        conn.commit()
+        conn.close()
+
+        for route in ['/', '/properties', '/sell', '/buyer-requirement', '/property/1']:
+            res = self.app.get(route)
+            self.assertEqual(res.status_code, 200)
+            html = res.data.decode('utf-8')
+            self.assertIn('id="hpm-terms-launcher"', html)
+            self.assertIn('id="hpm-terms-modal"', html)
+            self.assertIn('openHpmTermsModal(event)', html)
+            self.assertIn('I Understand', html)
+            for term_heading in [
+                'Free Listing:', 'Commission Rate:', 'Genuine Details:',
+                'Legal Verification:', 'No Direct Bypass:', 'Govt. Charges:',
+                'Privacy:', 'Jurisdiction:'
+            ]:
+                self.assertIn(term_heading, html)
+
+        for form_route in ['/sell', '/buyer-requirement', '/property/1']:
+            form_html = self.app.get(form_route).data.decode('utf-8')
+            self.assertIn('By submitting, you agree to our', form_html)
+            self.assertIn('openHpmTermsModal(event)', form_html)
+
 if __name__ == '__main__':
     unittest.main()

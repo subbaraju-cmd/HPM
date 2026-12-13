@@ -306,10 +306,18 @@
                     <span><strong>100% Privacy Commitment:</strong> Your contact information is kept strictly confidential and is never shared with telemarketers or third-party lead brokers.</span>
                 </div>
 
-                <button type="submit" class="w-full sm:w-auto px-8 py-4 bg-brand-700 hover:bg-brand-800 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-brand-700/25 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                    <span>Submit Requirement</span>
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                </button>
+                <div class="w-full sm:w-auto flex flex-col items-center sm:items-end gap-2">
+                    <button type="submit" class="w-full sm:w-auto px-8 py-4 bg-brand-700 hover:bg-brand-800 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-brand-700/25 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <span>Submit Requirement</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                    <p class="text-[11px] text-slate-500 text-center sm:text-right">
+                        By submitting, you agree to our
+                        <button type="button" onclick="openHpmTermsModal(event)" class="font-bold text-brand-700 hover:text-brand-800 underline">
+                            Terms &amp; Conditions
+                        </button>
+                    </p>
+                </div>
             </div>
         </form>
     </div>

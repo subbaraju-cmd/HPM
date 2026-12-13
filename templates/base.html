@@ -203,12 +203,100 @@
         {% block content %}{% endblock %}
     </main>
 
-    <!-- Mobile Floating Quick Call Button -->
-    <aside aria-label="Direct Call Support" class="fixed bottom-5 left-5 z-40 md:hidden">
-        <a href="tel:9849992427" class="w-13 h-13 p-3.5 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-xl hover:bg-emerald-700 active:scale-95 transition transform border-2 border-white/90" aria-label="Call HPM directly at 9849992427">
-            <i class="fa-solid fa-phone text-lg"></i>
+    <!-- Bottom-Left Corner Controls (Terms & Conditions + Mobile Call Button) -->
+    <aside aria-label="Terms and Direct Call Support" class="fixed bottom-5 left-5 z-40 flex flex-col items-start gap-2.5">
+        <button type="button" id="hpm-terms-launcher" onclick="openHpmTermsModal(event)"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/95 hover:bg-brand-900 text-slate-100 text-xs font-bold shadow-xl border border-slate-700/80 hover:border-emerald-400/50 backdrop-blur-md transition transform hover:-translate-y-0.5 active:scale-95">
+            <i class="fa-solid fa-file-contract text-emerald-400"></i>
+            <span>Terms &amp; Conditions</span>
+        </button>
+        <a href="tel:9849992427" class="md:hidden w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-xl hover:bg-emerald-700 active:scale-95 transition transform border-2 border-white/90" aria-label="Call HPM directly at 9849992427">
+            <i class="fa-solid fa-phone text-base"></i>
         </a>
     </aside>
+
+    <!-- Terms & Conditions Modal -->
+    <div id="hpm-terms-modal" role="dialog" aria-modal="true" aria-labelledby="hpm-terms-modal-title"
+         class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-brand-950 via-brand-900 to-brand-800 text-white px-6 py-4 flex items-center justify-between gap-3 border-b border-emerald-500/20">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 flex-shrink-0">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <div>
+                        <h3 id="hpm-terms-modal-title" class="text-base font-extrabold tracking-tight">HPM Terms &amp; Conditions</h3>
+                        <p class="text-[11px] text-emerald-300 font-medium">Hyderabad Property Match • Buyers &amp; Property Owners</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeHpmTermsModal()" aria-label="Close Terms and Conditions"
+                        class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <!-- Commission Quick Summary -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-900 text-white p-4 rounded-2xl border border-slate-800">
+                    <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/80">
+                        <span class="text-[11px] text-slate-400 block">Deal Value Below ₹1 Crore</span>
+                        <span class="text-lg font-extrabold text-emerald-400">2% Commission</span>
+                        <span class="text-[11px] text-slate-300 block">Per side (Buyer &amp; Seller)</span>
+                    </div>
+                    <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/80">
+                        <span class="text-[11px] text-slate-400 block">Deal Value ₹1 Crore &amp; Above</span>
+                        <span class="text-lg font-extrabold text-emerald-400">1% Commission</span>
+                        <span class="text-[11px] text-slate-300 block">Per side (Buyer &amp; Seller)</span>
+                    </div>
+                </div>
+
+                <ul class="space-y-3 text-xs sm:text-[13px]">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 flex-shrink-0"></i>
+                        <span><strong>Free Listing:</strong> Property listing for owners is 100% free (zero upfront charge); commission applies only after deal closing.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 flex-shrink-0"></i>
+                        <span><strong>Commission Rate:</strong> Below <strong>₹1 Crore: 2%</strong> per side | <strong>₹1 Crore &amp; above: 1%</strong> per side (applicable to both Buyer &amp; Seller).</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 flex-shrink-0"></i>
+                        <span><strong>Genuine Details:</strong> Property owners must provide accurate price, size, approval (HMDA/GHMC/RERA/DTCP), and real photos.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 flex-shrink-0"></i>
+                        <span><strong>Legal Verification:</strong> HPM conducts initial document checks only; buyers must do independent legal title/EC verification before paying any advance.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 flex-shrink-0"></i>
+                        <span><strong>No Direct Bypass:</strong> After an HPM introduction or escorted visit, buyers and sellers agree not to close the deal directly without HPM.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 flex-shrink-0"></i>
+                        <span><strong>Govt. Charges:</strong> Stamp duty, registration fees, and applicable taxes are borne by the respective parties as per law.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 flex-shrink-0"></i>
+                        <span><strong>Privacy:</strong> Contact details are kept confidential and used only for matching and site visit coordination.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 flex-shrink-0"></i>
+                        <span><strong>Jurisdiction:</strong> Subject to Hyderabad, Telangana laws.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+                <span class="text-[11px] text-slate-500">Questions? Call <a href="tel:9849992427" class="font-bold text-brand-700 hover:underline">9849992427</a></span>
+                <button type="button" onclick="closeHpmTermsModal()" class="px-5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-extrabold transition shadow-sm">
+                    I Understand
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Floating HPM AI & Guided Real Estate Chatbot -->
     <div id="hpm-chatbot-root" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
@@ -353,7 +441,7 @@
                     <span>•</span>
                     <a href="#" class="hover:text-slate-400 transition">Privacy Policy</a>
                     <span>•</span>
-                    <a href="#" class="hover:text-slate-400 transition">Terms of Service</a>
+                    <a href="#terms" onclick="openHpmTermsModal(event)" class="hover:text-slate-400 transition">Terms &amp; Conditions</a>
                 </div>
             </div>
         </div>

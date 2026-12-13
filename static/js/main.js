@@ -2,7 +2,41 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
+    initTermsModal();
 });
+
+// Terms & Conditions Corner Modal
+function openHpmTermsModal(event) {
+    if (event) event.preventDefault();
+    const modal = document.getElementById('hpm-terms-modal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
+}
+
+function closeHpmTermsModal() {
+    const modal = document.getElementById('hpm-terms-modal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+}
+
+function initTermsModal() {
+    const modal = document.getElementById('hpm-terms-modal');
+    if (!modal) return;
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeHpmTermsModal();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeHpmTermsModal();
+        }
+    });
+}
 
 // Mobile Navigation Toggle
 function initMobileMenu() {
