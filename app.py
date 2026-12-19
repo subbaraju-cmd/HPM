@@ -737,6 +737,217 @@ def admin_update_deal_status():
         flash(f"Deal #{deal_id} status updated to '{new_status.title()}'.", 'success')
     return redirect(url_for('admin_dashboard') + "#deals-tab")
 
+
+def _safe_int(val, default=0):
+    try:
+        return int(float(val))
+    except (ValueError, TypeError):
+        return default
+
+
+def _safe_float(val, default=0.0):
+    try:
+        return float(val)
+    except (ValueError, TypeError):
+        return default
+
+
+@app.route('/admin/property/edit/<int:prop_id>', methods=['POST'])
+@admin_required
+def admin_edit_property(prop_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM properties WHERE id = ?", (prop_id,))
+    existing = cursor.fetchone()
+    if not existing:
+        conn.close()
+        flash(f"Property #{prop_id} not found.", 'danger')
+        return redirect(url_for('admin_dashboard') + "#properties-tab")
+
+    title = request.form.get('title', '').strip()
+    category = request.form.get('property_category', existing['property_category']).strip()
+    bhk = request.form.get('bhk', existing['bhk']).strip()
+    builtup_area = _safe_int(request.form.get('builtup_area'), existing['builtup_area'])
+    plot_size = _safe_int(request.form.get('plot_size'), existing['plot_size'])
+    bathrooms = _safe_int(request.form.get('bathrooms'), existing['bathrooms'])
+    furnishing = request.form.get('furnishing', existing['furnishing']).strip()
+    possession_status = request.form.get('possession_status', existing['possession_status']).strip()
+    floor_info = request.form.get('floor_info', existing['floor_info'] or '').strip()
+
+    seller_name = request.form.get('seller_name', '').strip()
+    seller_phone = request.form.get('seller_phone', '').strip()
+    seller_email = request.form.get('seller_email', '').strip()
+    location = request.form.get('location', '').strip()
+    landmark = request.form.get('landmark', '').strip()
+    facing = request.form.get('facing', existing['facing']).strip()
+    price = _safe_float(request.form.get('price'), existing['price'])
+    price_negotiable = 1 if request.form.get('price_negotiable') else 0
+    approval = request.form.get('approval', existing['approval']).strip()
+    description = request.form.get('description', '').strip()
+    features = request.form.get('features', existing['features'] or '').strip()
+    status = request.form.get('status', existing['status']).strip()
+    if status not in ('active', 'sold', 'archived'):
+        status = existing['status']
+
+    if not title or not seller_name or not seller_phone or not location or price <= 0:
+        conn.close()
+        flash("Please provide valid title, owner name, phone, location, and positive price.", 'danger')
+        return redirect(url_for('admin_dashboard') + "#properties-tab")
+
+    image_url = existing['image_url']
+    if request.form.get('remove_image'):
+        image_url = None
+    if 'image_file' in request.files:
+        file = request.files['image_file']
+        if file and file.filename != '':
+            filename = secure_filename(f"admin_{int(datetime.now().timestamp())}_{file.filename}")
+            file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+            file.save(file_path)
+            image_url = url_for('static', filename=f'uploads/{filename}')
+
+    cursor.execute("""
+        UPDATE properties SET
+            title = ?, property_category = ?, bhk = ?, builtup_area = ?, plot_size = ?, bathrooms = ?,
+            furnishing = ?, possession_status = ?, floor_info = ?,
+            seller_name = ?, seller_phone = ?, seller_email = ?,
+            location = ?, landmark = ?, facing = ?, price = ?, price_negotiable = ?,
+            property_type = ?, approval = ?, description = ?, features = ?, image_url = ?, status = ?
+        WHERE id = ?
+    """, (
+        title, category, bhk, builtup_area, plot_size, bathrooms,
+        furnishing, possession_status, floor_info,
+        seller_name, seller_phone, seller_email,
+        location, landmark, facing, price, price_negotiable,
+        category, approval, description, features, image_url, status, prop_id
+    ))
+    conn.commit()
+    conn.close()
+    flash(f"Property #{prop_id} ('{title}') details updated successfully.", 'success')
+    return redirect(url_for('admin_dashboard') + "#properties-tab")
+
+
+@app.route('/admin/buyer/edit/<int:buyer_id>', methods=['POST'])
+@admin_required
+def admin_edit_buyer(buyer_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM buyer_requirements WHERE id = ?", (buyer_id,))
+    existing = cursor.fetchone()
+    if not existing:
+        conn.close()
+        flash(f"Buyer inquiry #{buyer_id} not found.", 'danger')
+        return redirect(url_for('admin_dashboard') + "#buyers-tab")
+
+    buyer_name = request.form.get('buyer_name', '').strip()
+    buyer_phone = request.form.get('buyer_phone', '').strip()
+    buyer_email = request.form.get('buyer_email', '').strip()
+    category = request.form.get('property_category', existing['property_category']).strip()
+    bhk_pref = request.form.get('bhk_preference', existing['bhk_preference']).strip()
+    preferred_locations = request.form.get('preferred_locations', '').strip()
+    min_budget = _safe_float(request.form.get('min_budget'), existing['min_budget'])
+    max_budget = _safe_float(request.form.get('max_budget'), existing['max_budget'])
+    min_size = _safe_int(request.form.get('min_size'), existing['min_size'])
+    max_size = _safe_int(request.form.get('max_size'), existing['max_size'])
+    purpose = request.form.get('purpose', existing['purpose']).strip()
+    timeline = request.form.get('timeline', existing['timeline']).strip()
+    notes = request.form.get('notes', '').strip()
+    status = request.form.get('status', existing['status']).strip()
+    if status not in ('active', 'matched', 'closed'):
+        status = existing['status']
+
+    if not buyer_name or not buyer_phone or not preferred_locations:
+        conn.close()
+        flash("Please provide buyer name, phone number, and preferred locations.", 'danger')
+        return redirect(url_for('admin_dashboard') + "#buyers-tab")
+
+    if max_budget < min_budget:
+        min_budget, max_budget = max_budget, min_budget
+    if max_size < min_size:
+        min_size, max_size = max_size, min_size
+
+    cursor.execute("""
+        UPDATE buyer_requirements SET
+            buyer_name = ?, buyer_phone = ?, buyer_email = ?,
+            property_category = ?, bhk_preference = ?, preferred_locations = ?,
+            min_budget = ?, max_budget = ?, min_size = ?, max_size = ?,
+            purpose = ?, timeline = ?, notes = ?, status = ?
+        WHERE id = ?
+    """, (
+        buyer_name, buyer_phone, buyer_email,
+        category, bhk_pref, preferred_locations,
+        min_budget, max_budget, min_size, max_size,
+        purpose, timeline, notes, status, buyer_id
+    ))
+    conn.commit()
+    conn.close()
+    flash(f"Buyer inquiry #{buyer_id} ({buyer_name}) updated successfully.", 'success')
+    return redirect(url_for('admin_dashboard') + "#buyers-tab")
+
+
+@app.route('/admin/visit/edit/<int:visit_id>', methods=['POST'])
+@admin_required
+def admin_edit_visit(visit_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM visits WHERE id = ?", (visit_id,))
+    existing = cursor.fetchone()
+    if not existing:
+        conn.close()
+        flash(f"Visit #{visit_id} not found.", 'danger')
+        return redirect(url_for('admin_dashboard') + "#visits-tab")
+
+    visit_date = request.form.get('visit_date', existing['visit_date']).strip()
+    visit_time = request.form.get('visit_time', existing['visit_time']).strip()
+    executive_name = request.form.get('executive_name', existing['executive_name']).strip() or 'HPM Field Lead'
+    status = request.form.get('status', existing['status']).strip()
+    notes = request.form.get('notes', '').strip()
+    if status not in ('pending', 'confirmed', 'completed', 'cancelled'):
+        status = existing['status']
+
+    cursor.execute("""
+        UPDATE visits SET
+            visit_date = ?, visit_time = ?, executive_name = ?, status = ?, notes = ?
+        WHERE id = ?
+    """, (visit_date, visit_time, executive_name, status, notes, visit_id))
+    conn.commit()
+    conn.close()
+    flash(f"Visit #{visit_id} updated successfully.", 'success')
+    return redirect(url_for('admin_dashboard') + "#visits-tab")
+
+
+@app.route('/admin/deal/edit/<int:deal_id>', methods=['POST'])
+@admin_required
+def admin_edit_deal(deal_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM deals WHERE id = ?", (deal_id,))
+    existing = cursor.fetchone()
+    if not existing:
+        conn.close()
+        flash(f"Deal #{deal_id} not found.", 'danger')
+        return redirect(url_for('admin_dashboard') + "#deals-tab")
+
+    deal_amount = _safe_float(request.form.get('deal_amount'), existing['deal_amount'])
+    if deal_amount <= 0:
+        conn.close()
+        flash("Please enter a valid positive deal amount.", 'danger')
+        return redirect(url_for('admin_dashboard') + "#deals-tab")
+
+    status = request.form.get('status', existing['status']).strip()
+    notes = request.form.get('notes', '').strip()
+    rate, commission = calculate_commission(deal_amount)
+
+    cursor.execute("""
+        UPDATE deals SET
+            deal_amount = ?, commission_rate = ?, commission_amount = ?,
+            status = ?, notes = ?, updated_at = CURRENT_TIMESTAMP
+        WHERE id = ?
+    """, (deal_amount, rate, commission, status, notes, deal_id))
+    conn.commit()
+    conn.close()
+    flash(f"Deal #{deal_id} updated! Deal value: ₹{deal_amount:,.0f}, Commission: ₹{commission:,.0f} ({rate}%).", 'success')
+    return redirect(url_for('admin_dashboard') + "#deals-tab")
+
 @app.route('/admin/match/generate', methods=['POST'])
 @admin_required
 def admin_generate_matches():

@@ -221,7 +221,34 @@
                                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-800">{{ prop.status }}</span>
                                         {% endif %}
                                     </td>
-                                    <td class="py-3.5 px-4 text-right space-x-1">
+                                    <td class="py-3.5 px-4 text-right space-x-1 whitespace-nowrap">
+                                        <button type="button" onclick="openEditPropertyModal(this)"
+                                            data-id="{{ prop.id }}"
+                                            data-title="{{ prop.title }}"
+                                            data-category="{{ prop.property_category }}"
+                                            data-bhk="{{ prop.bhk or 'N/A' }}"
+                                            data-builtup="{{ prop.builtup_area or 0 }}"
+                                            data-plot="{{ prop.plot_size or 0 }}"
+                                            data-bathrooms="{{ prop.bathrooms or 0 }}"
+                                            data-furnishing="{{ prop.furnishing or 'Semi-Furnished' }}"
+                                            data-possession="{{ prop.possession_status or 'Ready to Move' }}"
+                                            data-floor="{{ prop.floor_info or '' }}"
+                                            data-seller-name="{{ prop.seller_name }}"
+                                            data-seller-phone="{{ prop.seller_phone }}"
+                                            data-seller-email="{{ prop.seller_email or '' }}"
+                                            data-location="{{ prop.location }}"
+                                            data-landmark="{{ prop.landmark or '' }}"
+                                            data-facing="{{ prop.facing or 'East' }}"
+                                            data-price="{{ prop.price }}"
+                                            data-negotiable="{{ prop.price_negotiable }}"
+                                            data-approval="{{ prop.approval or 'HMDA Approved' }}"
+                                            data-description="{{ prop.description or '' }}"
+                                            data-features="{{ prop.features or '' }}"
+                                            data-status="{{ prop.status }}"
+                                            data-has-image="{{ '1' if prop.image_url else '0' }}"
+                                            class="px-2.5 py-1 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded text-[10px] transition">
+                                            <i class="fa-solid fa-pen-to-square mr-0.5"></i> Edit
+                                        </button>
                                         <a href="{{ url_for('property_detail', prop_id=prop.id) }}" target="_blank" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded text-[10px] transition">
                                             View
                                         </a>
@@ -243,12 +270,13 @@
                                     <th class="py-3 px-4">Preferred Areas</th>
                                     <th class="py-3 px-4">Budget Range</th>
                                     <th class="py-3 px-4">Status</th>
+                                    <th class="py-3 px-4 text-right">Actions</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100 text-slate-700">
                                 {% if recent_buyers | length == 0 %}
                                 <tr>
-                                    <td colspan="5" class="py-10 text-center text-slate-400">
+                                    <td colspan="6" class="py-10 text-center text-slate-400">
                                         <i class="fa-solid fa-users text-3xl mb-2 text-slate-300 block"></i>
                                         <p class="font-bold text-slate-600 text-xs">No buyer inquiries recorded yet.</p>
                                         <p class="text-[11px] text-slate-400 mt-0.5">Website buyer submissions will appear here automatically.</p>
@@ -270,7 +298,28 @@
                                         {{ b.min_budget | currency_inr }} - {{ b.max_budget | currency_inr }}
                                     </td>
                                     <td class="py-3.5 px-4">
-                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Active</span>
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 capitalize">{{ b.status or 'active' }}</span>
+                                    </td>
+                                    <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                                        <button type="button" onclick="openEditBuyerModal(this)"
+                                            data-id="{{ b.id }}"
+                                            data-name="{{ b.buyer_name }}"
+                                            data-phone="{{ b.buyer_phone }}"
+                                            data-email="{{ b.buyer_email or '' }}"
+                                            data-category="{{ b.property_category }}"
+                                            data-bhk="{{ b.bhk_preference }}"
+                                            data-locations="{{ b.preferred_locations }}"
+                                            data-min-budget="{{ b.min_budget }}"
+                                            data-max-budget="{{ b.max_budget }}"
+                                            data-min-size="{{ b.min_size }}"
+                                            data-max-size="{{ b.max_size }}"
+                                            data-purpose="{{ b.purpose or 'Residential' }}"
+                                            data-timeline="{{ b.timeline or 'Immediate' }}"
+                                            data-notes="{{ b.notes or '' }}"
+                                            data-status="{{ b.status or 'active' }}"
+                                            class="px-2.5 py-1 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded text-[10px] transition">
+                                            <i class="fa-solid fa-pen-to-square mr-0.5"></i> Edit
+                                        </button>
                                     </td>
                                 </tr>
                                 {% endfor %}
@@ -354,7 +403,34 @@
                                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">{{ prop.status }}</span>
                                         {% endif %}
                                     </td>
-                                    <td class="py-3.5 px-4 text-right">
+                                    <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
+                                        <button type="button" onclick="openEditPropertyModal(this)"
+                                            data-id="{{ prop.id }}"
+                                            data-title="{{ prop.title }}"
+                                            data-category="{{ prop.property_category }}"
+                                            data-bhk="{{ prop.bhk or 'N/A' }}"
+                                            data-builtup="{{ prop.builtup_area or 0 }}"
+                                            data-plot="{{ prop.plot_size or 0 }}"
+                                            data-bathrooms="{{ prop.bathrooms or 0 }}"
+                                            data-furnishing="{{ prop.furnishing or 'Semi-Furnished' }}"
+                                            data-possession="{{ prop.possession_status or 'Ready to Move' }}"
+                                            data-floor="{{ prop.floor_info or '' }}"
+                                            data-seller-name="{{ prop.seller_name }}"
+                                            data-seller-phone="{{ prop.seller_phone }}"
+                                            data-seller-email="{{ prop.seller_email or '' }}"
+                                            data-location="{{ prop.location }}"
+                                            data-landmark="{{ prop.landmark or '' }}"
+                                            data-facing="{{ prop.facing or 'East' }}"
+                                            data-price="{{ prop.price }}"
+                                            data-negotiable="{{ prop.price_negotiable }}"
+                                            data-approval="{{ prop.approval or 'HMDA Approved' }}"
+                                            data-description="{{ prop.description or '' }}"
+                                            data-features="{{ prop.features or '' }}"
+                                            data-status="{{ prop.status }}"
+                                            data-has-image="{{ '1' if prop.image_url else '0' }}"
+                                            class="px-2.5 py-1 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded text-[10px] transition">
+                                            <i class="fa-solid fa-pen-to-square mr-0.5"></i> Edit
+                                        </button>
                                         <form action="{{ url_for('update_property_status') }}" method="POST" class="inline-flex gap-1">
                                             <input type="hidden" name="property_id" value="{{ prop.id }}">
                                             <select name="status" onchange="this.form.submit()" class="bg-slate-50 border border-slate-200 rounded px-2 py-1 text-[11px] font-bold text-slate-700">
@@ -426,7 +502,26 @@
                                     <td class="py-3.5 px-4 font-bold text-brand-900">
                                         {{ b.min_budget | currency_inr }} - {{ b.max_budget | currency_inr }}
                                     </td>
-                                    <td class="py-3.5 px-4 text-right">
+                                    <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
+                                        <button type="button" onclick="openEditBuyerModal(this)"
+                                            data-id="{{ b.id }}"
+                                            data-name="{{ b.buyer_name }}"
+                                            data-phone="{{ b.buyer_phone }}"
+                                            data-email="{{ b.buyer_email or '' }}"
+                                            data-category="{{ b.property_category }}"
+                                            data-bhk="{{ b.bhk_preference }}"
+                                            data-locations="{{ b.preferred_locations }}"
+                                            data-min-budget="{{ b.min_budget }}"
+                                            data-max-budget="{{ b.max_budget }}"
+                                            data-min-size="{{ b.min_size }}"
+                                            data-max-size="{{ b.max_size }}"
+                                            data-purpose="{{ b.purpose or 'Residential' }}"
+                                            data-timeline="{{ b.timeline or 'Immediate' }}"
+                                            data-notes="{{ b.notes or '' }}"
+                                            data-status="{{ b.status or 'active' }}"
+                                            class="px-2.5 py-1 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded text-[10px] transition">
+                                            <i class="fa-solid fa-pen-to-square mr-0.5"></i> Edit
+                                        </button>
                                         <button onclick="scheduleForBuyer({{ b.id }}, '{{ b.buyer_name }}')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded text-[10px] transition">
                                             Schedule Visit
                                         </button>
@@ -598,7 +693,19 @@
                                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">{{ v.status }}</span>
                                         {% endif %}
                                     </td>
-                                    <td class="py-3.5 px-4 text-right">
+                                    <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
+                                        <button type="button" onclick="openEditVisitModal(this)"
+                                            data-id="{{ v.id }}"
+                                            data-date="{{ v.visit_date }}"
+                                            data-time="{{ v.visit_time }}"
+                                            data-executive="{{ v.executive_name or 'HPM Field Lead' }}"
+                                            data-status="{{ v.status }}"
+                                            data-notes="{{ v.notes or '' }}"
+                                            data-title="{{ v.prop_title }}"
+                                            data-buyer="{{ v.buyer_name }}"
+                                            class="px-2.5 py-1 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded text-[10px] transition">
+                                            <i class="fa-solid fa-pen-to-square mr-0.5"></i> Edit
+                                        </button>
                                         {% if v.status != 'completed' %}
                                         <form action="{{ url_for('admin_update_visit_status') }}" method="POST" class="inline">
                                             <input type="hidden" name="visit_id" value="{{ v.id }}">
@@ -700,7 +807,17 @@
                                         {{ d.commission_amount | currency_inr }}
                                         <span class="text-[10px] font-normal text-slate-400 block">({{ d.commission_rate }}%)</span>
                                     </td>
-                                    <td class="py-3.5 px-4 text-right">
+                                    <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
+                                        <button type="button" onclick="openEditDealModal(this)"
+                                            data-id="{{ d.id }}"
+                                            data-amount="{{ d.deal_amount }}"
+                                            data-status="{{ d.status }}"
+                                            data-notes="{{ d.notes or '' }}"
+                                            data-title="{{ d.prop_title }}"
+                                            data-buyer="{{ d.buyer_name }}"
+                                            class="px-2.5 py-1 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded text-[10px] transition">
+                                            <i class="fa-solid fa-pen-to-square mr-0.5"></i> Edit
+                                        </button>
                                         <form action="{{ url_for('admin_update_deal_status') }}" method="POST" class="inline-flex gap-1">
                                             <input type="hidden" name="deal_id" value="{{ d.id }}">
                                             <select name="status" onchange="this.form.submit()" class="bg-slate-50 border border-slate-200 rounded px-2 py-1 text-[11px] font-bold text-slate-700">
@@ -1127,6 +1244,361 @@
         </form>
     </div>
 </div>
+
+<!-- 4. Edit Property Modal -->
+<div id="editPropertyModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-6">
+            <h3 class="font-extrabold text-slate-900 text-lg">Update Property Details <span id="edit-prop-id-label" class="text-brand-700 font-mono text-sm"></span></h3>
+            <button type="button" onclick="closeModal('editPropertyModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+
+        <form id="editPropertyForm" method="POST" enctype="multipart/form-data" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Property Category *</label>
+                    <select id="edit-prop-category" name="property_category" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-brand-900">
+                        <option value="Apartment">Apartment</option>
+                        <option value="Villa">Villa</option>
+                        <option value="Plot">Plot</option>
+                        <option value="Commercial">Commercial</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">BHK Configuration</label>
+                    <input id="edit-prop-bhk" type="text" name="bhk" list="edit-bhk-list" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                    <datalist id="edit-bhk-list">
+                        <option value="2 BHK"><option value="3 BHK"><option value="4 BHK"><option value="5 BHK"><option value="Plot"><option value="N/A">
+                    </datalist>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+                    <select id="edit-prop-status" name="status" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+                        <option value="active">Active</option>
+                        <option value="sold">Sold</option>
+                        <option value="archived">Archived</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Listing Title *</label>
+                <input id="edit-prop-title" type="text" name="title" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Owner / Seller Name *</label>
+                    <input id="edit-prop-seller-name" type="text" name="seller_name" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Seller Phone *</label>
+                    <input id="edit-prop-seller-phone" type="text" name="seller_phone" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Seller Email</label>
+                    <input id="edit-prop-seller-email" type="email" name="seller_email" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Location *</label>
+                    <input id="edit-prop-location" type="text" name="location" list="edit-location-list" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                    <datalist id="edit-location-list">
+                        <option value="Kokapet"><option value="Gachibowli"><option value="Tellapur"><option value="Kondapur"><option value="Kompally"><option value="Miyapur"><option value="Manikonda"><option value="Patancheru"><option value="Isnapur"><option value="Mokila"><option value="Shamshabad"><option value="Bachupally"><option value="Kollur"><option value="Narsingi">
+                    </datalist>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Landmark / Society</label>
+                    <input id="edit-prop-landmark" type="text" name="landmark" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Facing Direction</label>
+                    <select id="edit-prop-facing" name="facing" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="East">East</option>
+                        <option value="North">North</option>
+                        <option value="West">West</option>
+                        <option value="South">South</option>
+                        <option value="North-East">North-East</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Built-up (Sft)</label>
+                    <input id="edit-prop-builtup" type="number" name="builtup_area" min="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Plot (Sq.Yds)</label>
+                    <input id="edit-prop-plot" type="number" name="plot_size" min="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Bathrooms</label>
+                    <input id="edit-prop-bathrooms" type="number" name="bathrooms" min="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Price (₹) *</label>
+                    <input id="edit-prop-price" type="number" name="price" step="1" min="1" required oninput="updateEditPricePreview()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-brand-900">
+                    <span id="edit-prop-price-preview" class="text-[10px] font-bold text-emerald-700 block mt-1"></span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Approval</label>
+                    <input id="edit-prop-approval" type="text" name="approval" list="edit-approval-list" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                    <datalist id="edit-approval-list">
+                        <option value="HMDA & RERA Approved"><option value="GHMC & RERA Approved"><option value="HMDA Approved"><option value="DTCP Approved">
+                    </datalist>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Possession Status</label>
+                    <input id="edit-prop-possession" type="text" name="possession_status" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Furnishing</label>
+                    <input id="edit-prop-furnishing" type="text" name="furnishing" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Floor / Elevation Info</label>
+                    <input id="edit-prop-floor" type="text" name="floor_info" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div class="flex items-end pb-2">
+                    <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                        <input id="edit-prop-negotiable" type="checkbox" name="price_negotiable" class="rounded text-brand-600">
+                        Price Negotiable
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Features (Comma Separated)</label>
+                <input id="edit-prop-features" type="text" name="features" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Description</label>
+                <textarea id="edit-prop-description" name="description" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs"></textarea>
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                <label class="block text-xs font-bold text-slate-700">Replace Property Photo (Optional)</label>
+                <input type="file" name="image_file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-white file:text-slate-700">
+                <label id="edit-prop-remove-img-wrap" class="hidden flex items-center gap-2 text-[11px] font-semibold text-rose-700 cursor-pointer">
+                    <input id="edit-prop-remove-img" type="checkbox" name="remove_image" value="1" class="rounded text-rose-600">
+                    Remove existing photo
+                </label>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                <button type="button" onclick="closeModal('editPropertyModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Cancel</button>
+                <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-brand-700 hover:bg-brand-800 shadow">Update Property</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 5. Edit Buyer Requirement Modal -->
+<div id="editBuyerModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-6">
+            <h3 class="font-extrabold text-slate-900 text-lg">Update Buyer Requirement <span id="edit-buyer-id-label" class="text-brand-700 font-mono text-sm"></span></h3>
+            <button type="button" onclick="closeModal('editBuyerModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+
+        <form id="editBuyerForm" method="POST" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Buyer Name *</label>
+                    <input id="edit-buyer-name" type="text" name="buyer_name" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Buyer Phone *</label>
+                    <input id="edit-buyer-phone" type="text" name="buyer_phone" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Buyer Email</label>
+                    <input id="edit-buyer-email" type="email" name="buyer_email" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
+                    <select id="edit-buyer-category" name="property_category" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-brand-900">
+                        <option value="Apartment">Apartment</option>
+                        <option value="Villa">Villa</option>
+                        <option value="Plot">Plot</option>
+                        <option value="Commercial">Commercial</option>
+                        <option value="All">All</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">BHK Preference</label>
+                    <input id="edit-buyer-bhk" type="text" name="bhk_preference" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+                    <select id="edit-buyer-status" name="status" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+                        <option value="active">Active</option>
+                        <option value="matched">Matched</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Locations *</label>
+                <input id="edit-buyer-locations" type="text" name="preferred_locations" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Min Budget (₹)</label>
+                    <input id="edit-buyer-min-budget" type="number" name="min_budget" step="1" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Max Budget (₹)</label>
+                    <input id="edit-buyer-max-budget" type="number" name="max_budget" step="1" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Min Size</label>
+                    <input id="edit-buyer-min-size" type="number" name="min_size" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Max Size</label>
+                    <input id="edit-buyer-max-size" type="number" name="max_size" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Purpose</label>
+                    <input id="edit-buyer-purpose" type="text" name="purpose" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Timeline</label>
+                    <input id="edit-buyer-timeline" type="text" name="timeline" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Notes / Specific Preferences</label>
+                <textarea id="edit-buyer-notes" name="notes" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs"></textarea>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                <button type="button" onclick="closeModal('editBuyerModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Cancel</button>
+                <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-brand-700 hover:bg-brand-800 shadow">Update Buyer</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 6. Edit Visit Modal -->
+<div id="editVisitModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+        <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-5">
+            <div>
+                <h3 class="font-extrabold text-slate-900 text-lg">Update Site Visit <span id="edit-visit-id-label" class="text-brand-700 font-mono text-sm"></span></h3>
+                <p id="edit-visit-subtitle" class="text-xs text-slate-500 mt-0.5"></p>
+            </div>
+            <button type="button" onclick="closeModal('editVisitModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+
+        <form id="editVisitForm" method="POST" class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Visit Date *</label>
+                    <input id="edit-visit-date" type="date" name="visit_date" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Time Slot *</label>
+                    <input id="edit-visit-time" type="text" name="visit_time" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Assigned Field Lead</label>
+                    <input id="edit-visit-executive" type="text" name="executive_name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+                    <select id="edit-visit-status" name="status" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Notes</label>
+                <textarea id="edit-visit-notes" name="notes" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs"></textarea>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                <button type="button" onclick="closeModal('editVisitModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Cancel</button>
+                <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-brand-700 hover:bg-brand-800 shadow">Update Visit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 7. Edit Deal Modal -->
+<div id="editDealModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+        <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-5">
+            <div>
+                <h3 class="font-extrabold text-slate-900 text-lg">Update Deal <span id="edit-deal-id-label" class="text-brand-700 font-mono text-sm"></span></h3>
+                <p id="edit-deal-subtitle" class="text-xs text-slate-500 mt-0.5"></p>
+            </div>
+            <button type="button" onclick="closeModal('editDealModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+
+        <form id="editDealForm" method="POST" class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Deal Value (₹) *</label>
+                    <input id="edit-deal-amount" type="number" name="deal_amount" step="1" min="1" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-brand-900">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Deal Stage</label>
+                    <select id="edit-deal-status" name="status" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="proposal">Proposal</option>
+                        <option value="site_visit_done">Site Visit Done</option>
+                        <option value="negotiation">Negotiation</option>
+                        <option value="agreement">Agreement</option>
+                        <option value="registration">Registration</option>
+                        <option value="closed">Closed / Received</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Notes</label>
+                <textarea id="edit-deal-notes" name="notes" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs"></textarea>
+            </div>
+
+            <div class="bg-emerald-50 p-3 rounded-xl text-emerald-800 text-[11px] font-semibold">
+                <i class="fa-solid fa-calculator mr-1"></i> Saving updates recalculates commission automatically (2% below ₹1 Cr, 1% at or above ₹1 Cr).
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                <button type="button" onclick="closeModal('editDealModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Cancel</button>
+                <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-brand-700 hover:bg-brand-800 shadow">Update Deal</button>
+            </div>
+        </form>
+    </div>
+</div>
 {% endblock %}
 
 {% block scripts %}
@@ -1179,6 +1651,105 @@
         document.getElementById(modalId).classList.add('hidden');
     }
 
+    function updateEditPricePreview() {
+        const input = document.getElementById('edit-prop-price');
+        const preview = document.getElementById('edit-prop-price-preview');
+        if (!input || !preview) return;
+        const val = parseFloat(input.value);
+        if (isNaN(val) || val <= 0) {
+            preview.textContent = '';
+            return;
+        }
+        if (val >= 10000000) {
+            preview.textContent = '≈ ₹ ' + (val / 10000000).toFixed(2).replace(/\.00$/, '') + ' Cr (1% tier)';
+        } else if (val >= 100000) {
+            preview.textContent = '≈ ₹ ' + (val / 100000).toFixed(2).replace(/\.00$/, '') + ' Lakhs (2% tier)';
+        } else {
+            preview.textContent = '₹ ' + Math.round(val).toLocaleString('en-IN');
+        }
+    }
+
+    function openEditPropertyModal(btn) {
+        const d = btn.dataset;
+        document.getElementById('editPropertyForm').action = '/admin/property/edit/' + d.id;
+        document.getElementById('edit-prop-id-label').textContent = '#' + d.id;
+        document.getElementById('edit-prop-category').value = d.category || 'Apartment';
+        document.getElementById('edit-prop-bhk').value = d.bhk || 'N/A';
+        document.getElementById('edit-prop-status').value = d.status || 'active';
+        document.getElementById('edit-prop-title').value = d.title || '';
+        document.getElementById('edit-prop-seller-name').value = d.sellerName || '';
+        document.getElementById('edit-prop-seller-phone').value = d.sellerPhone || '';
+        document.getElementById('edit-prop-seller-email').value = d.sellerEmail || '';
+        document.getElementById('edit-prop-location').value = d.location || '';
+        document.getElementById('edit-prop-landmark').value = d.landmark || '';
+        document.getElementById('edit-prop-facing').value = d.facing || 'East';
+        document.getElementById('edit-prop-builtup').value = d.builtup || 0;
+        document.getElementById('edit-prop-plot').value = d.plot || 0;
+        document.getElementById('edit-prop-bathrooms').value = d.bathrooms || 0;
+        document.getElementById('edit-prop-price').value = Math.round(parseFloat(d.price || 0)) || 0;
+        updateEditPricePreview();
+        document.getElementById('edit-prop-approval').value = d.approval || '';
+        document.getElementById('edit-prop-possession').value = d.possession || '';
+        document.getElementById('edit-prop-furnishing').value = d.furnishing || '';
+        document.getElementById('edit-prop-floor').value = d.floor || '';
+        document.getElementById('edit-prop-negotiable').checked = (d.negotiable === '1');
+        document.getElementById('edit-prop-features').value = d.features || '';
+        document.getElementById('edit-prop-description').value = d.description || '';
+        const remWrap = document.getElementById('edit-prop-remove-img-wrap');
+        const remChk = document.getElementById('edit-prop-remove-img');
+        if (remChk) remChk.checked = false;
+        if (remWrap) {
+            if (d.hasImage === '1') remWrap.classList.remove('hidden');
+            else remWrap.classList.add('hidden');
+        }
+        openModal('editPropertyModal');
+    }
+
+    function openEditBuyerModal(btn) {
+        const d = btn.dataset;
+        document.getElementById('editBuyerForm').action = '/admin/buyer/edit/' + d.id;
+        document.getElementById('edit-buyer-id-label').textContent = '#' + d.id;
+        document.getElementById('edit-buyer-name').value = d.name || '';
+        document.getElementById('edit-buyer-phone').value = d.phone || '';
+        document.getElementById('edit-buyer-email').value = d.email || '';
+        document.getElementById('edit-buyer-category').value = d.category || 'All';
+        document.getElementById('edit-buyer-bhk').value = d.bhk || 'Any';
+        document.getElementById('edit-buyer-status').value = d.status || 'active';
+        document.getElementById('edit-buyer-locations').value = d.locations || '';
+        document.getElementById('edit-buyer-min-budget').value = Math.round(parseFloat(d.minBudget || 0)) || 0;
+        document.getElementById('edit-buyer-max-budget').value = Math.round(parseFloat(d.maxBudget || 0)) || 0;
+        document.getElementById('edit-buyer-min-size').value = d.minSize || 0;
+        document.getElementById('edit-buyer-max-size').value = d.maxSize || 0;
+        document.getElementById('edit-buyer-purpose').value = d.purpose || 'Residential';
+        document.getElementById('edit-buyer-timeline').value = d.timeline || 'Immediate';
+        document.getElementById('edit-buyer-notes').value = d.notes || '';
+        openModal('editBuyerModal');
+    }
+
+    function openEditVisitModal(btn) {
+        const d = btn.dataset;
+        document.getElementById('editVisitForm').action = '/admin/visit/edit/' + d.id;
+        document.getElementById('edit-visit-id-label').textContent = '#VISIT-' + d.id;
+        document.getElementById('edit-visit-subtitle').textContent = (d.title || '') + ' • ' + (d.buyer || '');
+        document.getElementById('edit-visit-date').value = d.date || '';
+        document.getElementById('edit-visit-time').value = d.time || '';
+        document.getElementById('edit-visit-executive').value = d.executive || 'HPM Field Lead';
+        document.getElementById('edit-visit-status').value = d.status || 'confirmed';
+        document.getElementById('edit-visit-notes').value = d.notes || '';
+        openModal('editVisitModal');
+    }
+
+    function openEditDealModal(btn) {
+        const d = btn.dataset;
+        document.getElementById('editDealForm').action = '/admin/deal/edit/' + d.id;
+        document.getElementById('edit-deal-id-label').textContent = '#DEAL-' + d.id;
+        document.getElementById('edit-deal-subtitle').textContent = (d.title || '') + ' • ' + (d.buyer || '');
+        document.getElementById('edit-deal-amount').value = Math.round(parseFloat(d.amount || 0)) || 0;
+        document.getElementById('edit-deal-status').value = d.status || 'negotiation';
+        document.getElementById('edit-deal-notes').value = d.notes || '';
+        openModal('editDealModal');
+    }
+
     function scheduleVisitFromMatch(propId, buyerId) {
         document.getElementById('modal_property_id').value = propId;
         document.getElementById('modal_buyer_id').value = buyerId;
@@ -1195,6 +1766,22 @@
         if (hash && document.getElementById(hash)) {
             switchTab(hash);
         }
+
+        // Allow backdrop click or Escape key to close admin modals
+        ['addPropertyModal', 'scheduleVisitModal', 'addDealModal', 'editPropertyModal', 'editBuyerModal', 'editVisitModal', 'editDealModal'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('click', (e) => {
+                    if (e.target === el) closeModal(id);
+                });
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['addPropertyModal', 'scheduleVisitModal', 'addDealModal', 'editPropertyModal', 'editBuyerModal', 'editVisitModal', 'editDealModal'].forEach(id => closeModal(id));
+            }
+        });
     });
 </script>
 {% endblock %}

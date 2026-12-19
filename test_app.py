@@ -375,5 +375,127 @@ class HPMTestCase(unittest.TestCase):
             self.assertIn('By submitting, you agree to our', form_html)
             self.assertIn('openHpmTermsModal(event)', form_html)
 
+    def test_admin_edit_details_for_property_buyer_visit_deal(self):
+        # Seed records
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute("""
+            INSERT INTO properties (title, property_category, bhk, builtup_area, seller_name, seller_phone, location, facing, price, approval, status)
+            VALUES ('Old Flat Title', 'Apartment', '2 BHK', 1200, 'Old Owner', '9000011111', 'Miyapur', 'East', 8000000, 'HMDA Approved', 'active')
+        """)
+        c.execute("""
+            INSERT INTO buyer_requirements (buyer_name, buyer_phone, preferred_locations, min_budget, max_budget, min_size, max_size, status)
+            VALUES ('Old Buyer', '9000022222', 'Miyapur', 7000000, 9000000, 1100, 1400, 'active')
+        """)
+        c.execute("INSERT INTO visits (property_id, buyer_id, visit_date, visit_time, executive_name, status) VALUES (1, 1, '2026-12-20', '10:00 AM', 'Lead A', 'confirmed')")
+        c.execute("INSERT INTO deals (property_id, buyer_id, deal_amount, commission_rate, commission_amount, status) VALUES (1, 1, 8000000, 2.0, 160000, 'negotiation')")
+        conn.commit()
+        conn.close()
+
+        # Unauthenticated edit attempt must redirect to login
+        unauth = self.app.post('/admin/property/edit/1', data={'title': 'Hack'})
+        self.assertEqual(unauth.status_code, 302)
+
+        # Log in as admin
+        self.app.post('/login', data={'username': 'test_admin', 'password': 'TestPass123!'}, follow_redirects=True)
+
+        # Verify edit modals and Edit buttons exist on /admin
+        admin_html = self.app.get('/admin').data.decode('utf-8')
+        for modal_id in ['editPropertyModal', 'editBuyerModal', 'editVisitModal', 'editDealModal', 'openEditPropertyModal', 'openEditBuyerModal', 'openEditVisitModal', 'openEditDealModal']:
+            self.assertIn(modal_id, admin_html)
+
+        # 1. Edit Property
+        res_p = self.app.post('/admin/property/edit/1', data={
+            'title': 'Updated 3 BHK Luxury Flat',
+            'property_category': 'Apartment',
+            'bhk': '3 BHK',
+            'builtup_area': '1850',
+            'plot_size': '0',
+            'bathrooms': '3',
+            'furnishing': 'Semi-Furnished',
+            'possession_status': 'Ready to Move',
+            'floor_info': '10th Floor',
+            'seller_name': 'Updated Owner',
+            'seller_phone': '9849992427',
+            'seller_email': 'owner@hpm.in',
+            'location': 'Kokapet',
+            'landmark': 'Near ORR',
+            'facing': 'North-East',
+            'price': '16500000',
+            'price_negotiable': 'on',
+            'approval': 'HMDA & RERA Approved',
+            'description': 'Spacious corner flat',
+            'features': 'Clubhouse, Gym',
+            'status': 'active'
+        }, follow_redirects=True)
+        self.assertEqual(res_p.status_code, 200)
+        self.assertIn(b'Updated 3 BHK Luxury Flat', res_p.data)
+
+        # 2. Edit Buyer Requirement
+        res_b = self.app.post('/admin/buyer/edit/1', data={
+            'buyer_name': 'Updated Buyer',
+            'buyer_phone': '9885544332',
+            'buyer_email': 'buyer@hpm.in',
+            'property_category': 'Villa',
+            'bhk_preference': '4 BHK',
+            'preferred_locations': 'Kokapet, Tellapur',
+            'min_budget': '15000000',
+            'max_budget': '25000000',
+            'min_size': '2500',
+            'max_size': '3500',
+            'purpose': 'Residential',
+            'timeline': 'Immediate',
+            'notes': 'East facing only',
+            'status': 'matched'
+        }, follow_redirects=True)
+        self.assertEqual(res_b.status_code, 200)
+        self.assertIn(b'Updated Buyer', res_b.data)
+
+        # 3. Edit Visit
+        res_v = self.app.post('/admin/visit/edit/1', data={
+            'visit_date': '2026-12-27',
+            'visit_time': '03:00 PM',
+            'executive_name': 'Senior Lead B',
+            'status': 'completed',
+            'notes': 'Client liked layout'
+        }, follow_redirects=True)
+        self.assertEqual(res_v.status_code, 200)
+        self.assertIn(b'Senior Lead B', res_v.data)
+
+        # 4. Edit Deal (verify commission recalculates from 2% -> 1% at >= 1 Cr)
+        res_d = self.app.post('/admin/deal/edit/1', data={
+            'deal_amount': '15000000',
+            'status': 'agreement',
+            'notes': 'Token paid'
+        }, follow_redirects=True)
+        self.assertEqual(res_d.status_code, 200)
+
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute("SELECT * FROM properties WHERE id = 1")
+        p = c.fetchone()
+        self.assertEqual(p['title'], 'Updated 3 BHK Luxury Flat')
+        self.assertEqual(p['price'], 16500000.0)
+        self.assertEqual(p['location'], 'Kokapet')
+
+        c.execute("SELECT * FROM buyer_requirements WHERE id = 1")
+        b = c.fetchone()
+        self.assertEqual(b['buyer_name'], 'Updated Buyer')
+        self.assertEqual(b['status'], 'matched')
+
+        c.execute("SELECT * FROM visits WHERE id = 1")
+        v = c.fetchone()
+        self.assertEqual(v['visit_date'], '2026-12-27')
+        self.assertEqual(v['executive_name'], 'Senior Lead B')
+        self.assertEqual(v['status'], 'completed')
+
+        c.execute("SELECT * FROM deals WHERE id = 1")
+        d = c.fetchone()
+        self.assertEqual(d['deal_amount'], 15000000.0)
+        self.assertEqual(d['commission_rate'], 1.0)
+        self.assertEqual(d['commission_amount'], 150000.0)
+        self.assertEqual(d['status'], 'agreement')
+        conn.close()
+
 if __name__ == '__main__':
     unittest.main()
