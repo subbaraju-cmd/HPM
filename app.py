@@ -1067,6 +1067,11 @@ def api_chatbot_reset():
     is_admin = bool(session.get('admin_logged_in'))
     return jsonify(get_welcome_payload(is_admin=is_admin))
 
+
+@app.route('/healthz', methods=['GET', 'HEAD'])
+def healthz():
+    return jsonify({'status': 'ok'}), 200
+
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port, debug=False)

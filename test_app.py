@@ -497,5 +497,10 @@ class HPMTestCase(unittest.TestCase):
         self.assertEqual(d['status'], 'agreement')
         conn.close()
 
+    def test_healthz_endpoint(self):
+        res = self.app.get('/healthz')
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.get_json(), {'status': 'ok'})
+
 if __name__ == '__main__':
     unittest.main()
