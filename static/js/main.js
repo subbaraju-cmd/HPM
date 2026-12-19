@@ -45,20 +45,42 @@ function initMobileMenu() {
     const icon = document.getElementById('mobile-menu-icon');
     if (!btn || !menu) return;
 
-    btn.addEventListener('click', () => {
-        const isExpanded = !menu.classList.contains('hidden');
-        if (isExpanded) {
-            menu.classList.add('hidden');
-            if (icon) {
-                icon.classList.remove('fa-xmark');
-                icon.classList.add('fa-bars');
-            }
-        } else {
+    function setMenuOpen(open) {
+        if (open) {
             menu.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
             if (icon) {
                 icon.classList.remove('fa-bars');
                 icon.classList.add('fa-xmark');
             }
+        } else {
+            menu.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
+            if (icon) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+    }
+
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenuOpen(menu.classList.contains('hidden'));
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) {
+            setMenuOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+            setMenuOpen(false);
         }
     });
 }

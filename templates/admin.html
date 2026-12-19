@@ -24,7 +24,7 @@
                 <span class="text-xs text-slate-400 block">Logged in as: <strong class="text-emerald-400">{{ session.get('admin_name', 'Administrator') }}</strong> ({{ session.get('admin_username') }})</span>
             </div>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-3">
             <button onclick="openModal('addPropertyModal')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow">
                 <i class="fa-solid fa-plus"></i> Add Unit
             </button>
@@ -41,49 +41,50 @@
     </div>
 </div>
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+<div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8">
         
         <!-- Left Sidebar Navigation -->
-        <div class="lg:col-span-1">
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-1.5 sticky top-28">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1">Operations Menu</div>
-                
-                <button onclick="switchTab('dashboard-tab')" id="nav-dashboard-tab" class="sidebar-link active w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center gap-2.5">
-                    <i class="fa-solid fa-chart-pie w-4"></i> Dashboard Overview
-                </button>
+        <div class="lg:col-span-1 min-w-0">
+            <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2 lg:sticky lg:top-28">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 py-1">Operations Menu</div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5">
+                    <button onclick="switchTab('dashboard-tab')" id="nav-dashboard-tab" class="sidebar-link active w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie w-4 flex-shrink-0"></i> <span class="truncate">Overview</span>
+                    </button>
 
-                <button onclick="switchTab('properties-tab')" id="nav-properties-tab" class="sidebar-link w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between">
-                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-building-circle-check w-4"></i> Inventory</span>
-                    <span class="bg-slate-100 text-slate-700 text-[10px] font-bold px-1.5 py-0.5 rounded">{{ total_properties }}</span>
-                </button>
+                    <button onclick="switchTab('properties-tab')" id="nav-properties-tab" class="sidebar-link w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between gap-1">
+                        <span class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-building-circle-check w-4 flex-shrink-0"></i> <span class="truncate">Inventory</span></span>
+                        <span class="bg-slate-100 text-slate-700 text-[10px] font-bold px-1.5 py-0.5 rounded flex-shrink-0">{{ total_properties }}</span>
+                    </button>
 
-                <button onclick="switchTab('buyers-tab')" id="nav-buyers-tab" class="sidebar-link w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between">
-                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-users w-4"></i> Buyer Inquiries</span>
-                    <span class="bg-slate-100 text-slate-700 text-[10px] font-bold px-1.5 py-0.5 rounded">{{ buyer_requirements_count }}</span>
-                </button>
+                    <button onclick="switchTab('buyers-tab')" id="nav-buyers-tab" class="sidebar-link w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between gap-1">
+                        <span class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-users w-4 flex-shrink-0"></i> <span class="truncate">Buyers</span></span>
+                        <span class="bg-slate-100 text-slate-700 text-[10px] font-bold px-1.5 py-0.5 rounded flex-shrink-0">{{ buyer_requirements_count }}</span>
+                    </button>
 
-                <button onclick="switchTab('matches-tab')" id="nav-matches-tab" class="sidebar-link w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between">
-                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-wand-magic-sparkles w-4 text-amber-500"></i> Matchmaking</span>
-                    <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-1.5 py-0.5 rounded">{{ matches | length }}</span>
-                </button>
+                    <button onclick="switchTab('matches-tab')" id="nav-matches-tab" class="sidebar-link w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between gap-1">
+                        <span class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-wand-magic-sparkles w-4 text-amber-500 flex-shrink-0"></i> <span class="truncate">Matches</span></span>
+                        <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-1.5 py-0.5 rounded flex-shrink-0">{{ matches | length }}</span>
+                    </button>
 
-                <button onclick="switchTab('visits-tab')" id="nav-visits-tab" class="sidebar-link w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between">
-                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-calendar-check w-4 text-emerald-600"></i> Weekend Visits</span>
-                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-1.5 py-0.5 rounded">{{ visits_scheduled_count }}</span>
-                </button>
+                    <button onclick="switchTab('visits-tab')" id="nav-visits-tab" class="sidebar-link w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between gap-1">
+                        <span class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-calendar-check w-4 text-emerald-600 flex-shrink-0"></i> <span class="truncate">Visits</span></span>
+                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-1.5 py-0.5 rounded flex-shrink-0">{{ visits_scheduled_count }}</span>
+                    </button>
 
-                <button onclick="switchTab('deals-tab')" id="nav-deals-tab" class="sidebar-link w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between">
-                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-handshake w-4 text-brand-600"></i> Deal Pipeline</span>
-                    <span class="bg-brand-100 text-brand-800 text-[10px] font-bold px-1.5 py-0.5 rounded">{{ deals_in_progress_count }}</span>
-                </button>
+                    <button onclick="switchTab('deals-tab')" id="nav-deals-tab" class="sidebar-link w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between gap-1">
+                        <span class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-handshake w-4 text-brand-600 flex-shrink-0"></i> <span class="truncate">Deals</span></span>
+                        <span class="bg-brand-100 text-brand-800 text-[10px] font-bold px-1.5 py-0.5 rounded flex-shrink-0">{{ deals_in_progress_count }}</span>
+                    </button>
 
-                <button onclick="switchTab('chatbot-tab')" id="nav-chatbot-tab" class="sidebar-link w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between">
-                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-robot w-4 text-emerald-600"></i> Chatbot & Leads</span>
-                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-1.5 py-0.5 rounded">{{ chat_total_sessions | default(0) }}</span>
-                </button>
+                    <button onclick="switchTab('chatbot-tab')" id="nav-chatbot-tab" class="sidebar-link w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center justify-between gap-1 col-span-2 sm:col-span-1">
+                        <span class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-robot w-4 text-emerald-600 flex-shrink-0"></i> <span class="truncate">Chatbot</span></span>
+                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-1.5 py-0.5 rounded flex-shrink-0">{{ chat_total_sessions | default(0) }}</span>
+                    </button>
+                </div>
 
-                <div class="pt-4 border-t border-slate-100">
+                <div class="hidden lg:block pt-4 border-t border-slate-100">
                     <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1">Commission Model</div>
                     <div class="px-3 py-2 bg-slate-50 rounded-xl text-[11px] text-slate-600 space-y-1">
                         <div>< 1 Cr: <strong class="text-emerald-700">2%</strong></div>
@@ -95,7 +96,7 @@
         </div>
 
         <!-- Main Content Panes -->
-        <div class="lg:col-span-4 space-y-8">
+        <div class="lg:col-span-4 min-w-0 space-y-8">
             
             <!-- TAB 1: DASHBOARD OVERVIEW -->
             <div id="dashboard-tab" class="tab-content active space-y-8">
@@ -1107,7 +1108,7 @@
 
 <!-- 2. Schedule Visit Modal -->
 <div id="scheduleVisitModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl">
         <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-6">
             <h3 class="font-extrabold text-slate-900 text-lg">Schedule Weekend Property Visit</h3>
             <button onclick="closeModal('scheduleVisitModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -1177,7 +1178,7 @@
 
 <!-- 3. Add Deal Modal -->
 <div id="addDealModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl">
         <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-6">
             <h3 class="font-extrabold text-slate-900 text-lg">Record New Transaction Deal</h3>
             <button onclick="closeModal('addDealModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -1502,7 +1503,7 @@
 
 <!-- 6. Edit Visit Modal -->
 <div id="editVisitModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl">
         <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-5">
             <div>
                 <h3 class="font-extrabold text-slate-900 text-lg">Update Site Visit <span id="edit-visit-id-label" class="text-brand-700 font-mono text-sm"></span></h3>
@@ -1554,7 +1555,7 @@
 
 <!-- 7. Edit Deal Modal -->
 <div id="editDealModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl">
         <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-5">
             <div>
                 <h3 class="font-extrabold text-slate-900 text-lg">Update Deal <span id="edit-deal-id-label" class="text-brand-700 font-mono text-sm"></span></h3>

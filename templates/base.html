@@ -53,22 +53,22 @@
 <body class="bg-slate-50 text-slate-800 font-sans flex flex-col min-h-screen selection:bg-brand-500 selection:text-white">
 
     <!-- Top Announcement Bar -->
-    <div class="bg-brand-900 text-brand-100 text-xs py-2 px-4 border-b border-brand-800/60">
+    <div class="bg-brand-900 text-brand-100 text-xs py-2 px-3 sm:px-4 border-b border-brand-800/60">
         <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-            <div class="flex items-center space-x-3">
-                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold text-[11px] border border-emerald-500/30">
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold text-[10px] sm:text-[11px] border border-emerald-500/30">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> HYDERABAD
                 </span>
-                <span>Apartments, Luxury Villas & Plots • Free Property Listings for Owners</span>
+                <span class="hidden sm:inline">Apartments, Luxury Villas & Plots • Free Property Listings for Owners</span>
             </div>
-            <div class="flex items-center space-x-4 text-xs">
-                <a href="tel:9849992427" class="flex items-center gap-1.5 text-slate-200 hover:text-emerald-300 transition font-bold">
+            <div class="flex items-center space-x-3 sm:space-x-4 text-[11px] sm:text-xs">
+                <a href="tel:9849992427" class="flex items-center gap-1 text-slate-200 hover:text-emerald-300 transition font-bold whitespace-nowrap">
                     <i class="fa-solid fa-phone text-emerald-400"></i> 9849992427
                 </a>
                 <span class="hidden md:inline-flex items-center gap-1 text-slate-300">
                     <i class="fa-solid fa-calendar-check text-amber-400"></i> Escorted Property Visits Available
                 </span>
-                <a href="{{ url_for('login') }}" class="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 font-medium transition">
+                <a href="{{ url_for('login') }}" class="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 font-medium transition whitespace-nowrap">
                     <i class="fa-solid fa-lock text-[10px]"></i> Admin Portal
                 </a>
             </div>
@@ -77,19 +77,19 @@
 
     <!-- Main Navigation Header -->
     <header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200/80 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20 gap-2">
                 <!-- Brand Logo -->
-                <a href="{{ url_for('index') }}" class="flex items-center gap-3 group">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-900 to-brand-700 flex items-center justify-center text-white shadow-md shadow-brand-900/20 group-hover:scale-105 transition transform">
-                        <i class="fa-solid fa-building-circle-check text-2xl text-emerald-400"></i>
+                <a href="{{ url_for('index') }}" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-brand-900 to-brand-700 flex items-center justify-center text-white shadow-md shadow-brand-900/20 group-hover:scale-105 transition transform flex-shrink-0">
+                        <i class="fa-solid fa-building-circle-check text-lg sm:text-2xl text-emerald-400"></i>
                     </div>
-                    <div>
+                    <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
-                            <span class="text-2xl font-extrabold tracking-tight text-slate-900">HPM</span>
-                            <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Flats • Villas • Plots</span>
+                            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">HPM</span>
+                            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Flats • Villas • Plots</span>
                         </div>
-                        <p class="text-xs text-slate-500 font-medium">Hyderabad Property Match</p>
+                        <p class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Hyderabad Property Match</p>
                     </div>
                 </a>
 
@@ -116,11 +116,11 @@
                 </nav>
 
                 <!-- Action CTAs & Mobile Hamburger -->
-                <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
                     <a href="{{ url_for('buyer_requirement') }}" class="hidden lg:inline-flex items-center gap-2 text-sm font-semibold text-brand-900 bg-brand-50 hover:bg-brand-100 border border-brand-200 px-4 py-2.5 rounded-lg transition">
                         <i class="fa-solid fa-magnifying-glass text-brand-600"></i> Find My Property
                     </a>
-                    <a href="{{ url_for('seller_upload') }}" class="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold text-white bg-brand-700 hover:bg-brand-800 shadow-sm hover:shadow px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl transition transform hover:-translate-y-0.5">
+                    <a href="{{ url_for('seller_upload') }}" class="inline-flex items-center gap-1 sm:gap-2 text-[11px] sm:text-sm font-bold text-white bg-brand-700 hover:bg-brand-800 shadow-sm hover:shadow px-2.5 sm:px-5 py-2 sm:py-2.5 rounded-xl transition transform hover:-translate-y-0.5 whitespace-nowrap">
                         <i class="fa-solid fa-plus-circle text-emerald-300"></i> Post Property <span class="bg-emerald-500/30 text-emerald-100 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase hidden sm:inline">Free</span>
                     </a>
                     {% if session.get('admin_logged_in') %}
@@ -129,7 +129,7 @@
                     </a>
                     {% endif %}
                     <!-- Mobile Hamburger Button -->
-                    <button type="button" id="mobile-menu-btn" class="md:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-700 hover:text-brand-700 hover:bg-slate-100 focus:outline-none transition" aria-label="Toggle Navigation">
+                    <button type="button" id="mobile-menu-btn" aria-expanded="false" class="md:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-700 hover:text-brand-700 hover:bg-slate-100 focus:outline-none transition flex-shrink-0" aria-label="Toggle Navigation">
                         <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
                     </button>
                 </div>
@@ -137,7 +137,7 @@
         </div>
 
         <!-- Mobile Navigation Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white/98 px-4 pt-3 pb-5 shadow-lg animate-fade-in">
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-5 shadow-xl max-h-[calc(100vh-4.5rem)] overflow-y-auto animate-fade-in">
             <nav class="space-y-1 text-sm font-semibold text-slate-700">
                 <a href="{{ url_for('index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl {% if request.endpoint == 'index' %}bg-brand-50 text-brand-800 font-bold{% else %}hover:bg-slate-50{% endif %}">
                     <i class="fa-solid fa-house text-brand-600 w-5"></i> Home
@@ -154,16 +154,26 @@
                 <a href="{{ url_for('buyer_requirement') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl {% if request.endpoint == 'buyer_requirement' %}bg-brand-50 text-brand-800 font-bold{% else %}hover:bg-slate-50{% endif %}">
                     <i class="fa-solid fa-magnifying-glass text-brand-600 w-5"></i> Buyer Requirement
                 </a>
+                <a href="{{ url_for('seller_upload') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl {% if request.endpoint == 'seller_upload' %}bg-brand-50 text-brand-800 font-bold{% else %}hover:bg-slate-50{% endif %}">
+                    <i class="fa-solid fa-plus-circle text-brand-600 w-5"></i> List Your Property (Free)
+                </a>
                 <a href="{{ url_for('how_it_works') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl {% if request.endpoint == 'how_it_works' %}bg-brand-50 text-brand-800 font-bold{% else %}hover:bg-slate-50{% endif %}">
                     <i class="fa-solid fa-circle-question text-brand-600 w-5"></i> How It Works
+                </a>
+                <a href="{{ url_for('contact') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl {% if request.endpoint == 'contact' %}bg-brand-50 text-brand-800 font-bold{% else %}hover:bg-slate-50{% endif %}">
+                    <i class="fa-solid fa-headset text-brand-600 w-5"></i> Contact HPM
                 </a>
                 <div class="pt-3 mt-2 border-t border-slate-100 flex flex-col gap-2">
                     <a href="tel:9849992427" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs hover:bg-slate-200 transition">
                         <i class="fa-solid fa-phone text-emerald-600"></i> Call HPM: 9849992427
                     </a>
                     {% if session.get('admin_logged_in') %}
-                    <a href="{{ url_for('admin_dashboard') }}" class="flex items-center justify-center gap-2 py-2 px-4 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 font-bold text-xs">
+                    <a href="{{ url_for('admin_dashboard') }}" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 font-bold text-xs">
                         <i class="fa-solid fa-shield-halved text-amber-600"></i> Admin Panel
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('login') }}" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-50 text-slate-700 border border-slate-200 font-bold text-xs">
+                        <i class="fa-solid fa-lock text-amber-600"></i> Admin Portal Login
                     </a>
                     {% endif %}
                 </div>
@@ -204,21 +214,21 @@
     </main>
 
     <!-- Bottom-Left Corner Controls (Terms & Conditions + Mobile Call Button) -->
-    <aside aria-label="Terms and Direct Call Support" class="fixed bottom-5 left-5 z-40 flex flex-col items-start gap-2.5">
+    <aside aria-label="Terms and Direct Call Support" class="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-40 flex flex-col items-start gap-2">
         <button type="button" id="hpm-terms-launcher" onclick="openHpmTermsModal(event)"
-                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/95 hover:bg-brand-900 text-slate-100 text-xs font-bold shadow-xl border border-slate-700/80 hover:border-emerald-400/50 backdrop-blur-md transition transform hover:-translate-y-0.5 active:scale-95">
+                class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full bg-slate-900/95 hover:bg-brand-900 text-slate-100 text-[11px] sm:text-xs font-bold shadow-xl border border-slate-700/80 hover:border-emerald-400/50 backdrop-blur-md transition transform hover:-translate-y-0.5 active:scale-95">
             <i class="fa-solid fa-file-contract text-emerald-400"></i>
             <span>Terms &amp; Conditions</span>
         </button>
-        <a href="tel:9849992427" class="md:hidden w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-xl hover:bg-emerald-700 active:scale-95 transition transform border-2 border-white/90" aria-label="Call HPM directly at 9849992427">
+        <a href="tel:9849992427" class="md:hidden w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-xl hover:bg-emerald-700 active:scale-95 transition transform border-2 border-white/90" aria-label="Call HPM directly at 9849992427">
             <i class="fa-solid fa-phone text-base"></i>
         </a>
     </aside>
 
     <!-- Terms & Conditions Modal -->
     <div id="hpm-terms-modal" role="dialog" aria-modal="true" aria-labelledby="hpm-terms-modal-title"
-         class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+         class="hidden fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90dvh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
             <!-- Modal Header -->
             <div class="bg-gradient-to-r from-brand-950 via-brand-900 to-brand-800 text-white px-6 py-4 flex items-center justify-between gap-3 border-b border-emerald-500/20">
                 <div class="flex items-center gap-3">
@@ -299,9 +309,9 @@
     </div>
 
     <!-- Floating HPM AI & Guided Real Estate Chatbot -->
-    <div id="hpm-chatbot-root" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div id="hpm-chatbot-root" class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[60] flex flex-col items-end">
         <!-- Expandable Chat Drawer -->
-        <section id="hpm-chat-drawer" aria-label="HPM Property Assistant Chat" class="hidden flex-col w-[calc(100vw-2rem)] sm:w-[400px] h-[76vh] sm:h-[560px] max-h-[640px] bg-slate-50 rounded-3xl shadow-2xl border border-slate-200 overflow-hidden mb-3 animate-fade-in">
+        <section id="hpm-chat-drawer" aria-label="HPM Property Assistant Chat" class="hidden flex-col fixed inset-x-3 bottom-20 max-h-[calc(100dvh-6.25rem)] sm:static sm:inset-x-auto sm:bottom-auto sm:w-[400px] sm:h-[560px] sm:max-h-[640px] bg-slate-50 rounded-3xl shadow-2xl border border-slate-200 overflow-hidden sm:mb-3 animate-fade-in">
             <!-- Header -->
             <div class="bg-gradient-to-r from-brand-950 via-brand-900 to-brand-800 text-white px-4 py-3.5 flex items-center justify-between gap-2 border-b border-emerald-500/20">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -329,11 +339,11 @@
             </div>
 
             <!-- Messages Stream -->
-            <div id="hpm-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50"></div>
+            <div id="hpm-chat-messages" class="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-4 space-y-3 bg-slate-50"></div>
 
             <!-- Input Composer -->
-            <form id="hpm-chat-form" class="bg-white border-t border-slate-200 p-3 flex items-center gap-2">
-                <input id="hpm-chat-input" type="text" autocomplete="off" placeholder="Ask about flats, plots, 80L-1.5Cr, visits..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+            <form id="hpm-chat-form" class="bg-white border-t border-slate-200 p-2.5 sm:p-3 flex items-center gap-2">
+                <input id="hpm-chat-input" type="text" autocomplete="off" placeholder="Ask about flats, plots, 80L-1.5Cr, visits..." class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-base sm:text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
                 <button type="submit" aria-label="Send message" class="w-10 h-10 rounded-xl bg-brand-700 hover:bg-brand-800 text-white flex items-center justify-center shadow-sm transition flex-shrink-0">
                     <i class="fa-solid fa-paper-plane text-xs"></i>
                 </button>
@@ -341,7 +351,7 @@
         </section>
 
         <!-- Floating Launcher Button -->
-        <button type="button" id="hpm-chat-launcher" aria-expanded="false" aria-label="Open HPM Assistant" class="inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-gradient-to-r from-brand-900 to-brand-700 hover:from-brand-800 hover:to-brand-600 text-white font-extrabold text-xs sm:text-sm shadow-2xl border-2 border-emerald-400/50 transition transform hover:-translate-y-0.5 active:scale-95">
+        <button type="button" id="hpm-chat-launcher" aria-expanded="false" aria-label="Open HPM Assistant" class="inline-flex items-center gap-2 px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-full bg-gradient-to-r from-brand-900 to-brand-700 hover:from-brand-800 hover:to-brand-600 text-white font-extrabold text-xs sm:text-sm shadow-2xl border-2 border-emerald-400/50 transition transform hover:-translate-y-0.5 active:scale-95">
             <span class="relative flex h-2.5 w-2.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>

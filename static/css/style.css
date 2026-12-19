@@ -3,6 +3,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -11,6 +12,11 @@ body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     color: #1e293b;
     background-color: #f8fafc;
+    overflow-x: clip;
+}
+
+button, a, select, input {
+    touch-action: manipulation;
 }
 
 /* Custom refined scrollbar */
